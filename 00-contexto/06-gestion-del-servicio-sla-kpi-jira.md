@@ -50,7 +50,7 @@ Estado al **19/11/2026, 23:00 (hora de Lima)**. Plan **Jira Service Management F
 | Acceso | **Abierto**: cualquier persona puede escribir al portal o al correo y se registra sola como cliente. No se cargaron clientes a mano |
 | Organización | «Agrícola Riachuelo S.A.C.» creada y vinculada al espacio (sin miembros todavía) |
 | Agentes | 3 de 3 plazas del plan gratis: el Project Manager y dos integrantes del equipo |
-| Enlace desde la web | Botón «Reportar un problema» en Ayuda y en el pie de página (web **v1.6.2**, variable `SOPORTE_URL`) — hecho en el código, **pendiente de subir a GitHub y desplegar** |
+| Enlace desde la web | Botón «Reportar un problema» en Ayuda y en el pie de página (web **v1.6.2**, variable `SOPORTE_URL`) — en GitHub (`630e4c5`); falta confirmar el despliegue en el VPS |
 
 ### Calendario y SLA
 
@@ -83,7 +83,7 @@ UptimeRobot (cada 5 min a /api/v1/health)
 | Pieza | Detalle | Estado |
 |---|---|---|
 | UptimeRobot | Monitor «SIMDPCVAR - API health (SLA-01)», plan gratis, cada 5 min, alertas por correo al titular | Activo |
-| Filtro de Gmail | Remitente `alert@uptimerobot.com`, sin la palabra TEST, reenvío al correo del portal. Asunto actual: «Monitor is DOWN» | Activo para DOWN. **Pendiente:** cambiar el asunto a `"Monitor is DOWN" OR "Monitor is UP"` (hay que hacerlo en Chrome; el navegador integrado no guarda la edición). Sin esto la regla 2 nunca se dispara |
+| Filtro de Gmail | Remitente `alert@uptimerobot.com`, asunto `"Monitor is DOWN" OR "Monitor is UP"`, sin la palabra TEST, reenvío al correo del portal | Activo para DOWN y UP (verificado). Sin el «UP» la regla 2 no se dispararía |
 | Regla 1 «P1 para caídas detectadas por el monitor (SLA-01)» | Al crear un ticket cuyo resumen contiene «Monitor is DOWN» → prioridad Highest | Activa, probada (SOP-3, SOP-4) |
 | Regla 2 «Cerrar el incidente cuando el monitor vuelve (SLA-01)» | Al crear un ticket cuyo resumen contiene «Monitor is UP»: busca INC «Monitor is DOWN» en Abierta o Work in progress, les deja una nota interna y los pasa a **Completado**; luego comenta y **cancela** el ticket «UP». Así el SLA de restablecimiento se detiene a la hora real de la recuperación | Activa, probada el 19/11 (SOP-4 → Completado, SOP-6 → Cancelado). No cierra caídas en «Pending»: esas se pasan a mano |
 
@@ -91,11 +91,10 @@ Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas, todos 
 
 ### Pendientes / opciones no implementadas
 
-1. Editar el filtro de Gmail para que también reenvíe «Monitor is UP» (ver arriba).
-2. Subir a GitHub y desplegar la web v1.6.2 (botón «Reportar un problema»).
-3. Que la plataforma avise de sus propias fallas: worker de IA detenido (SLA-06), avisos de Telegram que no salen (SLA-07), controlador que no sincroniza. Opción simple recomendada: que `/api/v1/health` responda error si el worker o la cola de IA fallan, así UptimeRobot lo detecta. Opción completa: Django crea tickets en Jira (necesita una clave de Jira en el servidor y una SC-10).
-4. Tablero Scrum (SCRUM): actualizar SCRUM-77 y SCRUM-155 (hablan de WhatsApp; hoy es Telegram), cerrar SCRUM-73 y SCRUM-78 según la prueba de campo, resolver el duplicado SCRUM-21 = SCRUM-15 y renombrar SCRUM-153/154 («trampas»).
-5. Avisos a los agentes antes de que venza un SLA (automatización; el plan gratis limita las ejecuciones al mes).
-6. Reporte mensual de cumplimiento de SLA para 14.7.9.
-7. GitHub for Jira (enlazar commits con claves SOP-xx).
-8. Actualizar 14.7.10 del informe con UptimeRobot, las dos reglas, los agentes y el portal.
+1. Confirmar que el VPS corre la web v1.6.2 (botón «Reportar un problema»): `git pull && bash deploy/actualizar.sh`.
+2. Que la plataforma avise de sus propias fallas: worker de IA detenido (SLA-06), avisos de Telegram que no salen (SLA-07), controlador que no sincroniza. Opción simple recomendada: que `/api/v1/health` responda error si el worker o la cola de IA fallan, así UptimeRobot lo detecta. Opción completa: Django crea tickets en Jira (necesita una clave de Jira en el servidor y una SC-10).
+3. Tablero Scrum (SCRUM): actualizar SCRUM-77 y SCRUM-155 (hablan de WhatsApp; hoy es Telegram), cerrar SCRUM-73 y SCRUM-78 según la prueba de campo, resolver el duplicado SCRUM-21 = SCRUM-15 y renombrar SCRUM-153/154 («trampas»).
+4. Avisos a los agentes antes de que venza un SLA (automatización; el plan gratis limita las ejecuciones al mes).
+5. Reporte mensual de cumplimiento de SLA para 14.7.9.
+6. GitHub for Jira (enlazar commits con claves SOP-xx).
+7. Actualizar 14.7.10 del informe con UptimeRobot, las dos reglas, los agentes y el portal.
