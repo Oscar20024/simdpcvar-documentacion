@@ -1,3 +1,4 @@
+9d59621 2026-12-05 04:42:20 -0500 Respaldo: exportar logs con --since 168h (Docker no acepta 7d) y evidencia CP-W68 en el VPS
 59094b9 2026-12-05 03:36:18 -0500 Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2
 630e4c5 2026-11-19 22:58:30 -0500 v1.6.1 y v1.6.2: cuentas de la app sin rol, manuales y enlace Reportar un problema
 97575dc 2026-11-14 00:18:27 -0500 v1.6: ayuda y manuales, destinatarios guiados, auditoria con contexto y cabeceras de seguridad
@@ -12,4 +13,3 @@ e38e53d 2026-10-21 02:07:16 -0500 IA: confirmar con 2 cajas altas o 3 medianas2
 747d62d 2026-10-09 23:14:53 -0500 arreglo de imagenes descartAdas
 6f1a150 2026-10-09 22:09:11 -0500 arreglo de imagenes descartAdas
 a94b73c 2026-10-09 07:32:59 +0000 v1.3.1: triage de la IA en tres franjas, limpieza de fotos y miniaturas firmadas
-07b1599 2026-10-08 20:08:06 -0500 modificacion de credenciales de datos ya puede hacerlas el adm

@@ -1,12 +1,12 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **05/12/2026, 04:30 Lima** (el 05/12 se aplicó y probó el núcleo mínimo del soporte en Jira, se subió el respaldo automático al repo web (`59094b9`) y se hizo el manual PDF de Jira. **La lista única de pendientes vigentes está en [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) §3**; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
+Corte de este repositorio: **05/12/2026, 04:45 Lima** (a las 04:38 se **instaló el respaldo semanal en el VPS** y se aprobó CP-W68; el VPS quedó en `9d59621`. Antes, el 05/12 se aplicó y probó el núcleo mínimo del soporte en Jira, se subió el respaldo automático al repo web (`59094b9`) y se hizo el manual PDF de Jira. **La lista única de pendientes vigentes está en [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) §3**; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
 
 ## Qué está ejecutándose ahora
 
 | Pieza | Dónde | Versión / estado |
 |---|---|---|
-| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). **v1.6.2** (`630e4c5`) **desplegada**: verificado el 05/12 (Ayuda y pie con «Reportar un problema») |
+| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). **v1.6.2** desplegada; el VPS está en `9d59621` (05/12 04:40: `git pull` + `actualizar.sh`, llegan los manuales v1.6.2). Respaldo semanal **instalado** (timer `riachuelo-respaldo`, domingo 03:30 Lima) |
 | Worker de IA | Mismo VPS, contenedor `worker` | Modelo **2026.10-v2** (provisional) con triage 2 cajas ≥ 0,70 o 3 ≥ 0,50 |
 | Base de datos | Supabase PostgreSQL (proyecto del piloto, plan Free) | En uso; solo Django se conecta |
 | Fotos | Cloudinary (plan Free, fotos privadas) | En uso |
@@ -21,13 +21,19 @@ Corte de este repositorio: **05/12/2026, 04:30 Lima** (el 05/12 se aplicó y pro
 
 | Componente | Versión | Notas |
 |---|---|---|
-| Plataforma web + API | **v1.6.2** en código (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`) y **desplegada** (verificado el 05/12). El 05/12 se subió `59094b9` (respaldo semanal, logs y manuales v1.6.2; sin cambios de Python): falta `git pull` en el VPS |
+| Plataforma web + API | **v1.6.2** en código (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`) y **desplegada** (verificado el 05/12). El 05/12 se subieron `59094b9` (respaldo semanal, logs y manuales v1.6.2) y `9d59621` (corrección `--since 168h` en la exportación de logs); sin cambios de Python. **Ambos en el VPS** desde el 05/12 04:42 |
 | App móvil | **0.6.1** | Último commit en GitHub: `7a95da6` (30/10/2026). CFG-11; SQLite con migraciones 001–005. Sin cambios por v1.6.2 |
 | Modelo IA | **2026.10-v2** (provisional) | Activo desde el 21/10/2026 |
 | Informe principal | Noviembre 2026 | 353 págs. (PDF); incluye 14.7.10 (Jira) y SC-02 a SC-09, Esri + OpenStreetMap, «soporte» en vez de «prototipo vestible», cámaras A/B y Telegram en RF10. Aún no menciona UptimeRobot ni las reglas automáticas |
 | Doc. del sistema | v1.6.1 | Con cuentas de prueba |
 | Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
 | Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
+
+## Cambios del 05/12/2026, 04:34–04:45 (respaldo instalado en el VPS, CP-W68 aprobado)
+
+- En el VPS (propietario, como root): `git pull` → `59094b9`, `docker pull postgres:17-alpine`, `instalar_respaldo.sh` (timer activo; próximo domingo 06/12 08:30 UTC), primer respaldo manual **OK** (`riachuelo_2026-12-05_0438.dump`, 399 KB, 41 tablas, PostgreSQL 17.11, 8 s) y `probar_restauracion.sh` **OK** (41/41 tablas, filas clave, trigger de auditoría, 0 errores, 22 s): **CP-W68 aprobado**. Después `actualizar.sh` (web healthy, manuales v1.6.2 publicados).
+- **Falla encontrada y corregida:** la exportación de logs usaba `--since 7d`, que Docker no acepta; corregido a `--since 168h` en `9d59621` (repo web) y comprobado en el VPS (`2026-12-05_0442_manual.log.gz`). Los logs de web y worker anteriores al despliegue de las 04:40 no se guardaron (la exportación falló antes de recrear los contenedores).
+- Revisado: `datasets/` en `/srv/riachuelo` (16 KB, sin seguimiento de git) y el timer `m2099-mantenimiento` de otro sistema del VPS (primer domingo del mes, 08:30 UTC, misma hora que el respaldo): solo borra sus propias imágenes, imágenes colgantes y caché de build; no afecta al respaldo, se mantiene el horario.
 
 ## Cambios del 05/12/2026, 04:20–04:30 (manual de Jira y revisión del traspaso)
 
@@ -105,16 +111,16 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 
 > Lista larga con contexto. **El orden de trabajo y el estado al día están en [`13-…`](13-como-continuar-el-trabajo.md) §3** (P-xx). Los puntos 1 y 11 se actualizaron el 05/12.
 
-1. ~~Subir los cambios locales del repo web~~ **Hecho el 05/12** (`59094b9` en `prueba2`). Queda en el VPS: `git pull`, instalar el respaldo (`12-…` §12) y `bash deploy/actualizar.sh` (P-02 de `13-…` §3).
+1. ~~Subir los cambios locales del repo web e instalar el respaldo en el VPS~~ **Hecho el 05/12** (`59094b9` y `9d59621` en `prueba2` y en el VPS; respaldo instalado, CP-W68 aprobado).
 2. **Corregir el Word del informe:** el reemplazo de «WhatsApp» por «Telegram» también cambió textos históricos que deben conservar «WhatsApp» (en SC-02: «vía Telgram», «Telegram Bot API requiere una cuenta de empresa en Meta», «Se retira el cliente de Telegram»; en 14.7.5: «reemplazó a Telegram Bot API»; en la retrospectiva: «Telegram Cloud API, luego reemplazado por Telegram»). En este repo se dejaron con «WhatsApp».
 3. **Aprobación de SC-02 a SC-09** por el Comité de Control de Cambios.
 4. **Modelo IA v3** con 150–200 fotos propias (100+ con chanchito, incluir sanas); medir falsas alarmas.
 5. **Marcadores reales con coordenadas** y contornos de lotes, para que «Ubicar plaga» y el mapa sean exactos.
 6. Prueba de campo completa: jornada larga, cierre, sincronización con el piloto y decisión de casos reales.
 7. **iPhone** (Fase 5) sin validar.
-8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos (**resuelto en código el 05/12**: `deploy/respaldo/`, falta instalarlo en el VPS y correr `probar_restauracion.sh` para CP-W68) y una copia fuera del VPS (rclone o descarga con `scp`); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
+8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos (**instalado en el VPS el 05/12** y restauración probada, CP-W68) y una copia fuera del VPS (**pendiente**: hoy el respaldo vive solo en el VPS) (rclone o descarga con `scp`); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
 9. Login sin internet lento en celulares de gama baja (PBKDF2 ≈ 9,7 s en Galaxy A03): calibrar.
 10. Si el controlador pasa a segundo plano, las cámaras se desconectan: mantener la app del controlador en pantalla.
 11. **Jira — núcleo mínimo aplicado y probado el 05/12** (`14-…` «Estado de implementación»; manual `03-manuales/manual-configuracion-jira-soporte.pdf`). Falta: verificar R-05 (P-14), responder SOP-8 (P-11), regla R-10 de respaldos con el VPS (P-12), prueba CP-J04 del monitor (P-13), actualizar 14.7.10 del informe (P-15), exportar reglas y confirmar pago por uso desactivado (P-08). Opcional del diseño: flujo SOL (D-02), acuse SOL (D-05), cancelar por silencio (D-06), ventana de confirmación, cierre del portal (D-08). Mejoras de gestión: que la plataforma reporte sus propias fallas (health con estado del worker, SC-10), tablero SCRUM desactualizado (WhatsApp), avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
 12. Anexos técnicos AT-01 a AT-17 solo remiten a los capítulos donde está el contenido; AT-18 a AT-20 (monitoreo, incidentes, continuidad) están completos.
-13. **Entregable de auditoría:** cerrar los 4 pendientes del Excel (CP-W68 restaurar respaldo, CP-A12 medir el tiempo de calidad, CP-H01 inspección del soporte, CP-IA01 desempeño de la IA), confirmar que las cuentas de prueba siguen activas y sin contraseña temporal, y cambiar en la pantalla de ingreso «mochila de captura» por «soporte» (`web/templates/web/login.html`).
+13. **Entregable de auditoría:** cerrar los pendientes del Excel (~~CP-W68 restaurar respaldo~~ aprobado el 05/12, CP-A12 medir el tiempo de calidad, CP-H01 inspección del soporte, CP-IA01 desempeño de la IA), confirmar que las cuentas de prueba siguen activas y sin contraseña temporal, y cambiar en la pantalla de ingreso «mochila de captura» por «soporte» (`web/templates/web/login.html`).

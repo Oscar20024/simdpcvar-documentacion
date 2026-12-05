@@ -6,6 +6,34 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 05/12/2026 (04:34–04:45 Lima) — Respaldo semanal instalado en el VPS y CP-W68 aprobado (P-02 cerrado)
+
+**Quién:** propietario (como root en el VPS y push desde la PC) + Claude (preparó y revisó cada paso, corrigió el script y actualizó esta carpeta). Se tuvo en cuenta la documentación consolidada del VPS del propietario (otros sistemas, timers y RAM); esa documentación es privada y no se copió aquí.
+
+**Hecho en el VPS (verificado con la salida de cada comando):**
+| Paso | Resultado |
+|---|---|
+| Revisión previa (solo lectura) | `prueba2` en `630e4c5`; `DATABASE_URL` por el pooler en el puerto **5432**; docker, python3, flock y curl presentes; disco 58 %; RAM disponible 2,2 GB; web healthy |
+| `git pull` + `docker pull postgres:17-alpine` + `instalar_respaldo.sh` | Timer `riachuelo-respaldo` activo; próximo: domingo 06/12 08:30 UTC (03:30 Lima) |
+| Primer respaldo manual | **OK**: `2026/riachuelo_2026-12-05_0438.dump`, 399 KB, 41 tablas, servidor PostgreSQL 17.11, 8 s. `copia_externa=omitida`, `aviso=omitido`, `jira=omitido` (esperado) y **`logs=falla`** |
+| `probar_restauracion.sh` | **OK, evidencia CP-W68**: 41/41 tablas; users 12, field_lots 13, monitoring_sessions 10, captures 255, review_cases 59, human_reviews 6, notifications 20, audit_events 1148; trigger de auditoría presente; 0 errores; restauración 4 s, prueba 22 s (meta SLA-09 ≤ 4 h) |
+| `actualizar.sh` | Web y worker recreados (healthy); manuales v1.6.2 publicados; health UP |
+| Corrección de logs | `exportar_logs.sh manual` falló con `invalid value for "since" … "7d"` (Docker solo acepta h, m y s; la prueba en seco usaba un `docker` falso). Corregido a `--since 168h` en el repo web (`9d59621`: script, `deploy/respaldo/LEEME.md` y `docs/REPORTE_AVANCE.md`), subido por el propietario y traído al VPS; `2026-12-05_0442_manual.log.gz` guardado |
+
+**Revisado y sin cambios:**
+- `/srv/riachuelo/datasets/` (sin seguimiento de git, 16 KB: exportación del 21/10 para la IA). Entra en el contexto de build (`.dockerignore` no lo excluye); hoy no pesa. Si se exportan fotos grandes allí, agregar `datasets/` a `.dockerignore` antes de un `actualizar.sh`.
+- El timer `m2099-mantenimiento` de otro sistema del VPS corre el primer domingo de cada mes a las 08:30 UTC, igual que el respaldo. Su script solo borra sus propias imágenes, imágenes colgantes y caché de build de más de 7 días; no toca `postgres:17-alpine`. Se mantiene el horario.
+
+**Perdido:** los logs de web y worker anteriores al despliegue de las 04:40 (la exportación de `actualizar.sh` falló por el mismo error antes de recrear los contenedores). Sin impacto en datos.
+
+**Archivos de esta carpeta:** `00-contexto/08-…`, `10-…`, `11-…`, `12-…` §10 y §12, `13-…` §2 y §3, `14-…` (fila 8), `README.md`, `05-repositorios-de-codigo/plataforma-web/` (`REPORTE_AVANCE.md`, `deploy/respaldo/LEEME.md`, `historial_git_reciente.txt`, `ESTRUCTURA.md`).
+
+**Estado:** P-02 **hecho**; CP-W68 **aprobado** (falta pasarlo al Excel del entregable, P-17). Esta carpeta queda **sin commit** (la sube el propietario).
+
+**Siguiente paso:** subir esta carpeta → (opcional) `RESPALDO_TELEGRAM_CHAT_ID` en `.env.piloto` → P-14 verificar R-05 después de las 09:00 → P-11 responder SOP-8 → P-12 regla R-10 → P-09 copia fuera del VPS.
+
+---
+
 ## 05/12/2026 (04:30 Lima) — Revisión del traspaso: carpeta lista para una cuenta nueva de IA
 
 **Quién:** Claude, a pedido del propietario («dejar todo completo para que otra cuenta de Claude continúe sin contexto»). Solo documentación; no se tocó Jira, el VPS ni el código.

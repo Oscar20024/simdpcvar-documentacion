@@ -152,7 +152,7 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 |---|---|---|
 | UFW desactivado; confirmar qué filtra el firewall del panel | Propietario | Pendiente |
 | Imágenes sin versión fija (`latest`) en Traefik, OpenClaw y Riachuelo; Traefik con parches atrasados | Propietario | Pendiente. Actualizar Traefik afecta a todos los sistemas: hacerlo en una ventana planificada |
-| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | **Scripts listos (05/12)** en `deploy/respaldo/` (ver §12); falta instalarlos en el VPS y correr la prueba de restauración (SLA-09, CP-W68). El `.env.piloto` no entra en el respaldo: guardar una copia en un gestor de contraseñas, nunca en git |
+| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | **Instalado el 05/12** (`deploy/respaldo/`, ver §12) y restauración probada (SLA-09, CP-W68). Falta la copia fuera del VPS. El `.env.piloto` no entra en el respaldo: guardar una copia en un gestor de contraseñas, nunca en git |
 | Restringir la red de Supabase a la IP del VPS | Equipo | Pendiente |
 | Monitoreo solo de `/api/v1/health` (no detecta worker caído ni avisos que no salen) | Equipo | Pendiente (SC-10 propuesta, ver `06-…`) |
 | 45 paquetes de Ubuntu pendientes | Propietario | Ventana de mantenimiento con respaldo previo |
@@ -171,7 +171,9 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 
 ## 12. Respaldo semanal y logs exportados (nuevo, 05/12/2026)
 
-Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas), probado en seco con PostgreSQL real y subido a GitHub (`59094b9`, 05/12, rama `prueba2`). Falta instalarlo en el VPS (P-02 de `13-…` §3).**
+Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas), probado en seco con PostgreSQL real, subido a GitHub (`59094b9` y la corrección `9d59621`, rama `prueba2`) e **instalado en el VPS el 05/12/2026 a las 04:38 Lima**.**
+
+Resultado de la instalación: primer respaldo `riachuelo_2026-12-05_0438.dump` (399 KB, 41 tablas, PostgreSQL 17.11, 8 s); restauración aislada 41/41 tablas, trigger presente, 0 errores, 22 s (**CP-W68 aprobado**). Hallazgos: (1) `--since 7d` no es válido en Docker → corregido a `168h` (`9d59621`); (2) `/srv/riachuelo/datasets/` (16 KB, sin seguimiento) entra en el contexto de build porque `.dockerignore` no lo excluye: si se exportan fotos grandes allí, agregarlo a `.dockerignore` antes de `actualizar.sh`; (3) el timer `m2099-mantenimiento` de otro sistema corre el primer domingo del mes a las 08:30 UTC, igual que el respaldo: no se pisan (solo borra sus imágenes, colgantes y caché de build vieja).
 
 | Pieza | Qué hace | Dónde deja las cosas |
 |---|---|---|

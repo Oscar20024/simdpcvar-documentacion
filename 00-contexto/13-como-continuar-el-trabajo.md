@@ -1,6 +1,6 @@
 # Cómo continuar el trabajo (traspaso)
 
-Estado al **05/12/2026, 04:30 Lima**. Este archivo es para la persona o la IA que retoma el proyecto sin haber participado: dónde está cada cosa, en qué punto quedó, qué hacer primero y qué errores evitar. Lo demás está enlazado.
+Estado al **05/12/2026, 04:45 Lima**. Este archivo es para la persona o la IA que retoma el proyecto sin haber participado: dónde está cada cosa, en qué punto quedó, qué hacer primero y qué errores evitar. Lo demás está enlazado.
 
 ## 1. Dónde vive cada pieza
 
@@ -20,20 +20,20 @@ Estado al **05/12/2026, 04:30 Lima**. Este archivo es para la persona o la IA qu
 | Dominio y DNS | Hostinger (`agricolariachuelo.org`, registro A `monitoreo`) | — | — |
 | IA (entrenamiento) | Google Colab + Drive + Roboflow (proyecto privado «riachuelo-chanchito») | — | Notebook en `tools/ia/` del repo web |
 
-## 2. En qué punto quedó (05/12/2026, 04:30 Lima)
+## 2. En qué punto quedó (05/12/2026, 04:45 Lima)
 
 La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md) (la entrada más nueva arriba). **La lista única de pendientes vigentes es la sección 3 de este archivo**; las tablas P-01…P-15 de las entradas viejas de la bitácora son historia (su estado actual está aquí).
 
 | Tema | Estado |
 |---|---|
-| Web en producción | **v1.6.2** (`630e4c5`) desplegada en el VPS (verificado el 05/12 por el enlace «Reportar un problema»). Health: `/api/v1/health` → UP |
-| Repo web (GitHub, `prueba2`) | **Al día y subido:** `59094b9` «Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2» (05/12). Copia local limpia. El VPS **todavía no** hizo `git pull` de este commit (los scripts de respaldo no están instalados) |
+| Web en producción | **v1.6.2**; el VPS está en `9d59621` (05/12 04:40: `git pull` + `actualizar.sh`, manuales v1.6.2 publicados). Health: `/api/v1/health` → UP |
+| Repo web (GitHub, `prueba2`) | **Al día y subido:** `9d59621` «Respaldo: exportar logs con --since 168h…» (05/12), sobre `59094b9` (respaldo semanal y manuales v1.6.2). Copia local, GitHub y VPS en el mismo commit |
 | App | **0.6.1** (`7a95da6`, 30/10/2026) en GitHub; copia local limpia. Es la versión instalada en los 3 celulares |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
-| Respaldo semanal y logs | **Hecho en código y probado** con PostgreSQL real (`deploy/respaldo/`, domingo 03:30 Lima, retención 8 semanales + mensuales, prueba de restauración aislada, avisos por Telegram y Jira). **Falta instalarlo en el VPS** (P-02) |
+| Respaldo semanal y logs | **Instalado en el VPS el 05/12 04:38** (timer `riachuelo-respaldo`, domingo 03:30 Lima; primer respaldo 399 KB, 41 tablas). **CP-W68 aprobado** (restauración aislada 41/41 tablas, 0 errores, 22 s). Logs exportados en `/srv/riachuelo/logs/` (corrección `--since 168h`). Faltan: aviso por Telegram (`RESPALDO_TELEGRAM_CHAT_ID`), copia fuera del VPS (P-09) y aviso a Jira (P-12) |
 | Jira (mesa de servicio, espacio SOP) | **Núcleo mínimo aplicado y probado el 05/12**: 6 resoluciones; formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales); nombres de estado para el cliente; flujo con «Esperando por el cliente» (131/141); SLA de restablecimiento con pausas; reglas R-01 (×4), R-04, R-05 + 2 del monitor = 8 activas; 5 colas en español. Evidencia: SOP-9. Detalle e ID: `14-…` «Estado de implementación». **Manual con capturas:** [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf) (dónde, cómo y por qué) |
 | Tickets abiertos | **SOP-8** «Error al iniciar sesion» (04/12): asignado al Project Manager, sin respuesta al usuario (P-11). **SOP-4** (prueba del 19/11, Completado): R-05 debe cerrarlo hoy 05/12 a las 09:00 Lima (P-14) |
-| Repo de documentación (esta carpeta) | `main` subido hasta `b95cb89`. Cambios del 05/12 en adelante (manual PDF de Jira, esta revisión) **sin commit**: los sube el propietario (sección 3, «Subir esta carpeta») |
+| Repo de documentación (esta carpeta) | `main` subido hasta `611587e` (traspaso, 05/12 04:22). La actualización del respaldo instalado (05/12 04:45) queda **sin commit**: la sube el propietario (sección 3, «Subir esta carpeta») |
 | Entregable de auditoría entre grupos | Excel con 116 casos (112 aprobados, 4 pendientes). Ver [`10-entregable-de-auditoria-y-manuales-v1-6-2.md`](10-entregable-de-auditoria-y-manuales-v1-6-2.md) |
 | Informe | Versión de 353 págs. (noviembre). Falta: 14.7.10 con lo de Jira del 05/12 y errores del reemplazo WhatsApp→Telegram en el Word |
 | Solicitudes de cambio | SC-01 aceptada; SC-02 a SC-09 pendientes del comité |
@@ -49,8 +49,8 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | — | **Subir esta carpeta** (commit + push de la documentación) | Propietario | `git add -A && git commit -m "…" && git push` en `C:\Users\lenovo\Videos\simdpcvar-documentacion` | — |
 | P-14 | **Verificar R-05** después de las 09:00 Lima del 05/12 | Cualquiera | Jira → SOP-4 debe estar «Cerrada»; Automatización → Registro de auditoría de R-05 = «Correcto». Si falló, revisar el JQL en `14-…` «Estado de implementación», fila 6c | CP-J08 |
 | P-11 | **Responder a SOP-8** | Propietario (o IA con su permiso expreso en el chat) | SOP-8 → «Responder al cliente» con el texto sugerido en `BITACORA.md` (entrada «desde las 03:40»); luego transición «Pedir información» (el SLA se pausa) | — |
-| P-02 | **Instalar el respaldo en el VPS** | Propietario | En el VPS, como root: `cd /srv/riachuelo && git pull` (trae `59094b9`) → `docker pull postgres:17-alpine` → `bash deploy/respaldo/instalar_respaldo.sh` → `systemctl start riachuelo-respaldo.service` → `journalctl -u riachuelo-respaldo -n 50 --no-pager` (debe terminar en «Listo») → `bash deploy/respaldo/probar_restauracion.sh`; después `bash deploy/actualizar.sh` (llegan los manuales v1.6.2). Bloque completo y variables: `12-…` §12 y `deploy/respaldo/LEEME.md`. No desplegar los lunes 07:00–08:00 | CP-W68, SLA-09 |
-| P-12 | **Regla R-10** (respaldo ↔ Jira, webhook entrante) | Propietario + IA | Después de P-02. `14-…` §5.3; la URL y el secreto del webhook van solo en `.env.piloto` (`RESPALDO_JIRA_WEBHOOK_URL`/`_TOKEN`) | — |
+| ~~P-02~~ | ~~**Instalar el respaldo en el VPS**~~ **Hecho el 05/12 04:38** (ver §3.4); queda esta fila como referencia de los comandos | Propietario | En el VPS, como root: `cd /srv/riachuelo && git pull` (trae `59094b9`) → `docker pull postgres:17-alpine` → `bash deploy/respaldo/instalar_respaldo.sh` → `systemctl start riachuelo-respaldo.service` → `journalctl -u riachuelo-respaldo -n 50 --no-pager` (debe terminar en «Listo») → `bash deploy/respaldo/probar_restauracion.sh`; después `bash deploy/actualizar.sh` (llegan los manuales v1.6.2). Bloque completo y variables: `12-…` §12 y `deploy/respaldo/LEEME.md`. No desplegar los lunes 07:00–08:00 | CP-W68, SLA-09 |
+| P-12 | **Regla R-10** (respaldo ↔ Jira, webhook entrante) | Propietario + IA | Ya se puede (P-02 hecho). `14-…` §5.3; la URL y el secreto del webhook van solo en `.env.piloto` (`RESPALDO_JIRA_WEBHOOK_URL`/`_TOKEN`) | — |
 | P-13 | **Prueba CP-J04 del monitor** | Propietario | Con la cola «P1 y P2 sin resolver» vacía, enviar desde la cuenta del monitor un correo «[PRUEBA] Monitor is DOWN…» y luego «…UP». Debe crear un INC con P1 y cerrarlo | CP-J04 |
 | P-15 | **Actualizar 14.7.10 del informe** (Word) | Propietario | Con la tabla «Estado de implementación» de `14-…` y la sección 8 del manual PDF | — |
 | P-08 | Exportar el JSON de las reglas y confirmar que el **pago por uso** de automatización está desactivado (D-14) | Propietario | Administración de Atlassian → facturación; Automatización → «···» → Exportar | — |
@@ -60,7 +60,7 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | # | Pendiente | Cómo / dónde |
 |---|---|---|
 | P-09 | Copia del respaldo **fuera del VPS** | Decidir destino (Google Drive con rclone cifrado o `scp` a la PC); variable `RESPALDO_RCLONE_DESTINO` ya prevista |
-| P-17 | Entregable de auditoría: cerrar CP-W68 (sale con P-02), CP-A12 (medir tiempo de calidad), CP-H01 (inspección del soporte), CP-IA01 (desempeño IA); confirmar cuentas de prueba activas | `10-…`, `02-…/entregable-integrador-casos-de-prueba.md` |
+| P-17 | Entregable de auditoría: cerrar ~~CP-W68~~ (aprobado el 05/12; pasarlo al Excel), CP-A12 (medir tiempo de calidad), CP-H01 (inspección del soporte), CP-IA01 (desempeño IA); confirmar cuentas de prueba activas | `10-…`, `02-…/entregable-integrador-casos-de-prueba.md` |
 | P-18 | Pantalla de ingreso: «mochila de captura» → «soporte» | `web/templates/web/login.html` línea 14 del repo web (v1.6.3, con las 3 validaciones y entrada en `REPORTE_AVANCE.md`) |
 | P-19 | Corregir el Word del informe (reemplazo WhatsApp→Telegram en textos históricos) | `08-…` pendiente 2 |
 | P-20 | Seguridad: restringir la red de Supabase a la IP del VPS, encender UFW con cuidado (VPS compartido), evaluar Supabase Pro | `11-…` §8, `12-…` §10 |
@@ -75,7 +75,7 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 
 ### 3.4 Ya cerrados (no repetir)
 
-P-01 commit y push del repo web (`59094b9`) · P-03 campos en el formulario INC y nombres para el cliente · P-04 decidido: el monitor sigue en INC (INC-MON id 43 no se usa) · P-05 flujo, SLA, R-01/R-04/R-05 (versión simplificada) · P-06 colas «Esperando al usuario» (34) y «SLA por vencer» (35) · P-07 SOP-8 asignado (falta solo la respuesta, P-11) · confirmar el despliegue de v1.6.2 · manual PDF de la configuración de Jira.
+P-01 commit y push del repo web (`59094b9`) · **P-02 respaldo instalado en el VPS y CP-W68 aprobado (05/12 04:38; corrección de logs `9d59621`)** · subir la carpeta de documentación hasta `611587e` · P-03 campos en el formulario INC y nombres para el cliente · P-04 decidido: el monitor sigue en INC (INC-MON id 43 no se usa) · P-05 flujo, SLA, R-01/R-04/R-05 (versión simplificada) · P-06 colas «Esperando al usuario» (34) y «SLA por vencer» (35) · P-07 SOP-8 asignado (falta solo la respuesta, P-11) · confirmar el despliegue de v1.6.2 · manual PDF de la configuración de Jira.
 
 ## 4. Cómo verificar el estado real antes de cambiar algo
 
