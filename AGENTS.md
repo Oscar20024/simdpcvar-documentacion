@@ -8,19 +8,23 @@ Los archivos grandes son: `04-maestros/MAESTRO_WEB.md` (~400 KB), `04-maestros/M
 
 Orden mínimo para cualquier tarea:
 
-1. `00-contexto/01-proyecto-en-una-pagina.md`
-2. `00-contexto/05-reglas-limites-y-restricciones.md`
-3. `00-contexto/08-estado-versiones-y-pendientes.md` (qué es actual y qué quedó viejo)
-4. Lo específico de la tarea (índice de la sección 3).
+1. `00-contexto/13-como-continuar-el-trabajo.md` (dónde está cada cosa, en qué punto quedó, errores más caros)
+2. `00-contexto/01-proyecto-en-una-pagina.md`
+3. `00-contexto/05-reglas-limites-y-restricciones.md`
+4. `00-contexto/08-estado-versiones-y-pendientes.md` (qué es actual y qué quedó viejo)
+5. Si vas a tocar el VPS o la base: `00-contexto/12-vps-y-despliegue.md` y `00-contexto/11-base-de-datos-supabase.md` completos.
+6. Lo específico de la tarea (índice de la sección 3).
 
 ## 2. Hechos que no debes contradecir
 
 - La IA **sugiere indicios**; nunca «diagnostica». La palabra final es del **especialista fitosanitario** (RN-01, RN-06, SC-03). Excepción acotada: la IA puede marcar «Confirmado por IA» (alerta temprana) con 2+ cajas ≥ 0,70 o 3+ cajas ≥ 0,50; el aviso dice «falta la revisión del especialista».
-- Los avisos salen por **Telegram**, no por WhatsApp (SC-02). El informe original (RF10) dice WhatsApp; la diferencia está justificada, no se corrige el requerimiento.
+- Los avisos salen por **Telegram**, no por WhatsApp (SC-02). Las versiones anteriores del informe decían WhatsApp en RF10; la de 353 págs. ya dice Telegram, y el cambio se justifica con la SC-02.
 - Las **dos cámaras miran el mismo lateral** de la hilera desde el soporte T (dos fotos del mismo punto = doble evidencia); cada hilera se recorre en **dos pasadas**: LATERAL_A y LATERAL_B (SC-04).
 - Cada hilera tiene **10 segmentos fijos** de ≈20 m («segmento» = «zona» del informe). Los marcadores son los postes al inicio de cada segmento.
 - La app habla **solo con Django** (`/api/v1`). Nunca con Supabase. Las fotos van **directo del celular a Cloudinary** con un ticket firmado por Django.
-- Nadie salvo Django lee la base de datos (RLS sin políticas y REVOKE a `anon`/`authenticated` en Supabase).
+- Nadie salvo Django lee la base de datos (RLS sin políticas y REVOKE a `anon`/`authenticated` en Supabase). El esquema solo cambia con migraciones de Django.
+- El **VPS es compartido** con otros sistemas personales del propietario: solo se toca `/srv/riachuelo` y los contenedores `riachuelo-*` (ver `00-contexto/12-…`).
+- Ramas de trabajo: web `prueba2`, app `fase4-sincronizacion` (no `main`).
 - Los colores de la web indican **estado de revisión, nunca gravedad** (W-12).
 - La web **no crea ni edita datos de campo** (sesiones, fotos, secuencias); sí administra catálogos, cuentas, celulares y destinatarios.
 - Roles: Administrador, Especialista fitosanitario, Supervisor (web) y Operador de campo (app). Las cuentas de la web las crea el administrador; las de la app se piden desde la app y el administrador las aprueba sin elegir rol (SC-08).
@@ -38,10 +42,11 @@ Orden mínimo para cualquier tarea:
 | Requerimientos RF/RNF/RN, casos de uso, diagramas | `capitulo-08-analisis-y-diseno-del-sistema.md`, anexo 9, anexo 11, y `02-…/documentacion-del-sistema-y-guia-de-pruebas.md` (cómo se cumple cada uno hoy) |
 | Solicitudes de cambio SC-01…SC-09 | `01-documentacion-principal/anexos/anexo-37-ap-39-solicitud-de-cambio.md`, `anexo-42-…`, capítulo «Solicitudes de cambio» del doc 02 |
 | UX/UI, pantallas | `capitulo-09-diseno-ux-ui.md`, `03-manuales/` |
-| Base de datos (tablas, campos) | `capitulo-10-base-de-datos.md`, `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md` |
+| Base de datos (tablas, columnas, restricciones, seguridad, respaldo, qué no hacer) | `00-contexto/11-base-de-datos-supabase.md` (diccionario completo generado del código); diseño: `capitulo-10-base-de-datos.md`, `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md` |
 | Implementación, Git, APIs | `capitulo-11-implementacion-del-sistema.md`, `05-…/plataforma-web/docs/INTEGRACION_APP.md`, `04-maestros/MAESTRO_APP_MOVIL.md` §15 |
 | Seguridad y pruebas | `capitulo-12-seguridad-y-pruebas.md`, guías de prueba CP-W/CP-A del doc 02 |
-| Despliegue, VPS, Docker | `capitulo-13-despliegue.md`, `05-…/plataforma-web/docs/CONTEXTO_WEB.md` |
+| Despliegue, VPS, Docker, Traefik, operación y errores conocidos | `00-contexto/12-vps-y-despliegue.md`; además `05-…/plataforma-web/docs/CONTEXTO_WEB.md` §5–§6 y `capitulo-13-despliegue.md` |
+| Retomar el trabajo: repositorios, ramas, carpetas, servicios y siguiente paso | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
 | Investigación (instrumento, pretest, postest) | `capitulo-03…`, anexos 43–50 (`AI-xx`) |
 | Modelo YOLO, triage, entrenamiento | `00-contexto/07-inteligencia-artificial-yolo.md`, `05-…/plataforma-web/docs/adr/ADR-W-008…` |

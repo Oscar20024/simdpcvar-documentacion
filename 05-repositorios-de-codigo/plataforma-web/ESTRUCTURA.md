@@ -130,7 +130,8 @@ Generado con `git ls-files` (sin `node_modules/` ni librerías de terceros copia
 │   │   ├── ADR-W-010-segmentos-fijos-por-hilera.md
 │   │   ├── ADR-W-011-avisos-por-telegram.md
 │   │   ├── ADR-W-012-papelera-de-fotos.md
-│   │   └── ADR-W-013-ayuda-manuales-y-cabeceras.md
+│   │   ├── ADR-W-013-ayuda-manuales-y-cabeceras.md
+│   │   └── ADR-W-014-aprobar-cuentas-de-la-app-sin-rol.md
 │   ├── img/
 │   │   ├── web/
 │   │   │   ├── en-vivo-panel.webp
@@ -721,6 +722,12 @@ Documentación técnica del repositorio: `CONTEXTO_WEB.md` (contexto del servido
 | `docs/adr/ADR-W-011-avisos-por-telegram.md` | 29 | ADR-W-011 — Avisos por Telegram con foto, texto y enlace |
 | `docs/adr/ADR-W-012-papelera-de-fotos.md` | 26 | ADR-W-012 — Papelera de fotos (borrado individual a mano) |
 | `docs/adr/ADR-W-013-ayuda-manuales-y-cabeceras.md` | 55 | ADR-W-013 — Centro de ayuda, destinatarios guiados y cabeceras de seguridad |
+| `docs/adr/ADR-W-014-aprobar-cuentas-de-la-app-sin-rol.md` |  | ADR-W-014 — Aprobar las cuentas pedidas desde la app sin elegir rol (v1.6.1, SC-08) |
+| `docs/fuente_documentacion/LEEME.md` |  | Cómo se generan los PDF de la documentación del sistema y de los manuales (v1.6.1 y v1.6.2) |
+| `docs/fuente_documentacion/build.py`, `base.py`, `contenido.py`, `diagramas.py` |  | Arman `Documentacion_del_sistema_y_guia_de_pruebas.pdf` (HTML impreso con Chrome/Playwright, páginas numeradas con PyMuPDF) |
+| `docs/fuente_documentacion/manuales.py` |  | Corrige los manuales v1.6 → v1.6.1 estampando recuadros (cuentas de prueba, aprobación sin rol) |
+| `docs/fuente_documentacion/manuales_v162.py`, `paginas_acceso.py` | — | **Sin commit al 04/12/2026.** Arman los manuales v1.6.2 (página 3 con acceso, cuentas de prueba y QR del APK) |
+| `docs/fuente_documentacion/entregable_integrador.py`, `datos_entregable.py`, `entregable_a_md.py` | — | **Sin commit al 04/12/2026.** Llenan el Excel «ENTREGABLE INTEGRADOR» del curso y lo pasan a Markdown |
 | `docs/img/arquitectura_logica_v13.png` |  |  |
 | `docs/img/arquitectura_produccion.png` |  |  |
 | `docs/img/arquitectura_produccion_v13.png` |  |  |

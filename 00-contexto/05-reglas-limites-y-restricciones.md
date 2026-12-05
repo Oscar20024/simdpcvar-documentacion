@@ -60,7 +60,7 @@ Validación obligatoria: `python manage.py check`, `python manage.py makemigrati
 | Rendimiento | API p95 ≤ 1,5 s (RNF04); medido: bandeja 45–61 ms, caso 103 ms, mapa 268 ms con 100 000 fotos sintéticas |
 | Supabase Free | 500 MB; el proyecto se pausa si no se usa; ~1 KB por foto en la base |
 | Cloudinary Free | 25 créditos al mes (~1 000 fotos ≈ 10 créditos); 10 MB por foto |
-| VPS | 1 vCPU, 3,8 GB RAM, 48 GB; compartido con otro proyecto personal (no tocarlo) |
+| VPS | 1 vCPU, 3,8 GB RAM, 48 GB; **compartido con otros sistemas personales** (Traefik, OpenClaw y otros): solo se toca `/srv/riachuelo` y los contenedores `riachuelo-*`. Reglas completas en [`12-vps-y-despliegue.md`](12-vps-y-despliegue.md) §11 |
 
 ## Limitaciones declaradas en el informe (1.13)
 
@@ -75,7 +75,7 @@ Validación obligatoria: `python manage.py check`, `python manage.py makemigrati
 ## Seguridad y privacidad
 
 - Secretos solo en el servidor (`.env` del VPS con permisos 600); `.env.example` y `env.piloto.plantilla` sin valores.
-- RLS sin políticas y REVOKE a `anon`/`authenticated` en Supabase; solo Django se conecta (session pooler).
+- RLS sin políticas y REVOKE a `anon`/`authenticated` en Supabase; solo Django se conecta (session pooler). Lo que no se debe hacer con la base: [`11-base-de-datos-supabase.md`](11-base-de-datos-supabase.md) §9.
 - Fotos privadas en Cloudinary (`authenticated`), URLs firmadas y temporales.
 - Web: CSP sin JavaScript en línea, cookie CSRF HttpOnly, HSTS, cabeceras de seguridad (`CabecerasSeguridadMiddleware`), bloqueo por intentos, auditoría con contexto.
 - Celulares revocables desde la web; un celular revocado deja de sincronizar.

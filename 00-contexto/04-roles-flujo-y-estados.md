@@ -55,16 +55,19 @@ Los casos ya decididos por el especialista nunca cambian al reaplicar el triage 
 | `POSIBLE_PLAGA` | No es seguro; alguien debe ir a mirar (se ve en «Ubicar plaga») | No |
 | `DESCARTADO` | No era plaga (reflejo, tallo, hoja seca…) | No |
 | `EVIDENCIA_INSUFICIENTE` | La foto no permite decidir; hay que volver a fotografiar | No |
-| `DESCARTADO_POR_IA` | Estado de la foto/caso descartado automáticamente por el triage | No |
+
+«Descartada por la IA» **no es un estado de caso**: es el estado `DESCARTADO_POR_IA` de la tarea de análisis (`ai_tasks`), y esas fotos no abren caso. Los valores exactos de cada columna de estado están en [`11-base-de-datos-supabase.md`](11-base-de-datos-supabase.md) §12.
 
 En la web los colores indican la etapa de revisión, nunca la gravedad, y siempre van con texto (W-12).
 
 ## Otros estados útiles
 
-- **Cuenta:** `PENDIENTE_APROBACION` → activa; bloqueo por intentos; contraseña temporal (`mustChangePassword`).
-- **Calidad de foto (app):** `UTILIZABLE`, `REPETIR_EXPOSICION`, `REPETIR_NITIDEZ`, `PENDIENTE_REVISION_TECNICA`. El servidor crea tarea de IA para `UTILIZABLE` y `PENDIENTE_REVISION_TECNICA`.
-- **Captura en el servidor:** `SINCRONIZADO` al confirmarse la subida.
-- **Sesión:** una sesión `CLOSED` no se reabre; la sesión queda `SYNCED` en la app cuando todo se envió.
+- **Cuenta (`users.status`):** `PENDIENTE_APROBACION` → `ACTIVO`, o `RECHAZADO`; `BLOQUEADO` por el administrador. Aparte: bloqueo temporal por intentos fallidos y contraseña temporal (`mustChangePassword`).
+- **Análisis de IA (`ai_tasks.status`):** `PENDIENTE_DE_ANALISIS`, `EN_ANALISIS`, `INDICIO_SUGERIDO_POR_IA`, `SIN_INDICIOS_IA`, `DESCARTADO_POR_IA`, `ERROR_DE_ANALISIS`.
+- **Calidad de foto (app):** `UTILIZABLE`, `REPETIR_EXPOSICION`, `REPETIR_NITIDEZ`, `ERROR_CAMARA`, `PENDIENTE_REVISION_TECNICA`. El servidor crea tarea de IA para `UTILIZABLE` y `PENDIENTE_REVISION_TECNICA`.
+- **Captura en el servidor:** existe en `captures` solo cuando la subida se confirmó (`confirmed_at`); en la papelera tiene `trashed_at`.
+- **Sesión (`monitoring_sessions.status`):** `DRAFT`, `PREPARING`, `READY`, `ACTIVE`, `PAUSED`, `CLOSING`, `CLOSED`; una `CLOSED` no se reabre. En la app, la sesión queda `SYNCED` cuando todo se envió.
+- **Pasada:** `READY`, `ACTIVE`, `PAUSED`, `COMPLETED`, `INCOMPLETE`. **Secuencia:** `CREATED`, `COMMAND_SENT`, `PARTIAL`, `COMPLETE`, `INCOMPLETE`, `CANCELLED`.
 - **Foto en la papelera:** se puede restaurar durante 30 días; «Borrar para siempre» elimina servidor, nube y celulares (ADR-W-012).
 
 Diagramas de estado y de actividad: capítulo 8 y documento 02 («Estados de un caso»).

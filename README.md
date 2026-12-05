@@ -15,7 +15,7 @@ Este repositorio **no contiene código ejecutable**. Reúne en Markdown toda la 
 - **Solución.** Tres celulares Android en un **soporte tipo T** (un *controlador* y dos *cámaras*) recorren cada hilera por sus dos lados (lateral A y lateral B) y fotografían cada punto **sin internet**. Con señal, el controlador **sincroniza** con una **plataforma Django** en la nube; un **modelo YOLO** analiza cada foto y **sugiere indicios**; el **especialista fitosanitario** confirma o descarta en la web; al confirmarse, **Telegram** avisa al jefe de fundo y al supervisor con foto, lugar exacto y botón «Cómo llegar». La app tiene además «Ubicar plaga» para llegar a pie a la planta.
 - **Componentes.** App móvil (Expo/React Native) · Plataforma web + API `/api/v1` (Django 5.2 + HTMX + Leaflet) · Worker de IA (YOLO26n en ONNX) · Supabase PostgreSQL · Cloudinary · Telegram Bot API · VPS Hostinger con Docker y Traefik.
 - **En producción (piloto):** <https://monitoreo.agricolariachuelo.org> · salud: `/api/v1/health` → `{"status":"UP"}`.
-- **Versiones documentadas (19/11/2026):** web **v1.6.2** en código (en el servidor, hasta v1.6 mientras no se despliegue) · app **0.6.1** · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
+- **Versiones documentadas (04/12/2026):** web **v1.6.2** en GitHub (`630e4c5`; falta confirmar que el VPS la tiene) · app **0.6.1** · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
 - **Soporte:** portal de Jira Service Management <https://oscoscantonio.atlassian.net/servicedesk/customer/portal/1> (incidentes INC y solicitudes SOL con SLA).
 
 ## Mapa del repositorio
@@ -35,7 +35,10 @@ simdpcvar-documentacion/
 │   ├── 07-inteligencia-artificial-yolo.md
 │   ├── 08-estado-versiones-y-pendientes.md
 │   ├── 09-glosario-rapido.md
-│   └── 10-entregable-de-auditoria-y-manuales-v1-6-2.md   ← manuales v1.6.2 y Excel para la auditoría entre grupos
+│   ├── 10-entregable-de-auditoria-y-manuales-v1-6-2.md   ← manuales v1.6.2 y Excel para la auditoría entre grupos
+│   ├── 11-base-de-datos-supabase.md       ← Supabase a detalle: 41 tablas, diccionario, seguridad, respaldo, qué no hacer
+│   ├── 12-vps-y-despliegue.md             ← VPS compartido, Traefik, Docker, despliegue, operación, errores conocidos
+│   └── 13-como-continuar-el-trabajo.md    ← traspaso: dónde está cada cosa, en qué punto quedó, qué hacer primero
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos
 │   ├── 00-preliminares.md, 00-glosario.md
@@ -64,10 +67,12 @@ simdpcvar-documentacion/
 
 ## Orden de lectura recomendado
 
+0. **Si vas a continuar el trabajo:** [`00-contexto/13-como-continuar-el-trabajo.md`](00-contexto/13-como-continuar-el-trabajo.md) — en qué punto quedó y qué hacer primero.
 1. [`00-contexto/01-proyecto-en-una-pagina.md`](00-contexto/01-proyecto-en-una-pagina.md) — qué es, para quién, alcance y límites.
-2. [`02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md`](02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md) — el resumen más fiel del sistema **tal como funciona hoy** (17 págs. originales).
+2. [`02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md`](02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md) — el resumen más fiel del sistema **tal como funciona hoy** (v1.6.1).
 3. [`00-contexto/03-arquitectura-y-tecnologias.md`](00-contexto/03-arquitectura-y-tecnologias.md) y [`04-roles-flujo-y-estados.md`](00-contexto/04-roles-flujo-y-estados.md).
-4. Según la tarea: el capítulo del informe ([índice](01-documentacion-principal/README.md)), el maestro de la web o de la app, o la estructura de código en `05-repositorios-de-codigo/`.
+4. Si la tarea toca el servidor o la base: [`00-contexto/12-vps-y-despliegue.md`](00-contexto/12-vps-y-despliegue.md) y [`00-contexto/11-base-de-datos-supabase.md`](00-contexto/11-base-de-datos-supabase.md) **antes** de ejecutar nada.
+5. Según la tarea: el capítulo del informe ([índice](01-documentacion-principal/README.md)), el maestro de la web o de la app, o la estructura de código en `05-repositorios-de-codigo/`.
 
 ## Fuentes y fidelidad
 

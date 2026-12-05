@@ -15,7 +15,7 @@ Los requerimientos **oficiales** son los del informe (Tablas 27, 28 y 29 del cap
 | RF07 | Analizar las imágenes sincronizadas con IA y señalar posibles indicios | Cumple: YOLO en el servidor, cajas con clase y confianza, triage | — |
 | RF08 | Que el especialista visualice los indicios en la plataforma | Cumple: bandeja, caso con foto, cajas, zoom, la otra cámara y mapa | — |
 | RF09 | Que el especialista confirme o descarte | Cumple con cambio: Confirmado · Posible plaga · Descartado · Evidencia insuficiente; la IA puede confirmar sola como alerta temprana | SC-03 |
-| RF10 | Notificación automática vía **WhatsApp** al jefe de fundo y supervisor tras la confirmación | Cumple con cambio: **Telegram** (no WhatsApp) con foto, lugar y botones | SC-02 |
+| RF10 | Notificación automática vía **Telegram** al jefe de fundo y supervisor tras la confirmación (la versión de 353 págs. ya dice Telegram; las anteriores decían WhatsApp) | Cumple: **Telegram** con foto, lugar y botones | SC-02 |
 | RF11 | Exigir la vinculación de los tres dispositivos antes de iniciar el recorrido | Cumple: sin las dos cámaras conectadas y la prueba corta aprobada no se inicia una pasada | — |
 
 ## Requerimientos no funcionales (Tabla 28)

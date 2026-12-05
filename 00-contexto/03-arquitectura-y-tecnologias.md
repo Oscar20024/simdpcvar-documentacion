@@ -33,7 +33,7 @@ Principios (documento 02, capítulo «Infraestructura y ecosistema»):
 | API `/api/v1` | Django REST Framework, SimpleJWT (acceso 15 min, renovación 14 días con rotación y lista negra), drf-spectacular (OpenAPI en `/api/v1/schema`) | Contrato con la app. Errores con cuerpo `ApiErrorBody` y `traceId`. Agregar campos sí; quitar o renombrar no |
 | Plataforma web | Django 5.2 LTS, plantillas del servidor + HTMX 2, CSS propio, fuente Inter local, Leaflet 1.9.4 local con teselas Esri; gunicorn + WhiteNoise | Panel, bandeja, caso y decisión, descartadas por IA, mapa satelital, plano de hileras, sesiones, reportes CSV, avisos, estado de la IA, usuarios, celulares, destinatarios, catálogos, papelera, limpieza, auditoría, ayuda |
 | Worker de IA | `python manage.py worker_ia`; ONNX Runtime + NumPy; cola `ai_tasks` con `SELECT … FOR UPDATE SKIP LOCKED` | Analiza cada foto (mosaicos de 1280 px, 20 % de solape), aplica el triage, abre/actualiza casos, envía avisos y vacía la papelera vencida |
-| Base de datos | Supabase PostgreSQL (plan Free, São Paulo); psycopg 3; SQLite en desarrollo | ~38 tablas creadas por migraciones de Django (26 del dominio). CHECK de estados y rangos, auditoría de solo inserción con trigger, RLS sin políticas y REVOKE a `anon`/`authenticated`. Supabase Auth, Storage, Realtime y Data API **no se usan** |
+| Base de datos | Supabase PostgreSQL (plan Free, São Paulo); psycopg 3; SQLite en desarrollo | 41 tablas creadas por migraciones de Django (29 del sistema y 12 técnicas). CHECK de estados y rangos, auditoría de solo inserción con trigger, RLS sin políticas y REVOKE a `anon`/`authenticated`. Supabase Auth, Storage, Realtime y Data API **no se usan** |
 | Fotos | Cloudinary (plan Free), tipo `authenticated`, carpeta `riachuelo/piloto/{sesión}/{pasada}/{captura}`, transformaciones con nombre (miniatura) | Originales privados; miniaturas y foto del aviso por URL firmada |
 | Avisos | Telegram Bot API | Mensaje con foto, lote, hilera, lado, segmento, marcador y botones «Ver caso» y «Cómo llegar» |
 | Servidor | VPS Hostinger KVM 1 (Ubuntu 24.04, 1 vCPU, 3,8 GB RAM, 48 GB), Docker Compose, Traefik con Let's Encrypt; contenedores `web` (~700 MB, 0,8 CPU) y `worker` (~1,2 GB, 0,7 CPU), usuario sin privilegios y sistema de archivos de solo lectura | Producción del piloto en `monitoreo.agricolariachuelo.org` |
@@ -51,6 +51,8 @@ Principios (documento 02, capítulo «Infraestructura y ecosistema»):
 | `POST /captures/{id}/upload-ticket` → subida a Cloudinary → `POST /captures/upload` | Fotos (ticket v2.0; el multipart v1 queda por compatibilidad) |
 | `GET /captures/{id}` | Estado de una captura |
 | `GET /mobile/pest-reports?days=30` | Alertas para «Ubicar plaga» (desde web v1.3, ADR-W-007) |
+| `GET /mobile/deleted-captures` | Fotos que el administrador borró, para que la app quite su copia local (v1.3.1, ADR-W-008). Una sesión borrada responde `410 SESSION_DELETED` si se intenta volver a sincronizar |
+| `GET /schema` | Esquema OpenAPI (drf-spectacular) |
 
 Orden de sincronización de la app: SESSION → PASS → SEQUENCE_BATCH → CAPTURE → INCIDENT_BATCH → SESSION_CLOSE. Solo con Wi-Fi, app abierta y sin sesión de monitoreo abierta (o manual desde PANT-20).
 
@@ -67,7 +69,7 @@ Orden de sincronización de la app: SESSION → PASS → SEQUENCE_BATCH → CAPT
 | `notificaciones` | `notification_recipients`, `notification_recipient_lots`, `notifications` (un aviso por decisión y destinatario) |
 | `auditoria` | `audit_events` (solo inserción, con `trace_id`) |
 
-Códigos de catálogo estables compartidos por app y web, p. ej. lote `SWG1`, hilera `SWG1-H05`. Diccionario completo: capítulo 10 y `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md`.
+Códigos de catálogo estables compartidos por app y web, p. ej. lote `SWG1`, hilera `SWG1-H05`. Diccionario completo, columna por columna, con restricciones e índices reales: [`11-base-de-datos-supabase.md`](11-base-de-datos-supabase.md). Diseño original: capítulo 10 y `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md`.
 
 En el celular (SQLite, migraciones 001–005): `monitoring_sessions`, `session_devices`, `monitoring_passes`, `marker_changes`, `capture_sequences`, `captures`, `quality_results`, `incidents`, `sync_queue`, `remote_uploads`, `transfer_queue`, catálogos `cat_*`, `event_log`, etc.
 
@@ -79,7 +81,7 @@ El controlador lee el GPS cada 1 s; cada **secuencia** (una foto por cámara en 
 
 - **Desarrollo:** `iniciar.bat` en Windows (SQLite, datos de demostración `@demo.pe`, Cloudinary e IA simulados). App con Expo Go o APK `preview` contra backend simulado.
 - **Piloto:** VPS + Supabase `riachuelo-piloto` + Cloudinary real + Telegram real; APK perfil `piloto`.
-- **Despliegue web:** pruebas locales (307 en v1.6.1) → `git push` (rama `prueba2`) → en el VPS `git pull && bash deploy/actualizar.sh` (reconstruye, migra, reinicia en 1–2 min).
+- **Despliegue web** (detalle y precauciones del VPS compartido en [`12-vps-y-despliegue.md`](12-vps-y-despliegue.md)): pruebas locales (309 en v1.6.2) → `git push` (rama `prueba2`) → en el VPS `git pull && bash deploy/actualizar.sh` (reconstruye, migra, reinicia en 1–2 min).
 - **Despliegue app:** `npm run validate` → subir versión → `npm run build:apk:piloto` (EAS) → instalar la misma versión en los 3 celulares.
 
 ## Herramientas del equipo

@@ -1,6 +1,6 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **28/11/2026** (estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría).
+Corte de este repositorio: **04/12/2026** (estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
 
 ## Qué está ejecutándose ahora
 
@@ -28,6 +28,12 @@ Corte de este repositorio: **28/11/2026** (estado del sistema al 19/11/2026; el 
 | Doc. del sistema | v1.6.1 | Con cuentas de prueba |
 | Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
 | Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
+
+## Cambios del 04/12/2026 (solo documentación)
+
+- Nuevos [`11-base-de-datos-supabase.md`](11-base-de-datos-supabase.md) (41 tablas con diccionario completo generado de los modelos, restricciones, seguridad, respaldo y qué no hacer), [`12-vps-y-despliegue.md`](12-vps-y-despliegue.md) (máquina, acceso, Traefik, sistemas vecinos que no se tocan, despliegue, operación, problemas conocidos) y [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) (dónde está cada cosa, en qué punto quedó y qué hacer primero).
+- Revisión completa del repositorio: corregidos el número de tablas (41, no 38), la lista de la API (`/mobile/deleted-captures`, `/schema`), las pruebas (309), la estructura del repo web (ADR-W-014 y generadores de documentación) y los datos viejos del Jira.
+- Hallazgos nuevos: `manage.py respaldo` no funciona dentro del contenedor (sin `pg_dump` y con disco de solo lectura); el repo web tiene cambios sin commit (manuales v1.6.2 y sus scripts) que deben subirse **antes** de desplegar.
 
 ## Cambios del 27–28/11/2026 (manuales y entregable de auditoría)
 
@@ -69,17 +75,20 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 | Algunas secciones del informe | Las cámaras miran lados opuestos | Las dos cámaras miran el **mismo** lateral; laterales A y B en dos pasadas (SC-04) |
 | `AGENTS.md` de la app | CFG-4 / CFG-9; migraciones 001–004 | CFG-11; migraciones 001–005 |
 | `MAESTRO_APP_MOVIL.md` en `04-maestros/` | Encabezado de la v2.0 | El repo de la app guarda la v1.0 en PDF como histórico; la v2.0 es la vigente |
+| `CONTEXTO_WEB.md` (08/10) | Fundo en «Chincha»; carpeta de la PC `C:\Users\oscos\…`; sin modelo; WhatsApp | El fundo está en La Tinguiña (Ica); la carpeta es `C:\Users\lenovo\Videos\agricola-riachuelo-platform`; modelo 2026.10-v2; Telegram |
+| `deploy/LEEME.md` del repo web | Se instala y actualiza subiendo un `.tar.gz` | `/srv/riachuelo` es un clon de git (`prueba2`): `git pull && bash deploy/actualizar.sh` |
+| `ARQUITECTURA_DATOS.md` (05/10) | 38 tablas (26 del dominio); `sembrar_demo --solo-catalogos` permitido en piloto; respaldo con `manage.py respaldo` | 41 tablas (29 del sistema); el código prohíbe `sembrar_demo` entero en piloto; el respaldo no funciona dentro del contenedor (`11-…` §8) |
 
 ## Pendientes conocidos
 
-1. **Desplegar la web v1.6.2** (ya en GitHub, `630e4c5`): `git pull && bash deploy/actualizar.sh` en el VPS. **Antes de la auditoría entre grupos:** sin ella fallan CP-W35, CP-W36 y CP-W49 del entregable.
+1. **Subir y desplegar la web v1.6.2:** primero commit + push de los cambios locales del repo web (manuales v1.6.2 y sus scripts, sin commit al 04/12); luego en el VPS `cd /srv/riachuelo && git pull && bash deploy/actualizar.sh`. **Antes de la auditoría entre grupos:** sin ella fallan CP-W35, CP-W36 y CP-W49 del entregable.
 2. **Corregir el Word del informe:** el reemplazo de «WhatsApp» por «Telegram» también cambió textos históricos que deben conservar «WhatsApp» (en SC-02: «vía Telgram», «Telegram Bot API requiere una cuenta de empresa en Meta», «Se retira el cliente de Telegram»; en 14.7.5: «reemplazó a Telegram Bot API»; en la retrospectiva: «Telegram Cloud API, luego reemplazado por Telegram»). En este repo se dejaron con «WhatsApp».
 3. **Aprobación de SC-02 a SC-09** por el Comité de Control de Cambios.
 4. **Modelo IA v3** con 150–200 fotos propias (100+ con chanchito, incluir sanas); medir falsas alarmas.
 5. **Marcadores reales con coordenadas** y contornos de lotes, para que «Ubicar plaga» y el mapa sean exactos.
 6. Prueba de campo completa: jornada larga, cierre, sincronización con el piloto y decisión de casos reales.
 7. **iPhone** (Fase 5) sin validar.
-8. Seguridad del VPS: restringir la red de Supabase a la IP del VPS, firewall, respaldos periódicos con `python manage.py respaldo` y prueba de restauración (SLA-09); evaluar plan pagado de Supabase (el Free se pausa).
+8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos **fuera del contenedor** (`manage.py respaldo` no funciona dentro: sin `pg_dump` y con disco de solo lectura) y prueba de restauración (SLA-09, CP-W68); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
 9. Login sin internet lento en celulares de gama baja (PBKDF2 ≈ 9,7 s en Galaxy A03): calibrar.
 10. Si el controlador pasa a segundo plano, las cámaras se desconectan: mantener la app del controlador en pantalla.
 11. Jira: que la plataforma reporte sus propias fallas (health con estado del worker o tickets desde Django, SC-10), tablero SCRUM desactualizado, avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira, actualizar 14.7.10 del informe. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
