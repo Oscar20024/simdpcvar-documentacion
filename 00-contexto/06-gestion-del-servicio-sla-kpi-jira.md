@@ -98,6 +98,8 @@ Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas, todos 
 | Tipo de solicitud | «INC-MON Alerta por correo» (id 43, Incident, oculto). Se asignará al canal de correo antes de volver obligatorios los campos de INC (si no, los correos de UptimeRobot dejarían de crear tickets) |
 | Colas | «Todos los abiertos» (`statusCategory != Done`), «Asignados a mí», «P1 y P2 sin resolver». Antes «All open» mostraba también cancelados y completados |
 
+**Segunda parte (05/12, 03:40–05:00):** formulario INC con los 5 campos (opcionales, con ayuda) y nombres de estado para el cliente; flujo de incidentes con **Esperando por el cliente** y transiciones «Pedir información» (131) y «Respuesta del usuario» (141); pausa del SLA de restablecimiento también en Pending; reglas **R-01** (prioridad por impacto × urgencia, 4 reglas), **R-04** (el usuario responde → En atención) y **R-05** (cierre automático diario de lo resuelto hace 2 días); colas «Esperando al usuario» y «SLA por vencer (menos de 1 h)». Probado con SOP-9. El monitor sigue entrando por INC.
+
 El diseño completo, el estado paso a paso y lo que falta están en [`14-soporte-jira-incidentes-sla-y-logs.md`](14-soporte-jira-incidentes-sla-y-logs.md).
 
 ### Pendientes / opciones no implementadas

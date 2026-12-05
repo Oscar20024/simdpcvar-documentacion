@@ -6,6 +6,42 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 05/12/2026 (03:40–05:00 Lima) — Jira: núcleo mínimo aplicado y probado (con Claude en Chrome)
+
+**Quién:** propietario (dio permiso para terminar Jira desde Chrome) + Claude. El propietario hizo commit y push de la documentación (`bed7706`); el repo web lo sube él.
+
+### Hecho en Jira SOP (verificado por la API)
+| Qué | Detalle |
+|---|---|
+| Formulario INC | Componente afectado, Impacto, Urgencia, Fecha y hora en que ocurrió, Código de soporte (traceId): opcionales y con texto de ayuda. Agregados a las pantallas 10001/10002 (los creados por API no aparecían en el editor hasta estar en una pantalla) |
+| Nombres para el cliente (INC) | Recibido · En atención · En espera de un proveedor externo · Esperando tu respuesta · Resuelto: avísanos si sigue fallando · Cerrado · Cancelado |
+| Flujo de incidentes | Estado Esperando por el cliente (10004); transiciones nuevas 131 «Pedir información» (1, 10005 → 10004) y 141 «Respuesta del usuario» (10004 → 10005); Resolve 111 también desde 10004 y 10006; Cancel 101 también desde 10004. Hecho con la API `workflows/update`, validada antes (0 errores) |
+| SLA restablecimiento | Pausa en Esperando por el cliente **y Pending**. Se mantiene la parada en Completado (simplificación: una reapertura abre ciclo nuevo) |
+| Reglas | R-01 P1/P2/P3/P4 (prioridad por matriz), R-04 (respuesta del usuario → En atención), R-05 (cierre diario 09:00 de lo resuelto hace 2 días). 8 reglas activas con las 2 del monitor |
+| Colas | Todos los abiertos · Asignados a mí · P1 y P2 sin resolver · Esperando al usuario · SLA por vencer (menos de 1 h) |
+| Prueba | SOP-9 «[PRUEBA] CP-J01…»: prioridad High por matriz; Pedir información → primera respuesta cumplida y restablecimiento en pausa; comentario del informador → R-04 lo devolvió a En atención; cancelado con «Cancelado por el usuario»; ambos SLA cumplidos. Etiqueta `prueba` |
+| SOP-8 | Asignado al Project Manager; componente «Inicio de sesión, cuentas o permisos» |
+
+### Decisiones tomadas en la sesión
+- **El monitor sigue en INC**: el tipo INC-MON (id 43) no aparece en el selector del canal de correo; como los campos son opcionales, no hace falta.
+- **SLA simplificado**: no se pausa en Completado (el diseño original exigía una regla de cierre para no dejar relojes en pausa).
+- **R-01 como 4 reglas** con formato conocido, en lugar de una con tabla de búsqueda.
+- **R-04** compara autor del comentario con el informador (sirve también cuando reporta un integrante del equipo).
+- **No se tocó** R-02/R-03 (monitor), el flujo SOL ni el acceso al portal.
+
+### Pendiente y por qué
+| # | Pendiente | Motivo | Cómo |
+|---|---|---|---|
+| P-11 | Responder a SOP-8 | El sistema de la IA bloqueó el comentario público (mensaje a un cliente sin confirmación expresa) | Propietario o agente, desde SOP-8 → «Responder al cliente» con el texto de abajo, y luego transición «Pedir información» |
+| P-12 | R-10 respaldos ↔ Jira | Se hará con la instalación en el VPS | `14-…` §5.3: regla con disparador «Webhook entrante»; URL y secreto a `.env.piloto` |
+| P-13 | CP-J04 (monitor) con correo de prueba | Requiere enviar un correo desde la cuenta del monitor | Solo con la cola de P1 vacía; asunto «[PRUEBA] Monitor is DOWN…» y luego «…UP» |
+| P-14 | Verificar R-05 | Su primera ejecución es el 05/12 09:00 | Revisar que SOP-4 quedó «Cerrada» y el registro de auditoría de la regla |
+| P-15 | Actualizar 14.7.10 del informe (Word) | Documento del propietario | Con la tabla «Estado de implementación» de `14-…` |
+
+Texto sugerido para SOP-8: «Hola, gracias por reportarlo. Para revisar el error al iniciar sesión necesitamos: 1) ¿fue en la plataforma web o en la app móvil (y en qué celular)? 2) la hora aproximada; 3) el mensaje exacto o una captura; 4) el correo de la cuenta con la que intentaste entrar (no escribas la contraseña). Si la pantalla muestra un código de soporte, inclúyelo.»
+
+---
+
 ## 05/12/2026 (madrugada, 00:00–03:40 Lima) — Jira aplicado en parte, respaldos y logs listos
 
 **Quién:** propietario + Claude (sesión con agentes: analista, desarrollador, 2 revisores, verificador).
