@@ -34,7 +34,8 @@ simdpcvar-documentacion/
 │   ├── 06-gestion-del-servicio-sla-kpi-jira.md
 │   ├── 07-inteligencia-artificial-yolo.md
 │   ├── 08-estado-versiones-y-pendientes.md
-│   └── 09-glosario-rapido.md
+│   ├── 09-glosario-rapido.md
+│   └── 10-entregable-de-auditoria-y-manuales-v1-6-2.md   ← manuales v1.6.2 y Excel para la auditoría entre grupos
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos
 │   ├── 00-preliminares.md, 00-glosario.md
@@ -43,7 +44,8 @@ simdpcvar-documentacion/
 │   ├── anexos/                   ← 81 anexos (AP = proyecto PMBOK, AI = investigación, AS = Scrum, AT = técnicos)
 │   └── media/                    ← figuras del informe
 ├── 02-documentacion-del-sistema-y-pruebas/
-│   └── documentacion-del-sistema-y-guia-de-pruebas.md   ← qué hace el sistema, RF/RNF/RN, SC, casos de prueba
+│   ├── documentacion-del-sistema-y-guia-de-pruebas.md   ← qué hace el sistema, RF/RNF/RN, SC, casos de prueba
+│   └── entregable-integrador-casos-de-prueba.md          ← el Excel de la auditoría en texto (116 casos)
 ├── 03-manuales/
 │   ├── manual-de-usuario-plataforma-web.md
 │   ├── manual-de-usuario-app-movil.md
@@ -73,7 +75,7 @@ simdpcvar-documentacion/
 |---|---|---|
 | `01-documentacion-principal/` | `Documentacion_Actual_19-11-26_revisada.docx` (348 págs.) convertido con pandoc, y actualizado a mano con los cambios de la versión PDF de 353 págs. (`Documentacion_principal.pdf`, noviembre 2026) | pandoc a GFM, con la numeración automática de Word convertida en texto (para conservar «14.7.10», etc.), tablas simplificadas y partido por capítulo y anexo. Cambios de la versión de 353 págs.: Leaflet sobre teselas Esri y OpenStreetMap; prototipo descrito como «soporte» (ya no «vestible» ni «mochila»); cámaras A y B que fotografían la hilera; avisos por Telegram en RF10, acta, canales de soporte e instrumentos. |
 | `02-documentacion-del-sistema-y-pruebas/` | Fuente HTML del PDF «Documentación del sistema y guía de pruebas» v1.6.1 | pandoc HTML → GFM. Los diagramas SVG no se incluyen. |
-| `03-manuales/` | PDF «Manual de usuario · Plataforma web» (43 págs.) y «· App móvil» (35 págs.), v1.6.1 | Texto extraído del PDF con PyMuPDF (sin el texto viejo tapado por las correcciones) + capturas. Las tablas del PDF quedan como texto. |
+| `03-manuales/` | PDF «Manual de usuario · Plataforma web» (44 págs.) y «· App móvil» (36 págs.), v1.6.2 (v1.6.1 + página 3 de acceso para evaluadores) | Texto extraído del PDF con PyMuPDF (sin el texto viejo tapado por las correcciones) + capturas. Las tablas del PDF quedan como texto. |
 | `06-figuras/` | Las imágenes de las carpetas 01 y 03 | Cada figura se miró y se transcribió a mano: qué muestra, todo su texto y, en el informe, si sigue vigente frente al sistema actual. En las capturas de los manuales se agrega el texto reconocido por OCR. El capítulo o manual enlaza cada transcripción justo debajo de la imagen. |
 | `04-maestros/` | Archivos maestros en Markdown (MAESTRO_WEB v1.0, MAESTRO_APP_MOVIL v2.0) | Copia directa. |
 | `05-repositorios-de-codigo/` | Repositorios `agricola-riachuelo-platform` (commit `97575dc`) y `riachuelo-mobile` (commit `7a95da6` + trabajo local) | `git ls-files` + comentario de cabecera de cada archivo; copias de su documentación. |

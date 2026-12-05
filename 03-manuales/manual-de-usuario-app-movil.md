@@ -24,7 +24,7 @@ Agrícola Riachuelo S.A.C. · Sistema de monitoreo fitosanitario de la vid Curso
 
 Noviembre 2026
 
-Web v1.6 · App 0.6.1
+Web v1.6.2 · App 0.6.1
 
 <!-- página 2 -->
 
@@ -32,125 +32,166 @@ Web v1.6 · App 0.6.1
 
 Conoce la app
 
-3
+4
 
 2
 
 Antes de salir al campo
 
-5
+6
 
 3
 
 Instalar e ingresar
 
-6
+7
 
 4
 
 Elegir la función del celular
 
-8
+9
 
 5
 
 Controlador: panel y catálogos
 
-10
+11
 
 6
 
 Nueva sesión y vincular las cámaras
 
-12
+13
 
 7
 
 Prueba corta
 
-14
+15
 
 8
 
 Nueva pasada
 
-16
+17
 
 9
 
 Pasada activa: capturar
 
-17
+18
 
 10
 
 Si una foto sale mal: repetir
 
-18
+19
 
 11
 
 Cambiar marcador y pausar
 
-20
+21
 
 12
 
 Terminar la pasada y seguir
 
-22
+23
 
 13
 
 Cerrar la sesión de monitoreo
 
-24
+25
 
 14
 
 Sincronizar
 
-25
+26
 
 15
 
 Incidencias, fotos guardadas y ajustes
 
-27
+28
 
 16
 
 Funciones de cámara
 
-29
+30
 
 17
 
 Ubicar plaga
 
-31
+32
 
 18
 
 Sin internet: qué funciona
 
-33
+34
 
 19
 
 Problemas frecuentes
 
-34
+35
 
 20
 
 Resumen de la jornada
 
-35
+36
 
 ### Contenido
 
+Antes del capítulo 1 · página 3: **Descargar la app y cuentas de prueba (enlace y QR del APK, instalación, cuentas y qué se puede probar con uno, dos o tres celulares)**.
+
 <!-- página 3 -->
+
+ANTES DE EMPEZAR · evaluadores
+
+## Descargar la app y cuentas de prueba
+
+**En pocas palabras:** la app se descarga desde el **enlace oficial de compilación** (archivo APK para Android). Abre el enlace en el celular o escanea su QR, instálala y entra con la cuenta de prueba. Para la jornada completa se necesitan **tres celulares Android** con la misma versión y una red Wi-Fi local.
+
+### 1 Enlace de descarga y cuentas
+
+| | Plataforma web | App móvil · Android (APK) |
+|---|---|---|
+| Enlace | <https://monitoreo.agricolariachuelo.org/ingresar/?next=/> | Enlace de la compilación de Expo **[omitido]** (está en el PDF, con su código QR) |
+| Usuario | testeador@gmail.com | testeador2@gmail.com |
+| Contraseña | **[omitido]** | **[omitido]** |
+| Roles | Administrador, Especialista fitosanitario y Supervisor | Operador de campo: controlador, cámaras, sincronizar y «Ubicar plaga» |
+| Versión | Web v1.6.2 | Riachuelo Monitoreo 0.6.1 |
+
+### 2 Instalar paso a paso
+
+1. **Abre el enlace en el celular.** O escanea el QR azul. Se abre la página de Expo con el botón «Install».
+2. **Descarga el APK.** Pulsa «Install». El navegador descarga el archivo de instalación.
+3. **Instálalo.** Abre el archivo. Si Android lo pide, permite «Instalar apps desconocidas» para el navegador; si aparece Play Protect, toca «Instalar de todas formas».
+4. **Ingresa con internet.** Abre «Riachuelo Monitoreo», escribe la cuenta de prueba y pulsa «Ingresar» (capítulo 3).
+5. **Elige la función.** Controlador, Cámara 1 o Cámara 2 (capítulo 4).
+6. **Repite en los otros celulares.** Los tres con la versión 0.6.1 (Ajustes → App).
+
+### 3 Qué puedes probar según los celulares que tengas
+
+| Equipos | Qué se puede comprobar |
+|---|---|
+| 1 celular | Ingreso con y sin internet · «Crear cuenta» y «¿Olvidaste tu contraseña?» · elegir la función · Controlador → Catálogos → Actualizar · Cámara → «Modo prueba» (calidad y tiempo de evaluación de cada foto) · «Ubicar plaga» · Ajustes. |
+| 2 celulares | Lo anterior y la vinculación por QR de una cámara: la app no deja continuar sin las dos cámaras conectadas (exige los tres equipos). |
+| 3 celulares + Wi-Fi local | La jornada completa: vincular, prueba corta, pasadas lateral A y B, capturar, repetir la foto, cambiar marcador, cerrar la sesión y sincronizar. Luego la sesión y sus fotos aparecen en la web. |
+
+**Si el enlace no abre.** Pide el enlace actualizado al responsable técnico. El APK también se puede copiar de un celular que ya lo tenga. La app solo está validada en Android.
+
+**Cuentas compartidas.** No cambies la contraseña. Una cuenta pedida con «Crear cuenta» queda pendiente hasta que el administrador la apruebe en la web y entra como operador de campo.
+
+<!-- página 4 -->
 
 EN POCAS PALABRAS
 
@@ -226,7 +267,7 @@ CAPÍTULO 1
 
 app 0.6.1
 
-<!-- página 4 -->
+<!-- página 5 -->
 
 ### 3 Las palabras que verás
 
@@ -286,7 +327,7 @@ Cuentas compartidas No cambies su contraseña. Si pides una cuenta nueva con «C
 
 !
 
-<!-- página 5 -->
+<!-- página 6 -->
 
 EN POCAS PALABRAS
 
@@ -308,11 +349,11 @@ Los 3 celulares tienen la misma versión de la app (Ajustes → App). Cada perso
 
 Router o hotspot encendido; los 3 celulares en la misma red Wi-Fi. Cámara 1 a la izquierda y Cámara 2 a la derecha del soporte, bien ajustadas. Ubicación (GPS) encendida en el controlador. Pantalla del controlador siempre encendida y con la app abierta durante la pasada. Más de 3 GB libres en cada celular.
 
-<!-- página 6 -->
+<!-- página 7 -->
 
 EN POCAS PALABRAS
 
-La app se instala con un archivo APK que entrega el responsable técnico. Después inicias sesión con tu correo y contraseña. Los tres celulares deben tener la misma versión.
+La app se instala con un archivo APK para Android: descárgalo del enlace de la página 3 o pídelo al responsable técnico. Después inicias sesión con tu correo y contraseña. Los tres celulares deben tener la misma versión.
 
 1
 
@@ -372,7 +413,7 @@ todos
 
 Instala el APK
 
-Abre el archivo en el celular y permite «instalar apps desconocidas» si te lo pide.
+Descárgalo (enlace en la pág. 3), ábrelo y permite «instalar apps desconocidas».
 
 1
 
@@ -398,7 +439,7 @@ Cuenta de prueba Usuario testeador2@gmail.com · contraseña [omitido] (operador
 
 i
 
-<!-- página 7 -->
+<!-- página 8 -->
 
 Crear cuenta (queda pendiente de aprobación).
 
@@ -414,7 +455,7 @@ Sin internet Si fallas 5 veces la contraseña sin internet, el ingreso se bloque
 
 > **Captura transcrita:** Pantalla para pedir una contraseña nueva: solo pide el correo y envía la solicitud al administrador. [Transcripción completa](../06-figuras/manual-app/03-recuperar-contrasena.md)
 
-<!-- página 8 -->
+<!-- página 9 -->
 
 EN POCAS PALABRAS
 
@@ -486,7 +527,7 @@ Si falta un permiso (ubicación o cámara), la app lo pide.
 
 2
 
-<!-- página 9 -->
+<!-- página 10 -->
 
 Para cambiar después
 
@@ -494,7 +535,7 @@ Ajustes → «Cambiar función». Si el controlador tiene datos sin sincronizar,
 
 3
 
-<!-- página 10 -->
+<!-- página 11 -->
 
 EN POCAS PALABRAS
 
@@ -560,7 +601,7 @@ Baja los datos del fundo.
 
 2
 
-<!-- página 11 -->
+<!-- página 12 -->
 
 1
 
@@ -620,7 +661,7 @@ La fila «Catálogos» muestra la fecha de la última descarga.
 
 7
 
-<!-- página 12 -->
+<!-- página 13 -->
 
 EN POCAS PALABRAS
 
@@ -680,7 +721,7 @@ Aparece el QR para vincular.
 
 3
 
-<!-- página 13 -->
+<!-- página 14 -->
 
 1
 
@@ -758,7 +799,7 @@ Solo se puede seguir con las dos cámaras conectadas.
 
 3
 
-<!-- página 14 -->
+<!-- página 15 -->
 
 EN POCAS PALABRAS
 
@@ -824,7 +865,7 @@ controlador
 
 4
 
-<!-- página 15 -->
+<!-- página 16 -->
 
 Resultado
 
@@ -838,7 +879,7 @@ Foto de mala calidad
 
 La comunicación está bien; revisa el lente y la luz.
 
-<!-- página 16 -->
+<!-- página 17 -->
 
 EN POCAS PALABRAS
 
@@ -924,7 +965,7 @@ Se abre la pasada activa.
 
 5
 
-<!-- página 17 -->
+<!-- página 18 -->
 
 EN POCAS PALABRAS
 
@@ -1038,7 +1079,7 @@ La captura sale sola cada intervalo, solo con el celular quieto.
 
 4
 
-<!-- página 18 -->
+<!-- página 19 -->
 
 EN POCAS PALABRAS
 
@@ -1098,7 +1139,7 @@ Solo repite esa cámara (o las dos si fallaron ambas).
 
 2
 
-<!-- página 19 -->
+<!-- página 20 -->
 
 En automático La repetición sale sola antes de la siguiente captura.
 
@@ -1114,7 +1155,7 @@ El aviso desaparece y vuelve el botón CAPTURAR.
 
 4
 
-<!-- página 20 -->
+<!-- página 21 -->
 
 EN POCAS PALABRAS
 
@@ -1174,7 +1215,7 @@ Arriba está «Siguiente segmento» seleccionado: basta «Confirmar».
 
 2
 
-<!-- página 21 -->
+<!-- página 22 -->
 
 Para pausar
 
@@ -1182,7 +1223,7 @@ Para pausar
 
 3
 
-<!-- página 22 -->
+<!-- página 23 -->
 
 EN POCAS PALABRAS
 
@@ -1260,7 +1301,7 @@ Y elige: Crear LATERAL B, Repetir lateral, Otra hilera, Vincular cámaras o Cerr
 
 3
 
-<!-- página 23 -->
+<!-- página 24 -->
 
 1
 
@@ -1280,7 +1321,7 @@ Lateral B: el recorrido es de vuelta.
 
 2
 
-<!-- página 24 -->
+<!-- página 25 -->
 
 EN POCAS PALABRAS
 
@@ -1324,7 +1365,7 @@ controlador
 
 1
 
-<!-- página 25 -->
+<!-- página 26 -->
 
 EN POCAS PALABRAS
 
@@ -1396,7 +1437,7 @@ Con errores, usa «Reintentar errores».
 
 3
 
-<!-- página 26 -->
+<!-- página 27 -->
 
 Después de sincronizar Las fotos aparecen en la web en la sesión correspondiente y la IA las analiza en segundos. Las cámaras borran su copia solo cuando el controlador ya la sincronizó.
 
@@ -1406,7 +1447,7 @@ Con Wi-Fi, la app sincroniza sola si no hay una sesión abierta.
 
 4
 
-<!-- página 27 -->
+<!-- página 28 -->
 
 EN POCAS PALABRAS
 
@@ -1472,7 +1513,7 @@ todos
 
 2
 
-<!-- página 28 -->
+<!-- página 29 -->
 
 2
 
@@ -1540,7 +1581,7 @@ Ayudas de la interfaz.
 
 4
 
-<!-- página 29 -->
+<!-- página 30 -->
 
 EN POCAS PALABRAS
 
@@ -1594,7 +1635,7 @@ No toques nada: la franja muestra conexión, pendientes y la última captura.
 
 2
 
-<!-- página 30 -->
+<!-- página 31 -->
 
 Calidad Cada foto se revisa en la misma cámara en menos de 2 segundos: exposición (muy oscura o quemada) y nitidez (movida). Resultados: Utilizable, Repetir exposición, Repetir nitidez o Pendiente de revisión técnica.
 
@@ -1610,7 +1651,7 @@ Si se pierde el controlador: «Reescanear QR» o «Abandonar sesión».
 
 4
 
-<!-- página 31 -->
+<!-- página 32 -->
 
 EN POCAS PALABRAS
 
@@ -1664,7 +1705,7 @@ Ves el lugar: lote, hilera, lado, plantas y marcador.
 
 3
 
-<!-- página 32 -->
+<!-- página 33 -->
 
 1
 
@@ -1704,7 +1745,7 @@ Con internet se actualiza sola cada 2 minutos; sin internet usa la última copia
 
 3
 
-<!-- página 33 -->
+<!-- página 34 -->
 
 EN POCAS PALABRAS
 
@@ -1740,7 +1781,7 @@ CAPÍTULO 18
 
 todos
 
-<!-- página 34 -->
+<!-- página 35 -->
 
 EN POCAS PALABRAS
 
@@ -1796,7 +1837,7 @@ CAPÍTULO 19
 
 todos
 
-<!-- página 35 -->
+<!-- página 36 -->
 
 EN POCAS PALABRAS
 

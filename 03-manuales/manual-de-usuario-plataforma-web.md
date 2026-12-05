@@ -24,7 +24,7 @@ Agrícola Riachuelo S.A.C. · Sistema de monitoreo fitosanitario de la vid Curso
 
 Noviembre 2026
 
-Web v1.6 · App 0.6.1
+Web v1.6.2 · App 0.6.1
 
 <!-- página 2 -->
 
@@ -32,119 +32,164 @@ Web v1.6 · App 0.6.1
 
 Conoce la plataforma
 
-3
+4
 
 2
 
 Ingresar, cambiar la contraseña y salir
 
-5
+6
 
 3
 
 La pantalla y la ayuda de cada página
 
-7
+8
 
 4
 
 Panel del fundo
 
-9
+10
 
 5
 
 Bandeja de casos
 
-11
+12
 
 6
 
 Revisar y decidir un caso
 
-13
+14
 
 7
 
 Descartadas por la IA
 
-17
+18
 
 8
 
 Mapa y plano de hileras
 
-18
+19
 
 9
 
 Sesiones y fotos
 
-20
+21
 
 10
 
 Reportes
 
-23
+24
 
 11
 
 Avisos por Telegram
 
-24
+25
 
 12
 
 Estado de la IA
 
-26
+27
 
 13
 
 Usuarios y celulares
 
-28
+29
 
 14
 
 Destinatarios de avisos
 
-31
+32
 
 15
 
 Catálogos del fundo
 
-34
+35
 
 16
 
 Papelera y limpieza de fotos
 
-36
+37
 
 17
 
 Auditoría
 
-39
+40
 
 18
 
 Ayuda, manuales y uso en el celular
 
-41
+42
 
 19
 
 Problemas frecuentes
 
-43
+44
 
 ### Contenido
 
+Antes del capítulo 1 · página 3: **Acceso para evaluadores (enlace de ingreso, cuenta de prueba con los tres roles, descarga de la app y acciones con efectos reales)**.
+
 <!-- página 3 -->
+
+ANTES DE EMPEZAR · evaluadores y auditores
+
+## Acceso para evaluadores
+
+**En pocas palabras:** lo necesario para probar el **sistema real**: ingreso a la web, cuenta de prueba con los tres roles, **descarga de la app móvil** (Android) y qué acciones tienen efectos reales.
+
+### 1 Enlaces y cuentas de prueba
+
+| | Plataforma web | App móvil · Android (APK) |
+|---|---|---|
+| Enlace | <https://monitoreo.agricolariachuelo.org/ingresar/?next=/> | Enlace de la compilación de Expo **[omitido]** (está en el PDF, con su código QR) |
+| Usuario | testeador@gmail.com | testeador2@gmail.com |
+| Contraseña | **[omitido]** | **[omitido]** |
+| Roles | Administrador, Especialista fitosanitario y Supervisor | Operador de campo: controlador, cámaras, sincronizar y «Ubicar plaga» |
+| Versión | Web v1.6.2 | Riachuelo Monitoreo 0.6.1 |
+
+En el PDF cada tarjeta trae un código QR con su enlace, y los enlaces se abren con un clic.
+
+### 2 Instalar la app en un celular Android
+
+1. **Abre el enlace de descarga en el celular.** O escanea el QR de la tarjeta azul con la cámara.
+2. **Pulsa «Install» y descarga el APK.** Es el archivo de instalación de Android (no está en Play Store).
+3. **Ábrelo y permite la instalación.** Si Android lo pide, activa «Instalar apps desconocidas» para el navegador; si sale un aviso de Play Protect, toca «Instalar de todas formas».
+4. **Ingresa con internet la primera vez.** Abre «Riachuelo Monitoreo» y entra con la cuenta de la app. Luego puedes entrar sin internet hasta 7 días.
+5. **Misma versión en los tres celulares.** Revísalo en Ajustes → App (0.6.1). La app solo está validada en Android.
+
+### 3 Acciones con efectos reales
+
+| Acción | Qué pasa | Cómo probarla sin riesgo |
+|---|---|---|
+| Confirmar un caso | Envía avisos reales por Telegram a los destinatarios del lote. | Confirma solo lo que sea plaga. Para probar Telegram usa «Enviar prueba» en Destinatarios. |
+| Borrar para siempre | La foto se pierde en el servidor, la nube y los celulares. | Usa «Eliminar esta foto» y luego «Restaurar» desde la Papelera. |
+| Limpieza de fotos | Borra fotos en bloque y no se deshace. | Solo pulsa «Calcular». |
+| Eliminar sesión | Borra una salida al campo completa. | No la ejecutes sobre sesiones reales. |
+| Revocar un celular | Ese celular deja de sincronizar; no se deshace. | No revoques celulares en uso. |
+| Catálogos | La app ubica las fotos con ellos. | Crea un lote «QA» y desactívalo al terminar. |
+
+**Cuentas compartidas.** No cambies su contraseña ni las bloquees: las usan todos los evaluadores. Para probar un rol suelto, el bloqueo por intentos o la contraseña temporal, crea una cuenta nueva en «Usuarios → Nueva cuenta» (capítulo 13).
+
+**Cómo reportar un hallazgo.** Anota el ID del caso de prueba, la fecha y la hora, la cuenta usada, los pasos, lo esperado y lo obtenido, y una captura con la dirección (URL). Toda acción queda en **Auditoría** con usuario y hora.
+
+<!-- página 4 -->
 
 EN POCAS PALABRAS
 
@@ -246,7 +291,7 @@ CAPÍTULO 1
 
 inicio
 
-<!-- página 4 -->
+<!-- página 5 -->
 
 Estado
 
@@ -330,7 +375,7 @@ No cambies su contraseña ni la bloquees: la usan todos los evaluadores. Para pr
 
 !
 
-<!-- página 5 -->
+<!-- página 6 -->
 
 EN POCAS PALABRAS
 
@@ -384,7 +429,7 @@ Llegas al Panel. Si tu contraseña es temporal, primero pasas a «Cambiar contra
 
 2
 
-<!-- página 6 -->
+<!-- página 7 -->
 
 1
 
@@ -478,7 +523,7 @@ Escribe la nueva dos veces: 8 o más caracteres, con letras y números.
 
 2
 
-<!-- página 7 -->
+<!-- página 8 -->
 
 EN POCAS PALABRAS
 
@@ -576,7 +621,7 @@ orientación
 
 8
 
-<!-- página 8 -->
+<!-- página 9 -->
 
 1
 
@@ -608,7 +653,7 @@ Ayuda completa En el menú, Ayuda y manuales reúne este manual, el de la app m�
 
 3
 
-<!-- página 9 -->
+<!-- página 10 -->
 
 EN POCAS PALABRAS
 
@@ -658,7 +703,7 @@ Cada tarjeta es un indicador del periodo; tócala para ver la lista filtrada.
 
 3
 
-<!-- página 10 -->
+<!-- página 11 -->
 
 Si algo no funciona
 
@@ -696,7 +741,7 @@ Avisos enviados
 
 Mensajes de Telegram enviados (y con error).
 
-<!-- página 11 -->
+<!-- página 12 -->
 
 EN POCAS PALABRAS
 
@@ -764,7 +809,7 @@ Abre un caso con un clic en su fila.
 
 3
 
-<!-- página 12 -->
+<!-- página 13 -->
 
 Si algo no funciona
 
@@ -804,7 +849,7 @@ La pestaña «Descartadas por la IA» muestra las fotos que la IA dejó sin caso
 
 4
 
-<!-- página 13 -->
+<!-- página 14 -->
 
 EN POCAS PALABRAS
 
@@ -848,7 +893,7 @@ especialista
 
 345
 
-<!-- página 14 -->
+<!-- página 15 -->
 
 1
 
@@ -932,7 +977,9 @@ Guarda
 
 3
 
-<!-- página 15 -->
+**La observación es obligatoria en dos decisiones** (recuadro agregado en v1.6.2). Para guardar **Confirmado por especialista** o **Evidencia insuficiente** la web exige escribir la observación (hasta 2000 caracteres); en **Posible plaga** y **Descartado** es opcional. Sin observación, la web marca el campo y no guarda.
+
+<!-- página 16 -->
 
 Estado
 
@@ -970,7 +1017,7 @@ C confirmar · D descartar · P posible plaga · I evidencia insuficiente · Ctr
 
 cajas · + − zoom · 0 ajustar · F pantalla completa · ? ayuda
 
-<!-- página 16 -->
+<!-- página 17 -->
 
 ### 4 Lo que ven los demás roles
 
@@ -1020,7 +1067,7 @@ Si algo no funciona
 
 6
 
-<!-- página 17 -->
+<!-- página 18 -->
 
 EN POCAS PALABRAS
 
@@ -1070,7 +1117,7 @@ Si ves una plaga, el especialista abre la foto y la manda a revisión con un cas
 
 3
 
-<!-- página 18 -->
+<!-- página 19 -->
 
 EN POCAS PALABRAS
 
@@ -1130,7 +1177,7 @@ Administrador y supervisor pueden dibujar contornos de lote, inicio y fin de hil
 
 4
 
-<!-- página 19 -->
+<!-- página 20 -->
 
 Si algo no funciona
 
@@ -1182,7 +1229,7 @@ Los recuadros marcan los segmentos con casos; toca uno para ver los casos de ese
 
 3
 
-<!-- página 20 -->
+<!-- página 21 -->
 
 EN POCAS PALABRAS
 
@@ -1206,7 +1253,7 @@ todos
 
 1
 
-<!-- página 21 -->
+<!-- página 22 -->
 
 1
 
@@ -1256,7 +1303,7 @@ El administrador puede «Eliminar sesión»: borra para siempre y pide escribir 
 
 3
 
-<!-- página 22 -->
+<!-- página 23 -->
 
 1
 
@@ -1304,7 +1351,7 @@ El administrador puede quitarla: va a la papelera, donde se puede restaurar dura
 
 3
 
-<!-- página 23 -->
+<!-- página 24 -->
 
 EN POCAS PALABRAS
 
@@ -1352,7 +1399,7 @@ Para un informe en PDF: abre el Panel o un caso y usa Imprimir → Guardar como 
 
 3
 
-<!-- página 24 -->
+<!-- página 25 -->
 
 EN POCAS PALABRAS
 
@@ -1410,7 +1457,7 @@ todos
 
 3
 
-<!-- página 25 -->
+<!-- página 26 -->
 
 Pasos
 
@@ -1464,7 +1511,7 @@ Filtra por estado para ver solo los errores.
 
 foto con las cajas de la IA
 
-<!-- página 26 -->
+<!-- página 27 -->
 
 EN POCAS PALABRAS
 
@@ -1520,7 +1567,7 @@ Errores de análisis: el administrador pulsa «Reencolar» para volver a intenta
 
 3
 
-<!-- página 27 -->
+<!-- página 28 -->
 
 Lo que ve la IA en la foto
 
@@ -1540,7 +1587,7 @@ Pendiente de revisión (decide el especialista)
 
 Las dos cámaras deciden juntas Las dos fotos de un mismo lugar forman un solo caso, anclado en la foto con más confianza. Si las dos salen bajas, el lugar se descarta.
 
-<!-- página 28 -->
+<!-- página 29 -->
 
 EN POCAS PALABRAS
 
@@ -1606,7 +1653,7 @@ sde la app móvil. Al aprobarlas quedan como «Operador de campo» (solo app); n
 
 ✓ Operador de campo · app móvil
 
-<!-- página 29 -->
+<!-- página 30 -->
 
 Si algo no funciona
 
@@ -1656,7 +1703,7 @@ La contraseña aparece una sola vez: anótala y entrégala en persona. La person
 
 1
 
-<!-- página 30 -->
+<!-- página 31 -->
 
 Pasos
 
@@ -1672,7 +1719,7 @@ Cada celular aparece solo cuando alguien inicia sesión en la app con internet.
 
 2
 
-<!-- página 31 -->
+<!-- página 32 -->
 
 EN POCAS PALABRAS
 
@@ -1736,7 +1783,7 @@ Pulsa Buscar chats. Aparecen las personas y grupos que escribieron al bot en las
 
 2
 
-<!-- página 32 -->
+<!-- página 33 -->
 
 1
 
@@ -1822,7 +1869,7 @@ En su fila pulsa Enviar prueba: debe llegarle un mensaje en Telegram.
 
 6
 
-<!-- página 33 -->
+<!-- página 34 -->
 
 2
 
@@ -1858,7 +1905,7 @@ Nadie escribió al bot
 
 Grupos Un grupo de Telegram es un destinatario más, con su propio número (empieza con «-»). Si los avisos te llegan a ti pero no al grupo, falta registrar el grupo.
 
-<!-- página 34 -->
+<!-- página 35 -->
 
 EN POCAS PALABRAS
 
@@ -1906,7 +1953,7 @@ Los celulares reciben los cambios en la app con Catálogos → Actualizar.
 
 4
 
-<!-- página 35 -->
+<!-- página 36 -->
 
 Si algo no funciona
 
@@ -1938,7 +1985,7 @@ Nada se borra «Desactivar» oculta un elemento para la app sin borrar su histor
 
 3
 
-<!-- página 36 -->
+<!-- página 37 -->
 
 EN POCAS PALABRAS
 
@@ -1980,7 +2027,7 @@ administrador
 
 3
 
-<!-- página 37 -->
+<!-- página 38 -->
 
 Pasos
 
@@ -2030,7 +2077,7 @@ Escribe ELIMINAR y confirma.
 
 3
 
-<!-- página 38 -->
+<!-- página 39 -->
 
 Si algo no funciona
 
@@ -2058,7 +2105,7 @@ Escribir ELIMINAR solo para vaciar
 
 Escribir ELIMINAR
 
-<!-- página 39 -->
+<!-- página 40 -->
 
 EN POCAS PALABRAS
 
@@ -2104,7 +2151,7 @@ administrador
 
 5
 
-<!-- página 40 -->
+<!-- página 41 -->
 
 Pasos
 
@@ -2146,7 +2193,7 @@ Cada fila dice quién hizo qué, cuándo, sobre qué registro y qué cambió.
 
 3
 
-<!-- página 41 -->
+<!-- página 42 -->
 
 EN POCAS PALABRAS
 
@@ -2182,7 +2229,7 @@ todos
 
 3
 
-<!-- página 42 -->
+<!-- página 43 -->
 
 1
 
@@ -2202,7 +2249,15 @@ Al tocar «Ver caso» en un aviso de Telegram, la web pide iniciar sesión y lue
 
 > **Captura transcrita:** La ficha del caso en celular: miga de pan «Casos › SWG 5 · H8 · Lateral A», el estado, el aviso de la IA y la foto a todo el ancho con sus herramientas y las cajas numeradas. [Transcripción completa](../06-figuras/manual-web/32-revisar-un-caso-en-celular.md)
 
-<!-- página 43 -->
+### 2 Descargar la app móvil y reportar un problema
+
+(Agregado en v1.6.2.) Tarjeta «App móvil · Android (APK)» con el enlace de la compilación de Expo **[omitido]**, su QR y la cuenta de prueba testeador2@gmail.com / **[omitido]** (operador de campo).
+
+**Reportar un problema.** En **Ayuda y manuales** y en el pie de cada página está el botón **«Reportar un problema»** (web v1.6.2): abre el portal de soporte. Para una falla elige «INC - Reportar un incidente del sistema»; para cuentas, celulares, catálogos o capacitación, la solicitud SOL que corresponda. Atención: lunes a sábado de 06:00 a 14:00 (hora de Lima).
+
+**Manuales protegidos.** Los PDF de Ayuda solo se abren con la sesión iniciada: un enlace copiado pide ingresar primero.
+
+<!-- página 44 -->
 
 EN POCAS PALABRAS
 
@@ -2291,4 +2346,12 @@ Sincroniza desde la app con internet.
 CAPÍTULO 19
 
 todos
+
+Más problemas (agregados en v1.6.2):
+
+| Síntoma | Causa probable | Qué hacer |
+|---|---|---|
+| No puedo instalar la app | Android bloquea apps de fuera de Play Store | Abre el enlace de la página 3 en el celular; permite «Instalar apps desconocidas». |
+| El PDF de un manual pide ingresar | Los manuales están protegidos | Inicia sesión y vuelve a abrirlo desde Ayuda. |
+| El problema sigue | Falla del sistema o del servidor | Anota hora, página y pasos; usa «Reportar un problema» (Ayuda y pie de página) o avisa al administrador. |
 

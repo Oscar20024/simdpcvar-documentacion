@@ -1,6 +1,6 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **27/11/2026** (estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras).
+Corte de este repositorio: **28/11/2026** (estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría).
 
 ## Qué está ejecutándose ahora
 
@@ -25,7 +25,16 @@ Corte de este repositorio: **27/11/2026** (estado del sistema al 19/11/2026; el 
 | App móvil | **0.6.1** | Último commit en GitHub: `7a95da6` (30/10/2026). CFG-11; SQLite con migraciones 001–005. Sin cambios por v1.6.2 |
 | Modelo IA | **2026.10-v2** (provisional) | Activo desde el 21/10/2026 |
 | Informe principal | Noviembre 2026 | 353 págs. (PDF); incluye 14.7.10 (Jira) y SC-02 a SC-09, Esri + OpenStreetMap, «soporte» en vez de «prototipo vestible», cámaras A/B y Telegram en RF10. Aún no menciona UptimeRobot ni las reglas automáticas |
-| Doc. del sistema y manuales | v1.6.1 | Con cuentas de prueba |
+| Doc. del sistema | v1.6.1 | Con cuentas de prueba |
+| Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
+| Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
+
+## Cambios del 27–28/11/2026 (manuales y entregable de auditoría)
+
+- **Manuales v1.6.2:** revisados contra el código (coinciden); página 3 nueva en cada manual con el enlace de ingreso a la web, las cuentas de prueba y el enlace + QR para descargar el APK; observación obligatoria (cap. 6), «Reportar un problema» y descarga de la app (cap. 18), tres problemas frecuentes nuevos (cap. 19); app cap. 3 apunta al enlace. Índices y pies renumerados.
+- **Entregable integrador (Excel del curso):** hojas LEEME, Hoja2 (116 casos), Hoja3 (RF, RNF, HU, RN, control de cambios y recomendaciones del auditor) y Trazabilidad.
+- **Pruebas ejecutadas el 27/11:** web 309 (304 correctas, 5 solo PostgreSQL o `select_for_update`), app 164 correctas; comprobaciones en vivo (health UP, cabeceras de seguridad, compilación de Expo «Succeeded»).
+- Detalle completo: [`10-entregable-de-auditoria-y-manuales-v1-6-2.md`](10-entregable-de-auditoria-y-manuales-v1-6-2.md).
 
 ## Cambios del 27/11/2026 (solo documentación)
 
@@ -63,7 +72,7 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 
 ## Pendientes conocidos
 
-1. **Desplegar la web v1.6.2** (ya en GitHub, `630e4c5`): `git pull && bash deploy/actualizar.sh` en el VPS.
+1. **Desplegar la web v1.6.2** (ya en GitHub, `630e4c5`): `git pull && bash deploy/actualizar.sh` en el VPS. **Antes de la auditoría entre grupos:** sin ella fallan CP-W35, CP-W36 y CP-W49 del entregable.
 2. **Corregir el Word del informe:** el reemplazo de «WhatsApp» por «Telegram» también cambió textos históricos que deben conservar «WhatsApp» (en SC-02: «vía Telgram», «Telegram Bot API requiere una cuenta de empresa en Meta», «Se retira el cliente de Telegram»; en 14.7.5: «reemplazó a Telegram Bot API»; en la retrospectiva: «Telegram Cloud API, luego reemplazado por Telegram»). En este repo se dejaron con «WhatsApp».
 3. **Aprobación de SC-02 a SC-09** por el Comité de Control de Cambios.
 4. **Modelo IA v3** con 150–200 fotos propias (100+ con chanchito, incluir sanas); medir falsas alarmas.
@@ -75,3 +84,4 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 10. Si el controlador pasa a segundo plano, las cámaras se desconectan: mantener la app del controlador en pantalla.
 11. Jira: que la plataforma reporte sus propias fallas (health con estado del worker o tickets desde Django, SC-10), tablero SCRUM desactualizado, avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira, actualizar 14.7.10 del informe. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
 12. Anexos técnicos AT-01 a AT-17 solo remiten a los capítulos donde está el contenido; AT-18 a AT-20 (monitoreo, incidentes, continuidad) están completos.
+13. **Entregable de auditoría:** cerrar los 4 pendientes del Excel (CP-W68 restaurar respaldo, CP-A12 medir el tiempo de calidad, CP-H01 inspección del soporte, CP-IA01 desempeño de la IA), confirmar que las cuentas de prueba siguen activas y sin contraseña temporal, y cambiar en la pantalla de ingreso «mochila de captura» por «soporte» (`web/templates/web/login.html`).

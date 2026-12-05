@@ -1,4 +1,4 @@
-# Manuales de usuario (v1.6.1)
+# Manuales de usuario (v1.6.2)
 
 | Archivo | Para quién | Contenido |
 |---|---|---|
@@ -6,3 +6,5 @@
 | [`manual-de-usuario-app-movil.md`](manual-de-usuario-app-movil.md) | Operador de campo, administrador, especialista («Ubicar plaga») | Conoce la app · antes de salir al campo · instalar e ingresar · elegir la función del celular · controlador: panel y catálogos · nueva sesión y vincular las cámaras · prueba corta · nueva pasada · pasada activa: capturar · repetir una foto · cambiar marcador y pausar · terminar la pasada · cerrar la sesión · sincronizar · incidencias, fotos guardadas y ajustes · funciones de cámara · «Ubicar plaga» · sin internet: qué funciona · problemas frecuentes · resumen de la jornada |
 
 Convertidos desde los PDF: el texto conserva el orden de lectura de cada página (marcada con `<!-- página N -->`); las tablas del PDF aparecen como líneas de texto consecutivas; las capturas están en `media/web/` y `media/app/`, y cada una tiene su transcripción (qué muestra y todo su texto) en [`../06-figuras/manual-web/`](../06-figuras/manual-web/README.md) y [`../06-figuras/manual-app/`](../06-figuras/manual-app/README.md), enlazada debajo de la imagen. Se quitaron las imágenes vacías que deja la conversión del PDF (sombras de marco y bandas de cabecera). Las capturas usan datos de demostración. Los manuales se sirven también desde «Ayuda» en la web (`web/manuales/`).
+
+**v1.6.2 (28/11/2026):** cada manual tiene una **página 3 nueva** para evaluadores (enlace de ingreso a la web, cuentas de prueba y enlace + QR para descargar el APK) y los marcadores `<!-- página N -->` desde la 3 se corrieron en +1 (web 44 págs., app 36 págs.). También se agregaron: observación obligatoria (web, cap. 6), descarga de la app y «Reportar un problema» (web, cap. 18), tres problemas frecuentes (web, cap. 19) y el enlace de descarga en el cap. 3 de la app. Las capturas de la página 3 (códigos QR) no se transcribieron: contienen el enlace de Expo, que se omite en este repositorio público. Detalle: [`../00-contexto/10-entregable-de-auditoria-y-manuales-v1-6-2.md`](../00-contexto/10-entregable-de-auditoria-y-manuales-v1-6-2.md).

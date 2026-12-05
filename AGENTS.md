@@ -49,6 +49,7 @@ Orden mínimo para cualquier tarea:
 | Por qué se decidió algo | ADR: `05-…/plataforma-web/docs/adr/` (ADR-W-001…014) y `05-…/app-movil/docs/adr/` (0001…0012) |
 | Qué cambió en cada versión | `05-…/plataforma-web/docs/REPORTE_AVANCE.md`, `05-…/app-movil/docs/CAMBIOS.md` |
 | Cómo se usa cada pantalla | `03-manuales/manual-de-usuario-plataforma-web.md`, `03-manuales/manual-de-usuario-app-movil.md` |
+| Entregable de la auditoría entre grupos (Excel del curso: casos de prueba, RF/RNF/HU/RN, control de cambios) y manuales v1.6.2 | `00-contexto/10-entregable-de-auditoria-y-manuales-v1-6-2.md`, `02-documentacion-del-sistema-y-pruebas/entregable-integrador-casos-de-prueba.md` |
 | Qué dice o muestra una figura o captura (sin abrir la imagen) | `06-figuras/` — `informe-principal/`, `manual-web/`, `manual-app/`; cada carpeta tiene un `README.md` con el índice. Debajo de cada imagen de los capítulos y manuales hay un enlace «Transcripción completa» |
 | Términos (pasada, secuencia, marcador, triage…) | `00-contexto/09-glosario-rapido.md`, `01-documentacion-principal/00-glosario.md` |
 
@@ -64,7 +65,7 @@ Orden mínimo para cualquier tarea:
 | SRV-01–SRV-06 | Servicios del catálogo de servicios | 14.1.4 |
 | SLA-01–SLA-09, KPI-01–KPI-18 | Niveles de servicio e indicadores | 14.7, 14.8 |
 | SOL-01–SOL-08, P1–P4 | Tipos de solicitud de servicio y prioridades de incidente | 14.2, 14.7.5–14.7.6 |
-| CP-W01…, CP-A01… | Casos de prueba de la web y de la app | Doc 02, capítulos «Guía de pruebas» |
+| CP-W01…, CP-A01…, CP-H01, CP-IA01, CP-I01 | Casos de prueba de la web, de la app y de integración | Doc 02, capítulos «Guía de pruebas» (CP-W01–W36, CP-A01–A21); ampliados en el entregable de auditoría (CP-W01–W68, CP-A01–A45, CP-H01, CP-IA01, CP-I01) |
 | AP-xx / AI-xx / AS-xx / AT-xx | Anexos de proyecto (PMBOK) / investigación / Scrum / técnicos | `01-documentacion-principal/README.md` |
 | W-01–W-24 | Reglas de construcción de la web | `04-maestros/MAESTRO_WEB.md` §1 |
 | R-xx, RN-xx (app), RF-xx (app), PANT-xx, CFG-x | Reglas, requisitos, pantallas y versión de configuración **del maestro de la app** (numeración distinta a la del informe) | `04-maestros/MAESTRO_APP_MOVIL.md` |
