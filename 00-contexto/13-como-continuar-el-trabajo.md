@@ -30,7 +30,7 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | Repo web (GitHub, `prueba2`) | **Al día y subido:** `9d59621` «Respaldo: exportar logs con --since 168h…» (05/12), sobre `59094b9` (respaldo semanal y manuales v1.6.2). Copia local, GitHub y VPS en el mismo commit |
 | App | **0.6.1** (`7a95da6`, 30/10/2026) en GitHub; copia local limpia. Es la versión instalada en los 3 celulares |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
-| Respaldo semanal y logs | **Instalado en el VPS el 05/12 04:38** (timer `riachuelo-respaldo`, domingo 03:30 Lima; primer respaldo 399 KB, 41 tablas). **CP-W68 aprobado** (restauración aislada 41/41 tablas, 0 errores, 22 s). Logs exportados en `/srv/riachuelo/logs/` (corrección `--since 168h`). Faltan: aviso por Telegram (`RESPALDO_TELEGRAM_CHAT_ID`), copia fuera del VPS (P-09) y aviso a Jira (P-12) |
+| Respaldo semanal y logs | **Instalado en el VPS el 05/12 04:38** (timer `riachuelo-respaldo`, domingo 03:30 Lima; primer respaldo 399 KB, 41 tablas). **CP-W68 aprobado** (restauración aislada 41/41 tablas, 0 errores, 22 s). Logs exportados en `/srv/riachuelo/logs/` (corrección `--since 168h`). Primera copia fuera del VPS en la PC (05/12, P-09). Faltan: aviso por Telegram (P-21) y aviso a Jira (P-12) |
 | Jira (mesa de servicio, espacio SOP) | **Núcleo mínimo aplicado y probado el 05/12**: 6 resoluciones; formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales); nombres de estado para el cliente; flujo con «Esperando por el cliente» (131/141); SLA de restablecimiento con pausas; reglas R-01 (×4), R-04, R-05 + 2 del monitor = 8 activas; 5 colas en español. Evidencia: SOP-9. Detalle e ID: `14-…` «Estado de implementación». **Manual con capturas:** [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf) (dónde, cómo y por qué) |
 | Tickets abiertos | **SOP-8** «Error al iniciar sesion» (04/12): asignado al Project Manager, sin respuesta al usuario (P-11). **SOP-4** (prueba del 19/11, Completado): R-05 debe cerrarlo hoy 05/12 a las 09:00 Lima (P-14) |
 | Repo de documentación (esta carpeta) | `main` subido hasta `611587e` (traspaso, 05/12 04:22). La actualización del respaldo instalado (05/12 04:45) queda **sin commit**: la sube el propietario (sección 3, «Subir esta carpeta») |
@@ -59,11 +59,12 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 
 | # | Pendiente | Cómo / dónde |
 |---|---|---|
-| P-09 | Copia del respaldo **fuera del VPS** | Decidir destino (Google Drive con rclone cifrado o `scp` a la PC); variable `RESPALDO_RCLONE_DESTINO` ya prevista |
+| ~~P-09~~ | Copia del respaldo **fuera del VPS**: **primera copia hecha el 05/12 04:55** en la PC del propietario (`%USERPROFILE%\Respaldos-Riachuelo`, sha256 verificado; procedimiento en `12-…` §12). Repetirla cada semana a mano o automatizarla | Decidir destino (Google Drive con rclone cifrado o `scp` a la PC); variable `RESPALDO_RCLONE_DESTINO` ya prevista |
 | P-17 | Entregable de auditoría: cerrar ~~CP-W68~~ (aprobado el 05/12; pasarlo al Excel), CP-A12 (medir tiempo de calidad), CP-H01 (inspección del soporte), CP-IA01 (desempeño IA); confirmar cuentas de prueba activas | `10-…`, `02-…/entregable-integrador-casos-de-prueba.md` |
 | P-18 | Pantalla de ingreso: «mochila de captura» → «soporte» | `web/templates/web/login.html` línea 14 del repo web (v1.6.3, con las 3 validaciones y entrada en `REPORTE_AVANCE.md`) |
 | P-19 | Corregir el Word del informe (reemplazo WhatsApp→Telegram en textos históricos) | `08-…` pendiente 2 |
 | P-20 | Seguridad: restringir la red de Supabase a la IP del VPS, encender UFW con cuidado (VPS compartido), evaluar Supabase Pro | `11-…` §8, `12-…` §10 |
+| P-21 | **Aviso del respaldo por Telegram** (dejado en pendiente por el propietario el 05/12) | `docker compose exec web python manage.py telegram` para ver el chat y `RESPALDO_TELEGRAM_CHAT_ID=<chat>` en `deploy/.env.piloto` (sin `actualizar.sh`). Mientras tanto, revisar `tail -n 3 /srv/riachuelo/respaldos/respaldo.log` cada lunes |
 | P-16 | (Opcional) Agregar al manual PDF de Jira la captura de la web «Ayuda → Reportar un problema» (requiere iniciar sesión) | Sección 12 del manual; fuente en la bitácora del 05/12 04:20 |
 
 ### 3.3 Opcionales o del plan a largo plazo

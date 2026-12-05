@@ -41,7 +41,7 @@ Orden mínimo para cualquier tarea:
 | Scrum: backlog, historias, sprints, DoD | `capitulo-07-gestion-agil.md`, anexos 51–61 (`AS-xx`) |
 | Requerimientos RF/RNF/RN, casos de uso, diagramas | `capitulo-08-analisis-y-diseno-del-sistema.md`, anexo 9, anexo 11, y `02-…/documentacion-del-sistema-y-guia-de-pruebas.md` (cómo se cumple cada uno hoy) |
 | Solicitudes de cambio SC-01…SC-09 | `01-documentacion-principal/anexos/anexo-37-ap-39-solicitud-de-cambio.md`, `anexo-42-…`, capítulo «Solicitudes de cambio» del doc 02 |
-| Dónde y por qué se configuró Jira (con capturas) | `03-manuales/manual-configuracion-jira-soporte.pdf`, `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` |
+| Dónde y por qué se configuró Jira (con capturas); comandos para demostrar logs y respaldos en el VPS (Parte 2) | `03-manuales/manual-configuracion-jira-soporte.pdf`, `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` |
 | UX/UI, pantallas | `capitulo-09-diseno-ux-ui.md`, `03-manuales/` |
 | Base de datos (tablas, columnas, restricciones, seguridad, respaldo, qué no hacer) | `00-contexto/11-base-de-datos-supabase.md` (diccionario completo generado del código); diseño: `capitulo-10-base-de-datos.md`, `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md` |
 | Implementación, Git, APIs | `capitulo-11-implementacion-del-sistema.md`, `05-…/plataforma-web/docs/INTEGRACION_APP.md`, `04-maestros/MAESTRO_APP_MOVIL.md` §15 |

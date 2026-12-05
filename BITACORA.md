@@ -6,6 +6,32 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 05/12/2026 (05:00–05:10 Lima) — Manual de Jira: Parte 2 «Demostración de logs y respaldos»
+
+**Quién:** Claude, a pedido del propietario (demostración ante el profesor).
+
+- **Hecho:** `03-manuales/manual-configuracion-jira-soporte.pdf` pasa de 25 a **39 páginas**. Páginas 1, 3–23 y 25 sin cambios. **Índice (p. 2)** rehecho con enlaces a cada sección. **Secciones 13 y 14 (p. 24)** actualizadas: respaldo instalado y probado, CP-W68, copia en la PC y pendientes nuevos (Telegram, Google Drive cifrado, R-10). **Parte 2 (pp. 26–39)**, letra grande, con color y sin cabeceras ni adornos: guion de 10 minutos; 15 Antes de empezar (VPS, contenedor, log y respaldo explicados en simple; entrar al VPS); 16 El sistema funciona (`/api/v1/health`, `docker compose ps`, `manage.py diagnostico`); 17 Los logs (dónde se ve cada cosa, en vivo, por horas, errores, código de soporte, `.log.gz`, exportar ahora, hora UTC/Lima); 18 El respaldo (timer, `respaldo.log`, archivos, respaldo en vivo, prueba de restauración con la salida real, copia en la PC, resultados del 05/12, qué hacer si algo falla); 19 Pendientes y mejoras futuras, explicados para el profesor (Telegram del respaldo, **Google Drive cifrado con rclone como mejora futura**, R-10, SOP-8, R-05, CP-J04, visor web de logs, 14.7.10).
+- Cada paso tiene «Escribe», «Vas a ver» y «Qué decir». Comandos revisados contra el código (`diagnostico/middleware.py`, `manage.py diagnostico --sin-color`, scripts de `deploy/respaldo/`). Sin IP, nombre del servidor, correos ni secretos.
+- **Generador:** `03-manuales/fuentes/generar_parte2_manual_jira.py` (ReportLab + pypdf; toma el PDF de 25 páginas como `orig.pdf`).
+- **Cuando cambie algo** (por ejemplo, después de verificar R-05 o de crear R-10): actualizar la sección 14 y la 19 y volver a generar.
+
+---
+
+## 05/12/2026 (04:46–04:56 Lima) — Copia del respaldo fuera del VPS (P-09), pendientes y SOP-8 en espera
+
+**Quién:** propietario + Claude.
+
+- **P-09 hecho (primera copia):** `riachuelo_2026-12-05_0438.dump` y su `.sha256` copiados a la PC del propietario (`%USERPROFILE%\Respaldos-Riachuelo`, fuera de repos y de OneDrive); sha256 verificado (`8f8cbd9f…7b29cfb`, igual al del VPS). La llave `vps_root` tiene frase de acceso, así que se usó el usuario de solo lectura (`mivps`) con una copia temporal en su carpeta, que se borra después. Procedimiento en `00-contexto/12-…` §12. Automatizarla (rclone cifrado) queda como mejora.
+- **P-21 nuevo (pendiente por decisión del propietario):** aviso del respaldo por Telegram (`RESPALDO_TELEGRAM_CHAT_ID`).
+- **P-14:** se programó un recordatorio en la conversación para las 09:10 Lima (verificar que R-05 cerró SOP-4).
+- **P-11 (SOP-8):** el propietario dio permiso expreso para que la IA responda. **No se pudo todavía:** el navegador integrado tiene sesión con una cuenta sin acceso al sitio de soporte (pantalla «solicitar acceso») y Claude en Chrome no estaba conectado. Se responde cuando haya acceso.
+- **P-12 (R-10):** explicado al propietario qué falta: ticket de control, regla con «Webhook entrante», URL y secreto en `.env.piloto` (los copia el propietario) y prueba con `systemctl start riachuelo-respaldo.service`. Requiere acceso a Jira.
+- **Pendiente:** el propietario enviará un PDF para agregarle los comandos de consulta de logs del VPS.
+
+**Siguiente paso:** acceso a Jira → SOP-8 y R-10 → 09:10 verificar R-05 → PDF de logs → subir esta carpeta.
+
+---
+
 ## 05/12/2026 (04:34–04:45 Lima) — Respaldo semanal instalado en el VPS y CP-W68 aprobado (P-02 cerrado)
 
 **Quién:** propietario (como root en el VPS y push desde la PC) + Claude (preparó y revisó cada paso, corrigió el script y actualizó esta carpeta). Se tuvo en cuenta la documentación consolidada del VPS del propietario (otros sistemas, timers y RAM); esa documentación es privada y no se copió aquí.

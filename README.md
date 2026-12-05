@@ -52,7 +52,7 @@ simdpcvar-documentacion/
 │   ├── documentacion-del-sistema-y-guia-de-pruebas.md   ← qué hace el sistema, RF/RNF/RN, SC, casos de prueba
 │   └── entregable-integrador-casos-de-prueba.md          ← el Excel de la auditoría en texto (116 casos)
 ├── 03-manuales/
-│   ├── manual-configuracion-jira-soporte.pdf  ← configuración del soporte en Jira: dónde, cómo y por qué (capturas anotadas)
+│   ├── manual-configuracion-jira-soporte.pdf  ← soporte en Jira (dónde, cómo y por qué) + Parte 2: demostración de logs y respaldos en el VPS
 │   ├── manual-de-usuario-plataforma-web.md
 │   ├── manual-de-usuario-app-movil.md
 │   └── media/                    ← capturas de pantalla de los manuales

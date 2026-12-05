@@ -152,7 +152,7 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 |---|---|---|
 | UFW desactivado; confirmar qué filtra el firewall del panel | Propietario | Pendiente |
 | Imágenes sin versión fija (`latest`) en Traefik, OpenClaw y Riachuelo; Traefik con parches atrasados | Propietario | Pendiente. Actualizar Traefik afecta a todos los sistemas: hacerlo en una ventana planificada |
-| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | **Instalado el 05/12** (`deploy/respaldo/`, ver §12) y restauración probada (SLA-09, CP-W68). Falta la copia fuera del VPS. El `.env.piloto` no entra en el respaldo: guardar una copia en un gestor de contraseñas, nunca en git |
+| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | **Instalado el 05/12** (`deploy/respaldo/`, ver §12) y restauración probada (SLA-09, CP-W68). Primera copia fuera del VPS hecha el 05/12 (PC del propietario, sha256 verificado; ver §12); falta automatizarla. El `.env.piloto` no entra en el respaldo: guardar una copia en un gestor de contraseñas, nunca en git |
 | Restringir la red de Supabase a la IP del VPS | Equipo | Pendiente |
 | Monitoreo solo de `/api/v1/health` (no detecta worker caído ni avisos que no salen) | Equipo | Pendiente (SC-10 propuesta, ver `06-…`) |
 | 45 paquetes de Ubuntu pendientes | Propietario | Ventana de mantenimiento con respaldo previo |
@@ -174,6 +174,25 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas), probado en seco con PostgreSQL real, subido a GitHub (`59094b9` y la corrección `9d59621`, rama `prueba2`) e **instalado en el VPS el 05/12/2026 a las 04:38 Lima**.**
 
 Resultado de la instalación: primer respaldo `riachuelo_2026-12-05_0438.dump` (399 KB, 41 tablas, PostgreSQL 17.11, 8 s); restauración aislada 41/41 tablas, trigger presente, 0 errores, 22 s (**CP-W68 aprobado**). Hallazgos: (1) `--since 7d` no es válido en Docker → corregido a `168h` (`9d59621`); (2) `/srv/riachuelo/datasets/` (16 KB, sin seguimiento) entra en el contexto de build porque `.dockerignore` no lo excluye: si se exportan fotos grandes allí, agregarlo a `.dockerignore` antes de `actualizar.sh`; (3) el timer `m2099-mantenimiento` de otro sistema corre el primer domingo del mes a las 08:30 UTC, igual que el respaldo: no se pisan (solo borra sus imágenes, colgantes y caché de build vieja).
+
+**Copia a la PC (P-09, procedimiento usado el 05/12/2026).** La llave `vps_root` de la PC tiene frase de acceso; si no se tiene a mano, se usa el usuario de solo lectura (`mivps`) con una copia temporal:
+
+```bash
+# 1. En el VPS, como root (AAAA-MM-DD_HHMM = el último de respaldo.log)
+install -m 600 -o claude-audit -g claude-audit /srv/riachuelo/respaldos/AAAA/riachuelo_AAAA-MM-DD_HHMM.dump* /home/claude-audit/
+```
+```powershell
+# 2. En la PC (PowerShell): carpeta privada fuera de los repositorios y de OneDrive
+cd $env:USERPROFILE\Respaldos-Riachuelo
+scp "mivps:riachuelo_AAAA-MM-DD_HHMM.dump*" .
+(Get-FileHash .\riachuelo_AAAA-MM-DD_HHMM.dump -Algorithm SHA256).Hash.ToLower()   # debe coincidir con el .sha256
+```
+```bash
+# 3. En el VPS, como root: borrar la copia temporal (tiene datos personales)
+rm -f /home/claude-audit/riachuelo_AAAA-MM-DD_HHMM.dump /home/claude-audit/riachuelo_AAAA-MM-DD_HHMM.dump.sha256
+```
+
+Con la frase de `vps_root` basta un paso: `scp "vpsroot:/srv/riachuelo/respaldos/AAAA/riachuelo_AAAA-MM-DD_HHMM.dump*" .` (un solo `scp` con `*` para que la pida una vez). Automatizarlo (rclone cifrado a Google Drive, `RESPALDO_RCLONE_DESTINO`) queda como mejora.
 
 | Pieza | Qué hace | Dónde deja las cosas |
 |---|---|---|
