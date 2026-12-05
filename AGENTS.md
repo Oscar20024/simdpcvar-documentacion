@@ -8,7 +8,7 @@ Los archivos grandes son: `04-maestros/MAESTRO_WEB.md` (~400 KB), `04-maestros/M
 
 Orden mínimo para cualquier tarea:
 
-1. `00-contexto/13-como-continuar-el-trabajo.md` (dónde está cada cosa, en qué punto quedó, errores más caros)
+1. `BITACORA.md` (última entrada: qué se hizo en la sesión anterior y qué quedó pendiente) y `00-contexto/13-como-continuar-el-trabajo.md` (dónde está cada cosa, en qué punto quedó, errores más caros)
 2. `00-contexto/01-proyecto-en-una-pagina.md`
 3. `00-contexto/05-reglas-limites-y-restricciones.md`
 4. `00-contexto/08-estado-versiones-y-pendientes.md` (qué es actual y qué quedó viejo)
@@ -48,6 +48,7 @@ Orden mínimo para cualquier tarea:
 | Despliegue, VPS, Docker, Traefik, operación y errores conocidos | `00-contexto/12-vps-y-despliegue.md`; además `05-…/plataforma-web/docs/CONTEXTO_WEB.md` §5–§6 y `capitulo-13-despliegue.md` |
 | Retomar el trabajo: repositorios, ramas, carpetas, servicios y siguiente paso | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
+| Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026, aún no aplicado) |
 | Investigación (instrumento, pretest, postest) | `capitulo-03…`, anexos 43–50 (`AI-xx`) |
 | Modelo YOLO, triage, entrenamiento | `00-contexto/07-inteligencia-artificial-yolo.md`, `05-…/plataforma-web/docs/adr/ADR-W-008…` |
 | Dónde está cada cosa en el código | `05-repositorios-de-codigo/plataforma-web/ESTRUCTURA.md`, `05-repositorios-de-codigo/app-movil/ESTRUCTURA.md` |
@@ -89,3 +90,4 @@ Ojo: «RN-01» del informe y «RN-01» del maestro de la app **no son la misma r
   - Web: `python manage.py check`, `python manage.py makemigrations --check --dry-run`, `python manage.py test` y el reporte en `docs/REPORTE_AVANCE.md` (W-24).
   - App: `npm run validate` (typecheck + lint + jest) y, si tocas la sincronización o el contrato, `tools/verificacion`.
 - Si actualizas este repositorio, mantén el formato: Markdown GFM, nombres de archivo en minúsculas con guiones, y actualiza `README.md`, este índice y `00-contexto/08-estado-versiones-y-pendientes.md`.
+- **Registra cada avance en `BITACORA.md`** (entrada nueva arriba: fecha y hora de Lima, qué se hizo, archivos tocados, estado y siguiente paso). Lo que no puedas terminar por falta de una herramienta, acceso o aprobación, déjalo anotado allí como pendiente con el motivo.

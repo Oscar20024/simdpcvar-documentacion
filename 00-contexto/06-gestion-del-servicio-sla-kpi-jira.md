@@ -89,6 +89,17 @@ UptimeRobot (cada 5 min a /api/v1/health)
 
 Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas, todos cerrados o cancelados con nota) y SOP-7 (prueba del portal hecha por el equipo).
 
+### Cambios del 05/12/2026 (aplicados en vivo)
+
+| Qué | Detalle |
+|---|---|
+| Resoluciones (globales) | Resuelto (10000), Cancelado por el usuario (10001), Resuelto con solución temporal (10002), Duplicado (10003), Reclasificado (10004), Sin respuesta del usuario (10005). Los flujos de solicitudes ya apuntaban a 10000/10001 al resolver o cancelar desde el portal |
+| Campos | Impacto (`customfield_10004`) y Urgencia (`customfield_10046`) traducidos a la matriz de 14.7.5; nuevos Componente afectado (`customfield_10096`), Fecha y hora en que ocurrió (`customfield_10097`), Código de soporte (traceId) (`customfield_10098`). **Todavía no están en el formulario INC** |
+| Tipo de solicitud | «INC-MON Alerta por correo» (id 43, Incident, oculto). Se asignará al canal de correo antes de volver obligatorios los campos de INC (si no, los correos de UptimeRobot dejarían de crear tickets) |
+| Colas | «Todos los abiertos» (`statusCategory != Done`), «Asignados a mí», «P1 y P2 sin resolver». Antes «All open» mostraba también cancelados y completados |
+
+El diseño completo, el estado paso a paso y lo que falta están en [`14-soporte-jira-incidentes-sla-y-logs.md`](14-soporte-jira-incidentes-sla-y-logs.md).
+
 ### Pendientes / opciones no implementadas
 
 1. Confirmar que el VPS corre la web v1.6.2 (botón «Reportar un problema»): `git pull && bash deploy/actualizar.sh`.

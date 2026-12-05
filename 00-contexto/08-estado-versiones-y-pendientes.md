@@ -1,12 +1,12 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **04/12/2026** (estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
+Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte del soporte en Jira y se escribieron los respaldos automáticos; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
 
 ## Qué está ejecutándose ahora
 
 | Pieza | Dónde | Versión / estado |
 |---|---|---|
-| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). GitHub tiene la **v1.6.2** (`630e4c5`); falta confirmar que el VPS se actualizó con `deploy/actualizar.sh` (si no, corre la v1.6) |
+| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). **v1.6.2** (`630e4c5`) **desplegada**: verificado el 05/12 (Ayuda y pie con «Reportar un problema») |
 | Worker de IA | Mismo VPS, contenedor `worker` | Modelo **2026.10-v2** (provisional) con triage 2 cajas ≥ 0,70 o 3 ≥ 0,50 |
 | Base de datos | Supabase PostgreSQL (proyecto del piloto, plan Free) | En uso; solo Django se conecta |
 | Fotos | Cloudinary (plan Free, fotos privadas) | En uso |
@@ -29,9 +29,18 @@ Corte de este repositorio: **04/12/2026** (estado del sistema al 19/11/2026; el 
 | Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
 | Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
 
+## Cambios del 05/12/2026 (Jira aplicado en parte, respaldos y logs listos)
+
+- **Jira SOP (aplicado en vivo):** 6 resoluciones (Resuelto = 10000 · Cancelado por el usuario = 10001 · Resuelto con solución temporal · Duplicado · Reclasificado · Sin respuesta del usuario); campos Impacto y Urgencia traducidos y campos nuevos Componente afectado, Fecha y hora en que ocurrió y Código de soporte (traceId) (aún **no** están en el formulario); tipo oculto **INC-MON Alerta por correo** (id 43, aún sin asignar al correo); colas «Todos los abiertos», «Asignados a mí» y «P1 y P2 sin resolver» con `statusCategory` (ya no muestran cancelados). Detalle e ID: `14-…` «Estado de implementación».
+- **Diseño de Jira revisado** por un agente revisor independiente (79/100, aprobado con correcciones; hallazgo bloqueante: los campos obligatorios en INC romperían el canal de correo del monitor → tipo INC-MON). Correcciones aplicadas en `14-…` y nueva sección «0. Núcleo mínimo viable».
+- **Respaldo semanal automático** (`deploy/respaldo/` del repo web, sin commit): revisado (88/100, sin bloqueantes), corregido y probado en seco con PostgreSQL real. Ver `12-…` §12 y `11-…` §8.
+- **Logs:** exportación comprimida semanal y antes de cada `actualizar.sh` (`actualizar.sh` modificado: si la exportación falla, sigue). Explicación de las tres capas en `14-…` §7.
+- **Bitácora nueva** en la raíz: [`BITACORA.md`](../BITACORA.md). Toda sesión de trabajo agrega allí su entrada.
+
 ## Cambios del 04/12/2026 (solo documentación)
 
 - Nuevos [`11-base-de-datos-supabase.md`](11-base-de-datos-supabase.md) (41 tablas con diccionario completo generado de los modelos, restricciones, seguridad, respaldo y qué no hacer), [`12-vps-y-despliegue.md`](12-vps-y-despliegue.md) (máquina, acceso, Traefik, sistemas vecinos que no se tocan, despliegue, operación, problemas conocidos) y [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) (dónde está cada cosa, en qué punto quedó y qué hacer primero).
+- Nuevo [`14-soporte-jira-incidentes-sla-y-logs.md`](14-soporte-jira-incidentes-sla-y-logs.md): análisis de brechas del Jira real (auditoría del 04/12), ciclo de vida del incidente y de las SOL, 11 resoluciones, formulario INC con matriz impacto × urgencia, 12 automatizaciones dentro del cupo Free (por pasos desde el 03/12/2026), colas y SLA corregidos, integración de respaldos con Jira, las tres capas de logs y el plan de prueba CP-J01–CP-J15. (El 05/12 se aplicó una parte: ver arriba.)
 - Revisión completa del repositorio: corregidos el número de tablas (41, no 38), la lista de la API (`/mobile/deleted-captures`, `/schema`), las pruebas (309), la estructura del repo web (ADR-W-014 y generadores de documentación) y los datos viejos del Jira.
 - Hallazgos nuevos: `manage.py respaldo` no funciona dentro del contenedor (sin `pg_dump` y con disco de solo lectura); el repo web tiene cambios sin commit (manuales v1.6.2 y sus scripts) que deben subirse **antes** de desplegar.
 
@@ -81,16 +90,16 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 
 ## Pendientes conocidos
 
-1. **Subir y desplegar la web v1.6.2:** primero commit + push de los cambios locales del repo web (manuales v1.6.2 y sus scripts, sin commit al 04/12); luego en el VPS `cd /srv/riachuelo && git pull && bash deploy/actualizar.sh`. **Antes de la auditoría entre grupos:** sin ella fallan CP-W35, CP-W36 y CP-W49 del entregable.
+1. **Subir los cambios locales del repo web** (commit + push a `prueba2`): manuales v1.6.2 y sus 5 scripts (del 27–28/11) **y** la carpeta nueva `deploy/respaldo/` con sus cambios en `deploy/actualizar.sh`, `deploy/desinstalar.sh`, `deploy/env.piloto.plantilla`, `deploy/LEEME.md`, `.gitignore`, `.dockerignore` y `docs/REPORTE_AVANCE.md` (05/12). La v1.6.2 **ya está desplegada** (verificado el 05/12); después del push, en el VPS: `git pull`, instalar el respaldo (`12-…` §12) y `bash deploy/actualizar.sh` para que lleguen los manuales nuevos.
 2. **Corregir el Word del informe:** el reemplazo de «WhatsApp» por «Telegram» también cambió textos históricos que deben conservar «WhatsApp» (en SC-02: «vía Telgram», «Telegram Bot API requiere una cuenta de empresa en Meta», «Se retira el cliente de Telegram»; en 14.7.5: «reemplazó a Telegram Bot API»; en la retrospectiva: «Telegram Cloud API, luego reemplazado por Telegram»). En este repo se dejaron con «WhatsApp».
 3. **Aprobación de SC-02 a SC-09** por el Comité de Control de Cambios.
 4. **Modelo IA v3** con 150–200 fotos propias (100+ con chanchito, incluir sanas); medir falsas alarmas.
 5. **Marcadores reales con coordenadas** y contornos de lotes, para que «Ubicar plaga» y el mapa sean exactos.
 6. Prueba de campo completa: jornada larga, cierre, sincronización con el piloto y decisión de casos reales.
 7. **iPhone** (Fase 5) sin validar.
-8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos **fuera del contenedor** (`manage.py respaldo` no funciona dentro: sin `pg_dump` y con disco de solo lectura) y prueba de restauración (SLA-09, CP-W68); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
+8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos (**resuelto en código el 05/12**: `deploy/respaldo/`, falta instalarlo en el VPS y correr `probar_restauracion.sh` para CP-W68) y una copia fuera del VPS (rclone o descarga con `scp`); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
 9. Login sin internet lento en celulares de gama baja (PBKDF2 ≈ 9,7 s en Galaxy A03): calibrar.
 10. Si el controlador pasa a segundo plano, las cámaras se desconectan: mantener la app del controlador en pantalla.
-11. Jira: que la plataforma reporte sus propias fallas (health con estado del worker o tickets desde Django, SC-10), tablero SCRUM desactualizado, avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira, actualizar 14.7.10 del informe. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
+11. **Jira — completar el núcleo mínimo de `14-…` §0** (estado paso a paso en «Estado de implementación» de ese archivo): poner los campos nuevos en el formulario INC (a mano, el editor es de arrastrar y soltar), asignar INC-MON al canal de correo y repetir CP-J04, regla R-01, y —con aprobación del propietario (D-01, D-03, D-04)— el flujo de incidentes con «Esperando por el cliente», el SLA de restablecimiento corregido, la ventana de confirmación con R-04/R-05, la regla R-10 de respaldos y la demostración CP-J01/J04/J05/J07/J08/J10. Atender **SOP-8** (abierto desde el 04/12). Además: que la plataforma reporte sus propias fallas (health con estado del worker o tickets desde Django, SC-10), tablero SCRUM desactualizado, avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira, actualizar 14.7.10 del informe. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
 12. Anexos técnicos AT-01 a AT-17 solo remiten a los capítulos donde está el contenido; AT-18 a AT-20 (monitoreo, incidentes, continuidad) están completos.
 13. **Entregable de auditoría:** cerrar los 4 pendientes del Excel (CP-W68 restaurar respaldo, CP-A12 medir el tiempo de calidad, CP-H01 inspección del soporte, CP-IA01 desempeño de la IA), confirmar que las cuentas de prueba siguen activas y sin contraseña temporal, y cambiar en la pantalla de ingreso «mochila de captura» por «soporte» (`web/templates/web/login.html`).

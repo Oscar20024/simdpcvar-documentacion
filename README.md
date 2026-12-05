@@ -38,7 +38,9 @@ simdpcvar-documentacion/
 │   ├── 10-entregable-de-auditoria-y-manuales-v1-6-2.md   ← manuales v1.6.2 y Excel para la auditoría entre grupos
 │   ├── 11-base-de-datos-supabase.md       ← Supabase a detalle: 41 tablas, diccionario, seguridad, respaldo, qué no hacer
 │   ├── 12-vps-y-despliegue.md             ← VPS compartido, Traefik, Docker, despliegue, operación, errores conocidos
-│   └── 13-como-continuar-el-trabajo.md    ← traspaso: dónde está cada cosa, en qué punto quedó, qué hacer primero
+│   ├── 13-como-continuar-el-trabajo.md    ← traspaso: dónde está cada cosa, en qué punto quedó, qué hacer primero
+│   └── 14-soporte-jira-incidentes-sla-y-logs.md ← (con «Estado de implementación» al 05/12) diseño: ciclo de vida del incidente, SLA, automatizaciones, respaldos y logs
+├── BITACORA.md                   ← registro cronológico de cada avance (la entrada más nueva arriba)
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos
 │   ├── 00-preliminares.md, 00-glosario.md

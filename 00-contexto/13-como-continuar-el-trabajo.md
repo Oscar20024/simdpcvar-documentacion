@@ -20,26 +20,29 @@ Estado al **04/12/2026**. Este archivo es para la persona o la IA que retoma el 
 | Dominio y DNS | Hostinger (`agricolariachuelo.org`, registro A `monitoreo`) | — | — |
 | IA (entrenamiento) | Google Colab + Drive + Roboflow (proyecto privado «riachuelo-chanchito») | — | Notebook en `tools/ia/` del repo web |
 
-## 2. En qué punto quedó (04/12/2026)
+## 2. En qué punto quedó (05/12/2026)
+
+La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md) (la entrada más nueva arriba).
 
 | Tema | Estado |
 |---|---|
-| Web | **v1.6.2** en GitHub (`630e4c5`). **No está confirmado que el VPS la tenga** (puede seguir en v1.6) |
-| Repo web en la PC | **Cambios sin commit:** manuales v1.6.2 en PDF (`web/manuales/*.pdf`), `docs/fuente_documentacion/LEEME.md` y 5 scripts nuevos que generan los manuales v1.6.2 y el Excel de auditoría. El Excel está en `Claude outputs/` (no va a git) |
+| Web | **v1.6.2** (`630e4c5`) en GitHub **y desplegada en el VPS** (verificado el 05/12 por el enlace «Reportar un problema») |
+| Repo web en la PC | **Cambios sin commit:** (a) manuales v1.6.2 en PDF, `docs/fuente_documentacion/LEEME.md` y 5 scripts de manuales/Excel (27–28/11); (b) **respaldo semanal y logs** (05/12): carpeta `deploy/respaldo/`, `deploy/actualizar.sh`, `deploy/desinstalar.sh`, `deploy/env.piloto.plantilla`, `deploy/LEEME.md`, `.gitignore`, `.dockerignore`, `docs/REPORTE_AVANCE.md`. Sin cambios de Python ni migraciones |
 | App | **0.6.1** en GitHub (`7a95da6`, 30/10/2026); copia local limpia. Es la versión instalada en los 3 celulares |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
-| Jira | Configurado y probado el 19/11: 3 SLA con calendario, INC + SOL-01…08, regla P1 y regla de cierre automático, filtro de Gmail con DOWN y UP |
+| Jira | Configurado el 19/11 (3 SLA, INC + SOL-01…08, 2 reglas del monitor, filtro de Gmail). El **05/12** se agregaron 6 resoluciones, 5 campos para el formulario INC (sin colocar aún), el tipo oculto INC-MON (id 43, sin asignar) y 3 colas en español. Falta el resto del núcleo mínimo: `14-…` «Estado de implementación». **SOP-8** abierto sin atender. Hay **dos sitios**: el de la mesa de servicio (SOP) y el del equipo (SCRUM «Equipo1», 151 actividades) |
 | Entregable de auditoría entre grupos | Excel con 116 casos (112 aprobados, 4 pendientes). Ver [`10-entregable-de-auditoria-y-manuales-v1-6-2.md`](10-entregable-de-auditoria-y-manuales-v1-6-2.md) |
 | Informe | Versión de 353 págs. (noviembre). El Word tiene errores del reemplazo WhatsApp→Telegram (08, pendiente 2) |
 | Solicitudes de cambio | SC-01 aceptada; SC-02 a SC-09 pendientes del comité |
 
 ## 3. Qué hacer primero (en orden)
 
-1. **Subir los cambios del repo web:** en `C:\Users\lenovo\Videos\agricola-riachuelo-platform` revisar `git status`, ejecutar las 3 validaciones (`check`, `makemigrations --check --dry-run`, `test`) y hacer commit + push a `prueba2` de los manuales v1.6.2 y los scripts. Si no se suben, el VPS seguirá sirviendo los manuales v1.6.1 aunque se despliegue.
-2. **Desplegar en el VPS** y comprobar la versión (procedimiento en `12-vps-y-despliegue.md` §6). Sin esto fallan CP-W35, CP-W36 y CP-W49 del entregable.
+1. **Subir los cambios del repo web:** en `C:\Users\lenovo\Videos\agricola-riachuelo-platform` revisar `git status`, ejecutar las 3 validaciones (`check`, `makemigrations --check --dry-run`, `test`; no se tocó Python, deben seguir en 309) y hacer commit + push a `prueba2` de los manuales v1.6.2, sus scripts **y `deploy/respaldo/` con sus cambios**. Mensaje sugerido: «Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2».
+2. **En el VPS:** `git pull`, instalar el respaldo y probar la restauración (`12-vps-y-despliegue.md` §12), luego `bash deploy/actualizar.sh` (llegan los manuales v1.6.2).
+2b. **Jira:** terminar el núcleo mínimo (`14-…` §0 y «Estado de implementación»), empezando por colocar los campos en el formulario INC y atender SOP-8. Los cambios de flujo y SLA requieren aprobación del propietario (D-01, D-03, D-04).
 3. Cerrar o declarar los 4 casos pendientes del Excel (CP-W68 restauración, CP-A12 tiempo de calidad, CP-H01 soporte, CP-IA01 desempeño IA) y confirmar que las cuentas de prueba siguen activas.
 4. Cambiar «mochila de captura» por «soporte» en `web/templates/web/login.html` (línea 14).
-5. Seguridad y continuidad: restringir la red de Supabase a la IP del VPS; definir un respaldo real fuera del contenedor y probar la restauración (`11-…` §8).
+5. Seguridad y continuidad: restringir la red de Supabase a la IP del VPS; configurar una copia del respaldo **fuera del VPS** (rclone o `scp` periódico).
 6. Lista completa y priorizada de pendientes: [`08-estado-versiones-y-pendientes.md`](08-estado-versiones-y-pendientes.md).
 
 ## 4. Cómo verificar el estado real antes de cambiar algo
@@ -57,6 +60,7 @@ Estado al **04/12/2026**. Este archivo es para la persona o la IA que retoma el 
 ## 5. Cómo se trabaja con el propietario
 
 - Todo en **español** y con lenguaje claro.
+- **Cada sesión registra su avance en [`../BITACORA.md`](../BITACORA.md)** (entrada nueva arriba) y actualiza `08-…`, este archivo y el `00-contexto/` que corresponda. Así la carpeta sigue siendo la carpeta maestra.
 - **El propietario ejecuta** los comandos en el VPS, en GitHub (push) y en los paneles (Supabase, Cloudinary, Hostinger, Jira, UptimeRobot). Una IA prepara los comandos exactos y explica qué hacen; no pide contraseñas, llaves ni tokens, y no los escribe en el chat.
 - Desde la nube, una IA **no puede hacer push** a estos repositorios: deja el commit hecho en la carpeta local (o entrega los comandos) y el propietario sube.
 - Antes de algo **irreversible** (borrar datos, fotos, sesiones, cuentas, revocar celulares, enviar un aviso real, borrar grupos o reglas en Jira), se pregunta primero.

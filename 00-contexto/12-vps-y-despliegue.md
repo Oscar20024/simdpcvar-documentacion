@@ -152,11 +152,11 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 |---|---|---|
 | UFW desactivado; confirmar qué filtra el firewall del panel | Propietario | Pendiente |
 | Imágenes sin versión fija (`latest`) en Traefik, OpenClaw y Riachuelo; Traefik con parches atrasados | Propietario | Pendiente. Actualizar Traefik afecta a todos los sistemas: hacerlo en una ventana planificada |
-| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | Pendiente (SLA-09, CP-W68). Guardar una copia del `.env.piloto` en un gestor de contraseñas, nunca en git |
+| Sin respaldos automáticos de la base ni de `/srv/riachuelo/deploy/.env.piloto` | Equipo | **Scripts listos (05/12)** en `deploy/respaldo/` (ver §12); falta instalarlos en el VPS y correr la prueba de restauración (SLA-09, CP-W68). El `.env.piloto` no entra en el respaldo: guardar una copia en un gestor de contraseñas, nunca en git |
 | Restringir la red de Supabase a la IP del VPS | Equipo | Pendiente |
 | Monitoreo solo de `/api/v1/health` (no detecta worker caído ni avisos que no salen) | Equipo | Pendiente (SC-10 propuesta, ver `06-…`) |
 | 45 paquetes de Ubuntu pendientes | Propietario | Ventana de mantenimiento con respaldo previo |
-| Confirmar que el VPS corre la v1.6.2 | Equipo | **Lo más urgente** |
+| Confirmar que el VPS corre la v1.6.2 | Equipo | **Hecho (05/12):** la web en producción muestra «Reportar un problema» |
 
 ## 11. Qué no hacer en el VPS
 
@@ -168,3 +168,30 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 6. No publicar puertos nuevos ni cambiar el router de Traefik sin revisar `docker-compose.yml`.
 7. No copiar `.env.piloto` al chat, a capturas ni a git. Si un secreto se filtra: rotarlo en su servicio, actualizar `.env.piloto` y `actualizar.sh`.
 8. No hacer cambios pesados los lunes 07:00–08:00 (Lima) por la CPU compartida.
+
+## 12. Respaldo semanal y logs exportados (nuevo, 05/12/2026)
+
+Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas) y probado en seco con PostgreSQL real; sin commit y sin instalar en el VPS.**
+
+| Pieza | Qué hace | Dónde deja las cosas |
+|---|---|---|
+| `riachuelo-respaldo.timer` / `.service` | systemd, **domingo 08:30 UTC = 03:30 Lima** (`Persistent=true`, `Nice=10`, `IOSchedulingClass=idle`, `TimeoutStartSec=70min`). Lejos del trabajo pesado ajeno del lunes 07:00 | `/etc/systemd/system/riachuelo-respaldo.*` (únicos archivos fuera de `/srv/riachuelo`, con prefijo `riachuelo-`) |
+| `respaldar.sh` | `pg_dump` en contenedor efímero `postgres:17-alpine` (`--rm --init`, 0,5 CPU, 512 MB); credenciales en archivo temporal 600 (nunca en `ps`); valida; sha256; retención; copia opcional con rclone; avisos Telegram y Jira; `flock` | `/srv/riachuelo/respaldos/AAAA/*.dump` (600), `respaldo.log`, `ultimo_estado.json` |
+| `probar_restauracion.sh` | Restaura el último dump en un PostgreSQL **sin red** y lo elimina; cuenta tablas, filas clave y el trigger de auditoría (CP-W68) | `respaldos/pruebas_restauracion.log` |
+| `exportar_logs.sh` | Guarda `docker compose logs --since 7d --timestamps web worker` comprimido; lo llaman el respaldo («semanal») y **`actualizar.sh` antes de recrear los contenedores** («despliegue»), porque al recrearlos Docker borra los logs | `/srv/riachuelo/logs/AAAA-MM-DD_HHMM_<motivo>.log.gz` (12 semanas) |
+| `instalar_respaldo.sh [--desinstalar]` | Instala o quita solo las dos unidades | — |
+| `restaurar_en_produccion.md` | Emergencia: restaurar en un proyecto Supabase nuevo y cambiar `DATABASE_URL` (≤ 4 h) | — |
+
+Instalación (propietario, como root, después del commit y push desde la PC):
+
+```bash
+cd /srv/riachuelo && git pull
+docker pull postgres:17-alpine                       # una vez (≈ 300 MB), para no depender de internet a las 03:30
+bash deploy/respaldo/instalar_respaldo.sh            # instala y activa el timer
+systemctl start riachuelo-respaldo.service           # primer respaldo ahora (no esperar al domingo)
+journalctl -u riachuelo-respaldo -n 50 --no-pager    # debe terminar en «Listo»
+bash deploy/respaldo/probar_restauracion.sh          # evidencia CP-W68
+```
+
+Variables opcionales en `deploy/.env.piloto` (no hace falta `actualizar.sh`: el respaldo las lee cada vez): `RESPALDO_TELEGRAM_CHAT_ID`, `RESPALDO_RCLONE_DESTINO` (copia fuera del VPS, muy recomendable), `RESPALDO_JIRA_WEBHOOK_URL` y `RESPALDO_JIRA_WEBHOOK_TOKEN` (regla R-10 de `14-…` §5.3). **Nunca `git clean -x` en `/srv/riachuelo`**: los respaldos y logs viven dentro del clon (ignorados por git). `desinstalar.sh` ahora quita el timer y advierte que borra los respaldos.
+
