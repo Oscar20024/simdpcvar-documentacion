@@ -87,7 +87,7 @@ UptimeRobot (cada 5 min a /api/v1/health)
 | Regla 1 «P1 para caídas detectadas por el monitor (SLA-01)» | Al crear un ticket cuyo resumen contiene «Monitor is DOWN» → prioridad Highest | Activa, probada (SOP-3, SOP-4) |
 | Regla 2 «Cerrar el incidente cuando el monitor vuelve (SLA-01)» | Al crear un ticket cuyo resumen contiene «Monitor is UP»: busca INC «Monitor is DOWN» en Abierta o Work in progress, les deja una nota interna y los pasa a **Completado**; luego comenta y **cancela** el ticket «UP». Así el SLA de restablecimiento se detiene a la hora real de la recuperación | Activa, probada el 19/11 (SOP-4 → Completado, SOP-6 → Cancelado). No cierra caídas en «Pending»: esas se pasan a mano |
 
-Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas, todos cerrados o cancelados con nota) y SOP-7 (prueba del portal hecha por el equipo).
+Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas; SOP-4 queda en Completado hasta que R-05 lo cierre el 05/12 a las 09:00), SOP-7 (prueba del portal hecha por el equipo), **SOP-8** (reporte real «Error al iniciar sesion», 04/12, falta responder) y **SOP-9** (prueba de la matriz y del SLA, 05/12, cancelado).
 
 ### Cambios del 05/12/2026 (aplicados en vivo)
 
@@ -98,16 +98,16 @@ Tickets de prueba en el espacio: SOP-1 a SOP-6 (configuración y pruebas, todos 
 | Tipo de solicitud | «INC-MON Alerta por correo» (id 43, Incident, oculto). Se asignará al canal de correo antes de volver obligatorios los campos de INC (si no, los correos de UptimeRobot dejarían de crear tickets) |
 | Colas | «Todos los abiertos» (`statusCategory != Done`), «Asignados a mí», «P1 y P2 sin resolver». Antes «All open» mostraba también cancelados y completados |
 
-**Segunda parte (05/12, 03:40–05:00):** formulario INC con los 5 campos (opcionales, con ayuda) y nombres de estado para el cliente; flujo de incidentes con **Esperando por el cliente** y transiciones «Pedir información» (131) y «Respuesta del usuario» (141); pausa del SLA de restablecimiento también en Pending; reglas **R-01** (prioridad por impacto × urgencia, 4 reglas), **R-04** (el usuario responde → En atención) y **R-05** (cierre automático diario de lo resuelto hace 2 días); colas «Esperando al usuario» y «SLA por vencer (menos de 1 h)». Probado con SOP-9. El monitor sigue entrando por INC.
+**Segunda parte (05/12, desde las 03:40):** formulario INC con los 5 campos (opcionales, con ayuda) y nombres de estado para el cliente; flujo de incidentes con **Esperando por el cliente** y transiciones «Pedir información» (131) y «Respuesta del usuario» (141); pausa del SLA de restablecimiento también en Pending; reglas **R-01** (prioridad por impacto × urgencia, 4 reglas), **R-04** (el usuario responde → En atención) y **R-05** (cierre automático diario de lo resuelto hace 2 días); colas «Esperando al usuario» y «SLA por vencer (menos de 1 h)». Probado con SOP-9. El monitor sigue entrando por INC.
 
 El diseño completo, el estado paso a paso y lo que falta están en [`14-soporte-jira-incidentes-sla-y-logs.md`](14-soporte-jira-incidentes-sla-y-logs.md).
 
 ### Pendientes / opciones no implementadas
 
-1. Confirmar que el VPS corre la web v1.6.2 (botón «Reportar un problema»): `git pull && bash deploy/actualizar.sh`.
+1. ~~Confirmar que el VPS corre la web v1.6.2~~ **Verificado el 05/12.** Pendientes vigentes de Jira (P-08, P-11…P-15): `13-como-continuar-el-trabajo.md` §3.
 2. Que la plataforma avise de sus propias fallas: worker de IA detenido (SLA-06), avisos de Telegram que no salen (SLA-07), controlador que no sincroniza. Opción simple recomendada: que `/api/v1/health` responda error si el worker o la cola de IA fallan, así UptimeRobot lo detecta. Opción completa: Django crea tickets en Jira (necesita una clave de Jira en el servidor y una SC-10).
 3. Tablero Scrum (SCRUM): actualizar SCRUM-77 y SCRUM-155 (hablan de WhatsApp; hoy es Telegram), cerrar SCRUM-73 y SCRUM-78 según la prueba de campo, resolver el duplicado SCRUM-21 = SCRUM-15 y renombrar SCRUM-153/154 («trampas»).
 4. Avisos a los agentes antes de que venza un SLA (automatización; el plan gratis limita las ejecuciones al mes).
 5. Reporte mensual de cumplimiento de SLA para 14.7.9.
 6. GitHub for Jira (enlazar commits con claves SOP-xx).
-7. Actualizar 14.7.10 del informe con UptimeRobot, las dos reglas, los agentes y el portal.
+7. Actualizar 14.7.10 del informe con UptimeRobot, las 8 reglas, los agentes, el portal y lo aplicado el 05/12 (P-15).

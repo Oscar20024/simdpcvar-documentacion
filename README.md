@@ -15,7 +15,7 @@ Este repositorio **no contiene código ejecutable**. Reúne en Markdown toda la 
 - **Solución.** Tres celulares Android en un **soporte tipo T** (un *controlador* y dos *cámaras*) recorren cada hilera por sus dos lados (lateral A y lateral B) y fotografían cada punto **sin internet**. Con señal, el controlador **sincroniza** con una **plataforma Django** en la nube; un **modelo YOLO** analiza cada foto y **sugiere indicios**; el **especialista fitosanitario** confirma o descarta en la web; al confirmarse, **Telegram** avisa al jefe de fundo y al supervisor con foto, lugar exacto y botón «Cómo llegar». La app tiene además «Ubicar plaga» para llegar a pie a la planta.
 - **Componentes.** App móvil (Expo/React Native) · Plataforma web + API `/api/v1` (Django 5.2 + HTMX + Leaflet) · Worker de IA (YOLO26n en ONNX) · Supabase PostgreSQL · Cloudinary · Telegram Bot API · VPS Hostinger con Docker y Traefik.
 - **En producción (piloto):** <https://monitoreo.agricolariachuelo.org> · salud: `/api/v1/health` → `{"status":"UP"}`.
-- **Versiones documentadas (04/12/2026):** web **v1.6.2** en GitHub (`630e4c5`; falta confirmar que el VPS la tiene) · app **0.6.1** · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
+- **Versiones documentadas (05/12/2026):** web **v1.6.2** desplegada (`630e4c5`; en GitHub ya está `59094b9` con el respaldo semanal, falta instalarlo en el VPS) · app **0.6.1** · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
 - **Soporte:** portal de Jira Service Management <https://oscoscantonio.atlassian.net/servicedesk/customer/portal/1> (incidentes INC y solicitudes SOL con SLA).
 
 ## Mapa del repositorio
@@ -52,6 +52,7 @@ simdpcvar-documentacion/
 │   ├── documentacion-del-sistema-y-guia-de-pruebas.md   ← qué hace el sistema, RF/RNF/RN, SC, casos de prueba
 │   └── entregable-integrador-casos-de-prueba.md          ← el Excel de la auditoría en texto (116 casos)
 ├── 03-manuales/
+│   ├── manual-configuracion-jira-soporte.pdf  ← configuración del soporte en Jira: dónde, cómo y por qué (capturas anotadas)
 │   ├── manual-de-usuario-plataforma-web.md
 │   ├── manual-de-usuario-app-movil.md
 │   └── media/                    ← capturas de pantalla de los manuales
@@ -69,7 +70,7 @@ simdpcvar-documentacion/
 
 ## Orden de lectura recomendado
 
-0. **Si vas a continuar el trabajo:** [`00-contexto/13-como-continuar-el-trabajo.md`](00-contexto/13-como-continuar-el-trabajo.md) — en qué punto quedó y qué hacer primero.
+0. **Si vas a continuar el trabajo:** [`BITACORA.md`](BITACORA.md) (última entrada) y [`00-contexto/13-como-continuar-el-trabajo.md`](00-contexto/13-como-continuar-el-trabajo.md) — en qué punto quedó, **pendientes vigentes (§3)**, herramientas (§7) y mensaje para empezar en una cuenta nueva (§8).
 1. [`00-contexto/01-proyecto-en-una-pagina.md`](00-contexto/01-proyecto-en-una-pagina.md) — qué es, para quién, alcance y límites.
 2. [`02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md`](02-documentacion-del-sistema-y-pruebas/documentacion-del-sistema-y-guia-de-pruebas.md) — el resumen más fiel del sistema **tal como funciona hoy** (v1.6.1).
 3. [`00-contexto/03-arquitectura-y-tecnologias.md`](00-contexto/03-arquitectura-y-tecnologias.md) y [`04-roles-flujo-y-estados.md`](00-contexto/04-roles-flujo-y-estados.md).
@@ -82,10 +83,10 @@ simdpcvar-documentacion/
 |---|---|---|
 | `01-documentacion-principal/` | `Documentacion_Actual_19-11-26_revisada.docx` (348 págs.) convertido con pandoc, y actualizado a mano con los cambios de la versión PDF de 353 págs. (`Documentacion_principal.pdf`, noviembre 2026) | pandoc a GFM, con la numeración automática de Word convertida en texto (para conservar «14.7.10», etc.), tablas simplificadas y partido por capítulo y anexo. Cambios de la versión de 353 págs.: Leaflet sobre teselas Esri y OpenStreetMap; prototipo descrito como «soporte» (ya no «vestible» ni «mochila»); cámaras A y B que fotografían la hilera; avisos por Telegram en RF10, acta, canales de soporte e instrumentos. |
 | `02-documentacion-del-sistema-y-pruebas/` | Fuente HTML del PDF «Documentación del sistema y guía de pruebas» v1.6.1 | pandoc HTML → GFM. Los diagramas SVG no se incluyen. |
-| `03-manuales/` | PDF «Manual de usuario · Plataforma web» (44 págs.) y «· App móvil» (36 págs.), v1.6.2 (v1.6.1 + página 3 de acceso para evaluadores) | Texto extraído del PDF con PyMuPDF (sin el texto viejo tapado por las correcciones) + capturas. Las tablas del PDF quedan como texto. |
+| `03-manuales/` | `manual-configuracion-jira-soporte.pdf` (configuración del soporte en Jira con capturas anotadas, 05/12/2026). PDF «Manual de usuario · Plataforma web» (44 págs.) y «· App móvil» (36 págs.), v1.6.2 (v1.6.1 + página 3 de acceso para evaluadores) | Texto extraído del PDF con PyMuPDF (sin el texto viejo tapado por las correcciones) + capturas. Las tablas del PDF quedan como texto. |
 | `06-figuras/` | Las imágenes de las carpetas 01 y 03 | Cada figura se miró y se transcribió a mano: qué muestra, todo su texto y, en el informe, si sigue vigente frente al sistema actual. En las capturas de los manuales se agrega el texto reconocido por OCR. El capítulo o manual enlaza cada transcripción justo debajo de la imagen. |
 | `04-maestros/` | Archivos maestros en Markdown (MAESTRO_WEB v1.0, MAESTRO_APP_MOVIL v2.0) | Copia directa. |
-| `05-repositorios-de-codigo/` | Repositorios `agricola-riachuelo-platform` (commit `97575dc`) y `riachuelo-mobile` (commit `7a95da6` + trabajo local) | `git ls-files` + comentario de cabecera de cada archivo; copias de su documentación. |
+| `05-repositorios-de-codigo/` | Repositorios `agricola-riachuelo-platform` (estructura del commit `97575dc`; documentación, `REPORTE_AVANCE.md` y guías de `deploy/` copiadas de `59094b9`) y `riachuelo-mobile` (commit `7a95da6` + trabajo local) | `git ls-files` + comentario de cabecera de cada archivo; copias de su documentación. |
 
 Cuando dos fuentes no coinciden, manda este orden: **código y documentación técnica de los repos (05) > documentación del sistema (02) > informe principal (01) > maestros (04)**. Los maestros son la especificación inicial; varias decisiones posteriores (ADR y solicitudes de cambio SC-01…SC-09) los modifican. Ver [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
 

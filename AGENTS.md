@@ -8,7 +8,7 @@ Los archivos grandes son: `04-maestros/MAESTRO_WEB.md` (~400 KB), `04-maestros/M
 
 Orden mínimo para cualquier tarea:
 
-1. `BITACORA.md` (última entrada: qué se hizo en la sesión anterior y qué quedó pendiente) y `00-contexto/13-como-continuar-el-trabajo.md` (dónde está cada cosa, en qué punto quedó, errores más caros)
+1. `BITACORA.md` (última entrada: qué se hizo en la sesión anterior) y `00-contexto/13-como-continuar-el-trabajo.md` (dónde está cada cosa, en qué punto quedó, **la lista única de pendientes vigentes en §3**, herramientas en §7 y errores más caros)
 2. `00-contexto/01-proyecto-en-una-pagina.md`
 3. `00-contexto/05-reglas-limites-y-restricciones.md`
 4. `00-contexto/08-estado-versiones-y-pendientes.md` (qué es actual y qué quedó viejo)
@@ -41,14 +41,15 @@ Orden mínimo para cualquier tarea:
 | Scrum: backlog, historias, sprints, DoD | `capitulo-07-gestion-agil.md`, anexos 51–61 (`AS-xx`) |
 | Requerimientos RF/RNF/RN, casos de uso, diagramas | `capitulo-08-analisis-y-diseno-del-sistema.md`, anexo 9, anexo 11, y `02-…/documentacion-del-sistema-y-guia-de-pruebas.md` (cómo se cumple cada uno hoy) |
 | Solicitudes de cambio SC-01…SC-09 | `01-documentacion-principal/anexos/anexo-37-ap-39-solicitud-de-cambio.md`, `anexo-42-…`, capítulo «Solicitudes de cambio» del doc 02 |
+| Dónde y por qué se configuró Jira (con capturas) | `03-manuales/manual-configuracion-jira-soporte.pdf`, `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` |
 | UX/UI, pantallas | `capitulo-09-diseno-ux-ui.md`, `03-manuales/` |
 | Base de datos (tablas, columnas, restricciones, seguridad, respaldo, qué no hacer) | `00-contexto/11-base-de-datos-supabase.md` (diccionario completo generado del código); diseño: `capitulo-10-base-de-datos.md`, `05-…/plataforma-web/docs/ARQUITECTURA_DATOS.md` |
 | Implementación, Git, APIs | `capitulo-11-implementacion-del-sistema.md`, `05-…/plataforma-web/docs/INTEGRACION_APP.md`, `04-maestros/MAESTRO_APP_MOVIL.md` §15 |
 | Seguridad y pruebas | `capitulo-12-seguridad-y-pruebas.md`, guías de prueba CP-W/CP-A del doc 02 |
 | Despliegue, VPS, Docker, Traefik, operación y errores conocidos | `00-contexto/12-vps-y-despliegue.md`; además `05-…/plataforma-web/docs/CONTEXTO_WEB.md` §5–§6 y `capitulo-13-despliegue.md` |
-| Retomar el trabajo: repositorios, ramas, carpetas, servicios y siguiente paso | `00-contexto/13-como-continuar-el-trabajo.md` |
+| Retomar el trabajo: repositorios, ramas, carpetas, servicios, **pendientes vigentes (§3)**, herramientas y técnicas para la IA (§7) | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
-| Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026, aún no aplicado) |
+| Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026; núcleo mínimo **aplicado y probado el 05/12**: ver «Estado de implementación») |
 | Investigación (instrumento, pretest, postest) | `capitulo-03…`, anexos 43–50 (`AI-xx`) |
 | Modelo YOLO, triage, entrenamiento | `00-contexto/07-inteligencia-artificial-yolo.md`, `05-…/plataforma-web/docs/adr/ADR-W-008…` |
 | Dónde está cada cosa en el código | `05-repositorios-de-codigo/plataforma-web/ESTRUCTURA.md`, `05-repositorios-de-codigo/app-movil/ESTRUCTURA.md` |

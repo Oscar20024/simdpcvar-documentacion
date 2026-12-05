@@ -1,6 +1,6 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte del soporte en Jira y se escribieron los respaldos automáticos; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
+Corte de este repositorio: **05/12/2026, 04:30 Lima** (el 05/12 se aplicó y probó el núcleo mínimo del soporte en Jira, se subió el respaldo automático al repo web (`59094b9`) y se hizo el manual PDF de Jira. **La lista única de pendientes vigentes está en [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) §3**; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
 
 ## Qué está ejecutándose ahora
 
@@ -13,7 +13,7 @@ Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte 
 | Avisos | Telegram Bot API | En uso (WhatsApp retirado) |
 | App móvil | APK en los 3 celulares Android del piloto | **0.6.1** |
 | Monitoreo externo | UptimeRobot, cada 5 min a `/api/v1/health` | Activo; alertas por correo |
-| Mesa de servicio | Jira Service Management Free, espacio SOP, portal «Soporte SIMDPCVAR · Agrícola Riachuelo» | Activo: 3 SLA con calendario, INC y SOL-01…08, 2 reglas automáticas, 3 agentes. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md` |
+| Mesa de servicio | Jira Service Management Free, espacio SOP, portal «Soporte SIMDPCVAR · Agrícola Riachuelo» | Activo: 3 SLA con calendario «Horario piloto Riachuelo», INC y SOL-01…08, 6 resoluciones, formulario INC con impacto y urgencia, estado «Esperando por el cliente», **8 reglas** (R-01 ×4, R-04, R-05 y 2 del monitor), 5 colas en español, 3 agentes. Detalle: `14-…` «Estado de implementación» y `03-manuales/manual-configuracion-jira-soporte.pdf` |
 | Gestión ágil | Jira Software, tablero SCRUM | Activo; algunas historias desactualizadas (WhatsApp) |
 | Repositorio de contexto | GitHub `Oscar20024/simdpcvar-documentacion` (público) | Este repositorio |
 
@@ -21,7 +21,7 @@ Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte 
 
 | Componente | Versión | Notas |
 |---|---|---|
-| Plataforma web + API | **v1.6.2** en código (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`). **Pendiente:** confirmar `deploy/actualizar.sh` en el VPS |
+| Plataforma web + API | **v1.6.2** en código (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`) y **desplegada** (verificado el 05/12). El 05/12 se subió `59094b9` (respaldo semanal, logs y manuales v1.6.2; sin cambios de Python): falta `git pull` en el VPS |
 | App móvil | **0.6.1** | Último commit en GitHub: `7a95da6` (30/10/2026). CFG-11; SQLite con migraciones 001–005. Sin cambios por v1.6.2 |
 | Modelo IA | **2026.10-v2** (provisional) | Activo desde el 21/10/2026 |
 | Informe principal | Noviembre 2026 | 353 págs. (PDF); incluye 14.7.10 (Jira) y SC-02 a SC-09, Esri + OpenStreetMap, «soporte» en vez de «prototipo vestible», cámaras A/B y Telegram en RF10. Aún no menciona UptimeRobot ni las reglas automáticas |
@@ -29,7 +29,12 @@ Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte 
 | Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
 | Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
 
-## Cambios del 05/12/2026, 03:40–05:00 (Jira: núcleo mínimo aplicado y probado)
+## Cambios del 05/12/2026, 04:20–04:30 (manual de Jira y revisión del traspaso)
+
+- Nuevo `03-manuales/manual-configuracion-jira-soporte.pdf` (25 págs.): mapa de zonas de Jira, 22 capturas con marcos rojos y, por cada parte, dónde (enlace), cómo y por qué.
+- Revisión completa de la carpeta para el traspaso a una cuenta nueva de IA: lista única de pendientes en `13-…` §3, herramientas y técnicas en `13-…` §7, mensaje de arranque en `13-…` §8; copias de la documentación del repo web actualizadas a `59094b9` en `05-repositorios-de-codigo/plataforma-web/`.
+
+## Cambios del 05/12/2026, desde las 03:40 (Jira: núcleo mínimo aplicado y probado)
 
 - Formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales, con ayuda) y nombres de estado para el cliente en español.
 - Flujo de incidentes con **Esperando por el cliente** (transiciones 131 y 141); SLA de restablecimiento con pausa en Esperando por el cliente y Pending.
@@ -37,7 +42,7 @@ Corte de este repositorio: **05/12/2026** (el 05/12 se aplicó la primera parte 
 - 5 colas en español. Prueba completa con SOP-9 (cancelado). SOP-8 asignado (falta responder).
 - Detalle: `14-…` «Estado de implementación».
 
-## Cambios del 05/12/2026 (Jira aplicado en parte, respaldos y logs listos)
+## Cambios del 05/12/2026, 00:00–03:40 (Jira aplicado en parte, respaldos y logs listos; lo marcado «aún no» quedó hecho en la entrada de arriba)
 
 - **Jira SOP (aplicado en vivo):** 6 resoluciones (Resuelto = 10000 · Cancelado por el usuario = 10001 · Resuelto con solución temporal · Duplicado · Reclasificado · Sin respuesta del usuario); campos Impacto y Urgencia traducidos y campos nuevos Componente afectado, Fecha y hora en que ocurrió y Código de soporte (traceId) (aún **no** están en el formulario); tipo oculto **INC-MON Alerta por correo** (id 43, aún sin asignar al correo); colas «Todos los abiertos», «Asignados a mí» y «P1 y P2 sin resolver» con `statusCategory` (ya no muestran cancelados). Detalle e ID: `14-…` «Estado de implementación».
 - **Diseño de Jira revisado** por un agente revisor independiente (79/100, aprobado con correcciones; hallazgo bloqueante: los campos obligatorios en INC romperían el canal de correo del monitor → tipo INC-MON). Correcciones aplicadas en `14-…` y nueva sección «0. Núcleo mínimo viable».
@@ -98,7 +103,9 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 
 ## Pendientes conocidos
 
-1. **Subir los cambios locales del repo web** (commit + push a `prueba2`): manuales v1.6.2 y sus 5 scripts (del 27–28/11) **y** la carpeta nueva `deploy/respaldo/` con sus cambios en `deploy/actualizar.sh`, `deploy/desinstalar.sh`, `deploy/env.piloto.plantilla`, `deploy/LEEME.md`, `.gitignore`, `.dockerignore` y `docs/REPORTE_AVANCE.md` (05/12). La v1.6.2 **ya está desplegada** (verificado el 05/12); después del push, en el VPS: `git pull`, instalar el respaldo (`12-…` §12) y `bash deploy/actualizar.sh` para que lleguen los manuales nuevos.
+> Lista larga con contexto. **El orden de trabajo y el estado al día están en [`13-…`](13-como-continuar-el-trabajo.md) §3** (P-xx). Los puntos 1 y 11 se actualizaron el 05/12.
+
+1. ~~Subir los cambios locales del repo web~~ **Hecho el 05/12** (`59094b9` en `prueba2`). Queda en el VPS: `git pull`, instalar el respaldo (`12-…` §12) y `bash deploy/actualizar.sh` (P-02 de `13-…` §3).
 2. **Corregir el Word del informe:** el reemplazo de «WhatsApp» por «Telegram» también cambió textos históricos que deben conservar «WhatsApp» (en SC-02: «vía Telgram», «Telegram Bot API requiere una cuenta de empresa en Meta», «Se retira el cliente de Telegram»; en 14.7.5: «reemplazó a Telegram Bot API»; en la retrospectiva: «Telegram Cloud API, luego reemplazado por Telegram»). En este repo se dejaron con «WhatsApp».
 3. **Aprobación de SC-02 a SC-09** por el Comité de Control de Cambios.
 4. **Modelo IA v3** con 150–200 fotos propias (100+ con chanchito, incluir sanas); medir falsas alarmas.
@@ -108,6 +115,6 @@ Bitácoras completas: `05-repositorios-de-codigo/plataforma-web/docs/REPORTE_AVA
 8. Seguridad del VPS y de la base: restringir la red de Supabase a la IP del VPS, firewall (UFW está apagado), respaldos periódicos (**resuelto en código el 05/12**: `deploy/respaldo/`, falta instalarlo en el VPS y correr `probar_restauracion.sh` para CP-W68) y una copia fuera del VPS (rclone o descarga con `scp`); evaluar plan Pro de Supabase (el Free se pausa y no tiene respaldos). Detalle: `11-…` §8 y `12-…` §10.
 9. Login sin internet lento en celulares de gama baja (PBKDF2 ≈ 9,7 s en Galaxy A03): calibrar.
 10. Si el controlador pasa a segundo plano, las cámaras se desconectan: mantener la app del controlador en pantalla.
-11. **Jira — núcleo mínimo aplicado el 05/12** (ver `14-…` «Estado de implementación»). Falta: responder SOP-8, regla R-10 de respaldos (con el VPS), prueba CP-J04 del monitor con correo de prueba, actualizar 14.7.10 del informe. Lo anterior de este punto queda como referencia: **Jira — completar el núcleo mínimo de `14-…` §0** (estado paso a paso en «Estado de implementación» de ese archivo): poner los campos nuevos en el formulario INC (a mano, el editor es de arrastrar y soltar), asignar INC-MON al canal de correo y repetir CP-J04, regla R-01, y —con aprobación del propietario (D-01, D-03, D-04)— el flujo de incidentes con «Esperando por el cliente», el SLA de restablecimiento corregido, la ventana de confirmación con R-04/R-05, la regla R-10 de respaldos y la demostración CP-J01/J04/J05/J07/J08/J10. Atender **SOP-8** (abierto desde el 04/12). Además: que la plataforma reporte sus propias fallas (health con estado del worker o tickets desde Django, SC-10), tablero SCRUM desactualizado, avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira, actualizar 14.7.10 del informe. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
+11. **Jira — núcleo mínimo aplicado y probado el 05/12** (`14-…` «Estado de implementación»; manual `03-manuales/manual-configuracion-jira-soporte.pdf`). Falta: verificar R-05 (P-14), responder SOP-8 (P-11), regla R-10 de respaldos con el VPS (P-12), prueba CP-J04 del monitor (P-13), actualizar 14.7.10 del informe (P-15), exportar reglas y confirmar pago por uso desactivado (P-08). Opcional del diseño: flujo SOL (D-02), acuse SOL (D-05), cancelar por silencio (D-06), ventana de confirmación, cierre del portal (D-08). Mejoras de gestión: que la plataforma reporte sus propias fallas (health con estado del worker, SC-10), tablero SCRUM desactualizado (WhatsApp), avisos antes de vencer un SLA, reporte mensual de SLA, GitHub for Jira. Detalle en `06-gestion-del-servicio-sla-kpi-jira.md`.
 12. Anexos técnicos AT-01 a AT-17 solo remiten a los capítulos donde está el contenido; AT-18 a AT-20 (monitoreo, incidentes, continuidad) están completos.
 13. **Entregable de auditoría:** cerrar los 4 pendientes del Excel (CP-W68 restaurar respaldo, CP-A12 medir el tiempo de calidad, CP-H01 inspección del soporte, CP-IA01 desempeño de la IA), confirmar que las cuentas de prueba siguen activas y sin contraseña temporal, y cambiar en la pantalla de ingreso «mochila de captura» por «soporte» (`web/templates/web/login.html`).

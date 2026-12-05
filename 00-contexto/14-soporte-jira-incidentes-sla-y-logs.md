@@ -6,9 +6,9 @@ Responde a lo que pidió el profesor: soporte por Jira bien implementado y despl
 
 > Repositorio público: aquí no van secretos, correos personales, IP ni el contenido de `.env.piloto`. Las cuentas de agente se nombran por **rol** (los nombres están en 14.7.9).
 
-## Estado de implementación (05/12/2026, 05:00 Lima) — núcleo mínimo aplicado y probado
+## Estado de implementación (05/12/2026, madrugada) — núcleo mínimo aplicado y probado
 
-Aplicado en vivo en el espacio **SOP** con el permiso del propietario (sesiones del 05/12, 00:00–05:00). Cada fila se verificó por la API de Jira.
+Aplicado en vivo en el espacio **SOP** con el permiso del propietario (sesiones de la madrugada del 05/12). Cada fila se verificó por la API de Jira.
 
 | # | Paso | Estado | Detalle verificable |
 |---|---|---|---|
@@ -23,9 +23,10 @@ Aplicado en vivo en el espacio **SOP** con el permiso del propietario (sesiones 
 | 6b | R-04 respuesta del usuario | **Hecho y probado** | Disparador «comentario principal»; condiciones: `issuetype = 10003 AND status = 10004` y autor del comentario = informador; acción: pasar a Work in progress. Prueba SOP-9: volvió a «En atención» en < 12 s |
 | 6c | R-05 cierre automático | **Hecho** | Programada **todos los días 09:00 (Lima)**: `project = SOP AND status in (10000, 5) AND NOT status changed after -2d` → Cerrada (sin «solo cambiadas desde la última ejecución»). Primera ejecución el 05/12 (cerrará SOP-4, prueba del 19/11) |
 | 7 | Colas | **Hecho (5)** | Todos los abiertos (8) · Asignados a mí (9) · P1 y P2 sin resolver (10) · Esperando al usuario (34) · SLA por vencer (menos de 1 h) (35, usa `"Time to first response"`, `"Time to resolution"` y `"Plazo de atención de solicitudes"` con `remaining("1h")`; incluye los vencidos) |
-| 8 | Respaldo ↔ Jira (R-10) | **Pendiente (con el VPS)** | Scripts listos (`deploy/respaldo/`, `avisar_jira`). Se crea la regla «Webhook entrante» cuando se instale el respaldo en el VPS |
+| 8 | Respaldo ↔ Jira (R-10) | **Pendiente (con el VPS)** | Scripts listos y subidos (`59094b9`, `deploy/respaldo/`, `avisar_jira`). Se crea la regla «Webhook entrante» cuando se instale el respaldo en el VPS |
 | 9 | Logs | Hecho en código | §7 y `deploy/respaldo/exportar_logs.sh` |
 | 10 | Demostración | **Parcial** | CP-J01 (matriz), CP-J03 (primera respuesta), CP-J05 (pausa y reanudación), cancelación con resolución: **probados** con SOP-9 (etiqueta `prueba`, cancelado). Faltan CP-J04 (monitor, con correo de prueba) y CP-J08 (cierre automático, se verá el 05/12 09:00 con SOP-4) |
+| 11 | Manual con capturas | **Hecho** | `03-manuales/manual-configuracion-jira-soporte.pdf` (05/12): dónde está cada configuración (enlaces directos), cómo se llega y por qué se hizo así |
 
 **No cambiado a propósito:** las 2 reglas del monitor (P1 y cierre por «UP»), el flujo de solicitudes SOL, los nombres globales de estados, el acceso al portal (sigue abierto).
 
@@ -731,6 +732,8 @@ Para la demostración en vivo bastan CP-J01, CP-J04, CP-J05, CP-J07, CP-J08 y CP
 ---
 
 ## 11. Decisiones que requieren aprobación del propietario
+
+> **Estado al 05/12/2026:** aplicadas D-01 (flujo de incidentes), D-03 (versión simplificada: pausa en Esperando por el cliente y Pending; Completado sigue deteniendo el SLA), D-04 (solo R-05: cierre a los 2 días; sin SLA de ventana), D-07 (6 resoluciones) y D-10 (en código). D-15 resuelta de otra forma: INC-MON no se usa porque los campos son opcionales. Pendientes: D-09 (con P-02/P-12), D-14 (confirmar, P-08), D-02, D-05, D-06, D-08, D-11, D-12, D-13. Pendientes vigentes en `13-como-continuar-el-trabajo.md` §3.
 
 | # | Decisión | Recomendación |
 |---|---|---|

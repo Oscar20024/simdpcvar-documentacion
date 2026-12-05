@@ -6,7 +6,42 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
-## 05/12/2026 (03:40–05:00 Lima) — Jira: núcleo mínimo aplicado y probado (con Claude en Chrome)
+## 05/12/2026 (04:30 Lima) — Revisión del traspaso: carpeta lista para una cuenta nueva de IA
+
+**Quién:** Claude, a pedido del propietario («dejar todo completo para que otra cuenta de Claude continúe sin contexto»). Solo documentación; no se tocó Jira, el VPS ni el código.
+
+**Comprobado en vivo (git en la PC):**
+| Repositorio | Estado |
+|---|---|
+| Web `agricola-riachuelo-platform` | `prueba2` = `origin/prueba2` = **`59094b9`** (respaldo semanal, logs y manuales v1.6.2), copia limpia. **P-01 cerrado** |
+| App `riachuelo-mobile` | `fase4-sincronizacion` = `7a95da6`, copia limpia |
+| Esta carpeta | `main` subido hasta `b95cb89`; los cambios del manual PDF y de esta revisión quedan **sin commit** (los sube el propietario) |
+
+**Corregido para que nada se contradiga:**
+- `00-contexto/13-como-continuar-el-trabajo.md`: §2 «En qué punto quedó» al 05/12 04:30; **§3 = lista única de pendientes vigentes** (P-xx con quién, cómo y qué caso de prueba cierra; incluye los ya cerrados para no repetirlos); **§7 herramientas, accesos y técnicas** (Jira por API desde una pestaña con sesión, dos sitios de Atlassian, límites de la IA, capturas); **§8 mensaje para empezar** en una cuenta nueva.
+- `08-…`: Jira y versión web al día, pendientes 1 y 11 reescritos, apunta a `13-…` §3. `12-…` §12 y `11-…` §8: el respaldo ya está en GitHub (`59094b9`), falta instalarlo. `14-…`: fila 11 (manual), estado de las decisiones D-01…D-15. `06-…`: tickets SOP-8 y SOP-9. `AGENTS.md` y `README.md`: índice y orden de lectura con la lista de pendientes y el manual.
+- Horas imposibles de las entradas anteriores («03:40–05:00») cambiadas a «desde las 03:40»: la sesión terminó antes de las 04:20.
+- `05-repositorios-de-codigo/plataforma-web/`: `docs/REPORTE_AVANCE.md`, `historial_git_reciente.txt` y guías nuevas de `deploy/` copiadas de `59094b9`; `ESTRUCTURA.md` con la carpeta `deploy/respaldo/`.
+
+**Pendientes vigentes:** ver `00-contexto/13-como-continuar-el-trabajo.md` §3. Lo inmediato: subir esta carpeta → verificar R-05 después de las 09:00 (P-14) → responder SOP-8 (P-11) → instalar el respaldo en el VPS (P-02) → R-10 (P-12) → CP-J04 (P-13) → 14.7.10 del informe (P-15).
+
+**Las tablas «Pendiente y por qué» de las entradas de abajo son historia:** su estado actual está en `13-…` §3 (§3.4 lista los cerrados).
+
+---
+
+## 05/12/2026 (04:20 Lima) — Manual PDF de la configuración de Jira (con capturas anotadas)
+
+**Quién:** Claude (con el navegador integrado; solo lectura en Jira, no se cambió nada) a pedido del propietario.
+
+- **Hecho:** `03-manuales/manual-configuracion-jira-soporte.pdf` (25 págs., A4). Contiene un mapa de las 5 zonas de Jira (espacio Soporte, Configuración del espacio, ⚙ configuración global, portal, Aplicaciones) con las trampas («Formularios» ≠ formulario INC, «Aplicaciones» ≠ soporte, dos sitios de Atlassian), y una sección por cada parte configurada (colas, formulario INC, nombres para el cliente, flujo, resoluciones, SLA, automatización, correo del monitor, ticket SOP-9, portal, logs y respaldos, pendientes). Cada sección tiene **Dónde** (ruta + enlace directo), **Cómo** (pasos numerados que coinciden con los marcos rojos de 22 capturas anotadas) y **Por qué** (justificación: ITIL 4, informe 14.7.x, pruebas CP-J01/J03/J05). Anexo con todos los enlaces.
+- **Datos ocultos:** los correos de las capturas se taparon (repositorio público). No hay IP, claves ni `ref` de Supabase (revisado con `pdftotext`).
+- **Pendiente (propietario):** la captura de la web (Ayuda → «Reportar un problema») no se incluyó porque pide iniciar sesión y la IA no escribe contraseñas. Si se agrega, va en la sección 12 del manual.
+- **Para regenerarlo:** las capturas se tomaron a 1100×690 en el navegador integrado; se anotaron con PIL (marcos, número, globo y flecha) y el PDF se armó con ReportLab. Si cambia la configuración, actualizar la captura y la sección correspondiente.
+- **Siguiente paso:** el propietario hace commit y push de la carpeta (incluye el PDF nuevo).
+
+---
+
+## 05/12/2026 (desde las 03:40 Lima) — Jira: núcleo mínimo aplicado y probado (con Claude en Chrome)
 
 **Quién:** propietario (dio permiso para terminar Jira desde Chrome) + Claude. El propietario hizo commit y push de la documentación (`bed7706`); el repo web lo sube él.
 

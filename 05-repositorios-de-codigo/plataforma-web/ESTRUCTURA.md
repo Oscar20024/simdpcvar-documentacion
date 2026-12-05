@@ -2,6 +2,8 @@
 
 Repositorio **`agricola-riachuelo-platform`** (GitHub `OskitarBB/agricola-riachuelo-platform`, rama de trabajo `prueba2`). Plataforma Django 5.2 que expone la API `/api/v1` para la app, la web de revisión (Django Templates + HTMX + Leaflet), el worker de IA y los avisos por Telegram. Versión documentada: **web v1.6.1** (último commit local revisado: `97575dc`, 14/11/2026).
 
+> **Actualización 05/12/2026:** el repo está en `59094b9` (rama `prueba2`, subido). Después de `97575dc` llegaron v1.6.2 (`630e4c5`: enlace «Reportar un problema», `SOPORTE_URL`) y el respaldo semanal con exportación de logs (`59094b9`: carpeta `deploy/respaldo/`, cambios en `deploy/actualizar.sh`, `deploy/desinstalar.sh`, `deploy/env.piloto.plantilla`, `deploy/LEEME.md`, `.gitignore`, `.dockerignore`, manuales v1.6.2 y sus scripts). Sin cambios de Python ni migraciones; el resto de esta estructura sigue vigente. Copias de las guías nuevas en [`deploy/`](deploy/) de esta carpeta.
+
 Cómo está organizado: un proyecto Django (`config/`) con **una app de Django por dominio** (`cuentas`, `campo`, `monitoreo`, `evidencias`, `ia`, `revision`, `notificaciones`, `auditoria`), más `api` (contrato con la app), `web` (vistas y plantillas), `diagnostico` y `simulador`. Cada app de dominio tiene `models.py` (tablas), `services.py` (reglas de negocio: **la única forma permitida de cambiar datos**), `admin.py`, `migrations/` y `tests/`. Las vistas web y la API nunca escriben en los modelos directamente: llaman a los servicios.
 
 Flujo dentro del código: `api/v1/views.py` recibe la sincronización → `monitoreo/services.py` y `evidencias/services.py` guardan → al confirmar cada foto se crea una tarea en `ia` → `ia/management/commands/worker_ia.py` la procesa con `ia/inference/onnx.py` → `revision/services.py` aplica el triage y abre/actualiza el caso → si queda confirmado, `notificaciones/services.py` + `telegram.py` avisan → todo se registra en `auditoria`. La web (`web/views.py`, `web/queries.py`, `web/permissions.py`) muestra y decide.
@@ -695,6 +697,14 @@ Despliegue en el VPS: `docker-compose.yml` (contenedores `web` y `worker`, red d
 | `deploy/env.piloto.plantilla` | 46 | instalar.sh la copia a deploy/.env.piloto (secretos del VPS, permisos 600). Nunca a Git ni al chat. Editar: nano /srv/riachuelo/deploy/.env.piloto Aplicar cambios: bash /srv/riachuelo/deploy/actualizar.sh |
 | `deploy/instalar.sh` | 157 | Instala (o reinstala) la plataforma en el VPS, junto al Traefik y al OpenClaw que ya corren. bash /srv/riachuelo/deploy/instalar.sh 1) revisa Docker y detecta el Traefik existente (red, entrypoints 80/443 y resolvedor de certificados), 2)  |
 | `deploy/modelos/LEEME.md` | 4 | deploy/modelos/ |
+| `deploy/respaldo/LEEME.md` | 236 | (05/12) Guía del respaldo semanal: instalación, variables, restauración de prueba, avisos y retención. Copia en `deploy/respaldo/LEEME.md` de esta carpeta |
+| `deploy/respaldo/respaldar.sh` | 415 | (05/12) `pg_dump` en un contenedor efímero `postgres:17-alpine`, valida, sha256, retención (8 semanales + mensuales), copia opcional con rclone, avisos por Telegram y Jira, `flock` |
+| `deploy/respaldo/comun.sh` | 145 | (05/12) Funciones comunes: leer la configuración, sanear secretos en los mensajes, carpetas seguras, avisos a Telegram y al webhook de Jira |
+| `deploy/respaldo/probar_restauracion.sh` | 159 | (05/12) Restaura el último respaldo en un PostgreSQL sin red y cuenta tablas, filas y el trigger de auditoría (evidencia CP-W68) |
+| `deploy/respaldo/exportar_logs.sh` | 51 | (05/12) Exporta los logs de `web` y `worker` comprimidos (motivo semanal, despliegue o manual); retención 12 semanas |
+| `deploy/respaldo/instalar_respaldo.sh` | 56 | (05/12) Instala o quita (`--desinstalar`) el timer y el servicio de systemd `riachuelo-respaldo` |
+| `deploy/respaldo/riachuelo-respaldo.service` / `.timer` | 25 / 21 | (05/12) Domingo 08:30 UTC = 03:30 Lima, `Persistent=true`, prioridad baja, `TimeoutStartSec=70min` |
+| `deploy/respaldo/restaurar_en_produccion.md` | 147 | (05/12) Emergencia: restaurar en un proyecto Supabase nuevo y cambiar `DATABASE_URL` (meta ≤ 4 h, SLA-09) |
 
 ### `docs/`
 

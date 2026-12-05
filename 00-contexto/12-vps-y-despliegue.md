@@ -171,7 +171,7 @@ Hoy está activo el modelo **2026.10-v2** (provisional) con el triage de `07-int
 
 ## 12. Respaldo semanal y logs exportados (nuevo, 05/12/2026)
 
-Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas) y probado en seco con PostgreSQL real; sin commit y sin instalar en el VPS.**
+Todo está en el repo web, carpeta `deploy/respaldo/` (guía completa: `deploy/respaldo/LEEME.md`). **Estado: escrito, revisado (88/100, sin bloqueantes, correcciones aplicadas), probado en seco con PostgreSQL real y subido a GitHub (`59094b9`, 05/12, rama `prueba2`). Falta instalarlo en el VPS (P-02 de `13-…` §3).**
 
 | Pieza | Qué hace | Dónde deja las cosas |
 |---|---|---|

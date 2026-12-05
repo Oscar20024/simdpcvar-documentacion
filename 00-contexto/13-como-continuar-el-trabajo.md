@@ -1,6 +1,6 @@
 # Cómo continuar el trabajo (traspaso)
 
-Estado al **04/12/2026**. Este archivo es para la persona o la IA que retoma el proyecto sin haber participado: dónde está cada cosa, en qué punto quedó, qué hacer primero y qué errores evitar. Lo demás está enlazado.
+Estado al **05/12/2026, 04:30 Lima**. Este archivo es para la persona o la IA que retoma el proyecto sin haber participado: dónde está cada cosa, en qué punto quedó, qué hacer primero y qué errores evitar. Lo demás está enlazado.
 
 ## 1. Dónde vive cada pieza
 
@@ -14,36 +14,68 @@ Estado al **04/12/2026**. Este archivo es para la persona o la IA que retoma el 
 | Fotos | Cloudinary (Free), fotos `authenticated` con prefijo `riachuelo/piloto/` | — | — |
 | Avisos | Bot de Telegram (token solo en el `.env.piloto`) | — | — |
 | APK | Expo EAS (`npm run build:apk:piloto`, perfil `piloto`) | — | Enlace de descarga en la página 3 de los manuales v1.6.2 |
-| Mesa de servicio y SLA | Jira Service Management Free, espacio **SOP**; portal <https://oscoscantonio.atlassian.net/servicedesk/customer/portal/1> | — | — (ver [`06-gestion-del-servicio-sla-kpi-jira.md`](06-gestion-del-servicio-sla-kpi-jira.md)) |
-| Gestión ágil | Jira Software, tablero **SCRUM** | — | — |
+| Mesa de servicio y SLA | Jira Service Management Free, sitio `oscoscantonio.atlassian.net`, espacio **SOP**; portal <https://oscoscantonio.atlassian.net/servicedesk/customer/portal/1> | — | — (ver [`06-…`](06-gestion-del-servicio-sla-kpi-jira.md), [`14-…`](14-soporte-jira-incidentes-sla-y-logs.md) y el manual [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf)) |
+| Gestión ágil | Jira Software, sitio `agricolariachuelo.atlassian.net` (distinto al de soporte), tablero **SCRUM** «Equipo1» | — | — |
 | Monitoreo externo | UptimeRobot (cada 5 min a `/api/v1/health`) → Gmail del equipo → correo del portal de Jira | — | — |
 | Dominio y DNS | Hostinger (`agricolariachuelo.org`, registro A `monitoreo`) | — | — |
 | IA (entrenamiento) | Google Colab + Drive + Roboflow (proyecto privado «riachuelo-chanchito») | — | Notebook en `tools/ia/` del repo web |
 
-## 2. En qué punto quedó (05/12/2026)
+## 2. En qué punto quedó (05/12/2026, 04:30 Lima)
 
-La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md) (la entrada más nueva arriba).
+La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md) (la entrada más nueva arriba). **La lista única de pendientes vigentes es la sección 3 de este archivo**; las tablas P-01…P-15 de las entradas viejas de la bitácora son historia (su estado actual está aquí).
 
 | Tema | Estado |
 |---|---|
-| Web | **v1.6.2** (`630e4c5`) en GitHub **y desplegada en el VPS** (verificado el 05/12 por el enlace «Reportar un problema») |
-| Repo web en la PC | **Cambios sin commit:** (a) manuales v1.6.2 en PDF, `docs/fuente_documentacion/LEEME.md` y 5 scripts de manuales/Excel (27–28/11); (b) **respaldo semanal y logs** (05/12): carpeta `deploy/respaldo/`, `deploy/actualizar.sh`, `deploy/desinstalar.sh`, `deploy/env.piloto.plantilla`, `deploy/LEEME.md`, `.gitignore`, `.dockerignore`, `docs/REPORTE_AVANCE.md`. Sin cambios de Python ni migraciones |
-| App | **0.6.1** en GitHub (`7a95da6`, 30/10/2026); copia local limpia. Es la versión instalada en los 3 celulares |
+| Web en producción | **v1.6.2** (`630e4c5`) desplegada en el VPS (verificado el 05/12 por el enlace «Reportar un problema»). Health: `/api/v1/health` → UP |
+| Repo web (GitHub, `prueba2`) | **Al día y subido:** `59094b9` «Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2» (05/12). Copia local limpia. El VPS **todavía no** hizo `git pull` de este commit (los scripts de respaldo no están instalados) |
+| App | **0.6.1** (`7a95da6`, 30/10/2026) en GitHub; copia local limpia. Es la versión instalada en los 3 celulares |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
-| Jira | Configurado el 19/11 (3 SLA, INC + SOL-01…08, 2 reglas del monitor, filtro de Gmail). El **05/12** se aplicó y probó el núcleo mínimo: resoluciones, formulario INC con 5 campos, flujo con «Esperando por el cliente», SLA con pausas, reglas R-01/R-04/R-05 (8 reglas activas) y 5 colas en español. Falta: responder **SOP-8**, R-10 (respaldos ↔ Jira, con el VPS) y la prueba CP-J04 del monitor. Ver `14-…` «Estado de implementación». Hay **dos sitios**: el de la mesa de servicio (SOP) y el del equipo (SCRUM «Equipo1», 151 actividades) |
+| Respaldo semanal y logs | **Hecho en código y probado** con PostgreSQL real (`deploy/respaldo/`, domingo 03:30 Lima, retención 8 semanales + mensuales, prueba de restauración aislada, avisos por Telegram y Jira). **Falta instalarlo en el VPS** (P-02) |
+| Jira (mesa de servicio, espacio SOP) | **Núcleo mínimo aplicado y probado el 05/12**: 6 resoluciones; formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales); nombres de estado para el cliente; flujo con «Esperando por el cliente» (131/141); SLA de restablecimiento con pausas; reglas R-01 (×4), R-04, R-05 + 2 del monitor = 8 activas; 5 colas en español. Evidencia: SOP-9. Detalle e ID: `14-…` «Estado de implementación». **Manual con capturas:** [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf) (dónde, cómo y por qué) |
+| Tickets abiertos | **SOP-8** «Error al iniciar sesion» (04/12): asignado al Project Manager, sin respuesta al usuario (P-11). **SOP-4** (prueba del 19/11, Completado): R-05 debe cerrarlo hoy 05/12 a las 09:00 Lima (P-14) |
+| Repo de documentación (esta carpeta) | `main` subido hasta `b95cb89`. Cambios del 05/12 en adelante (manual PDF de Jira, esta revisión) **sin commit**: los sube el propietario (sección 3, «Subir esta carpeta») |
 | Entregable de auditoría entre grupos | Excel con 116 casos (112 aprobados, 4 pendientes). Ver [`10-entregable-de-auditoria-y-manuales-v1-6-2.md`](10-entregable-de-auditoria-y-manuales-v1-6-2.md) |
-| Informe | Versión de 353 págs. (noviembre). El Word tiene errores del reemplazo WhatsApp→Telegram (08, pendiente 2) |
+| Informe | Versión de 353 págs. (noviembre). Falta: 14.7.10 con lo de Jira del 05/12 y errores del reemplazo WhatsApp→Telegram en el Word |
 | Solicitudes de cambio | SC-01 aceptada; SC-02 a SC-09 pendientes del comité |
 
-## 3. Qué hacer primero (en orden)
+## 3. Pendientes vigentes (lista única, en orden)
 
-1. **Subir los cambios del repo web:** en `C:\Users\lenovo\Videos\agricola-riachuelo-platform` revisar `git status`, ejecutar las 3 validaciones (`check`, `makemigrations --check --dry-run`, `test`; no se tocó Python, deben seguir en 309) y hacer commit + push a `prueba2` de los manuales v1.6.2, sus scripts **y `deploy/respaldo/` con sus cambios**. Mensaje sugerido: «Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2».
-2. **En el VPS:** `git pull`, instalar el respaldo y probar la restauración (`12-vps-y-despliegue.md` §12), luego `bash deploy/actualizar.sh` (llegan los manuales v1.6.2).
-2b. **Jira:** el núcleo mínimo ya está aplicado (05/12). Queda responder SOP-8, crear R-10 cuando se instale el respaldo y hacer la demostración CP-J01/J04/J05/J07/J08/J10 (`14-…` §10).
-3. Cerrar o declarar los 4 casos pendientes del Excel (CP-W68 restauración, CP-A12 tiempo de calidad, CP-H01 soporte, CP-IA01 desempeño IA) y confirmar que las cuentas de prueba siguen activas.
-4. Cambiar «mochila de captura» por «soporte» en `web/templates/web/login.html` (línea 14).
-5. Seguridad y continuidad: restringir la red de Supabase a la IP del VPS; configurar una copia del respaldo **fuera del VPS** (rclone o `scp` periódico).
-6. Lista completa y priorizada de pendientes: [`08-estado-versiones-y-pendientes.md`](08-estado-versiones-y-pendientes.md).
+**Quién:** «Propietario» = Oscar (Project Manager), que tiene las cuentas. Una IA prepara, revisa y documenta; no hace push, no entra al VPS, no escribe contraseñas y no envía mensajes a usuarios sin permiso expreso.
+
+### 3.1 Inmediatos (hoy y esta semana)
+
+| # | Pendiente | Quién | Cómo / dónde | Cierra |
+|---|---|---|---|---|
+| — | **Subir esta carpeta** (commit + push de la documentación) | Propietario | `git add -A && git commit -m "…" && git push` en `C:\Users\lenovo\Videos\simdpcvar-documentacion` | — |
+| P-14 | **Verificar R-05** después de las 09:00 Lima del 05/12 | Cualquiera | Jira → SOP-4 debe estar «Cerrada»; Automatización → Registro de auditoría de R-05 = «Correcto». Si falló, revisar el JQL en `14-…` «Estado de implementación», fila 6c | CP-J08 |
+| P-11 | **Responder a SOP-8** | Propietario (o IA con su permiso expreso en el chat) | SOP-8 → «Responder al cliente» con el texto sugerido en `BITACORA.md` (entrada «desde las 03:40»); luego transición «Pedir información» (el SLA se pausa) | — |
+| P-02 | **Instalar el respaldo en el VPS** | Propietario | En el VPS, como root: `cd /srv/riachuelo && git pull` (trae `59094b9`) → `docker pull postgres:17-alpine` → `bash deploy/respaldo/instalar_respaldo.sh` → `systemctl start riachuelo-respaldo.service` → `journalctl -u riachuelo-respaldo -n 50 --no-pager` (debe terminar en «Listo») → `bash deploy/respaldo/probar_restauracion.sh`; después `bash deploy/actualizar.sh` (llegan los manuales v1.6.2). Bloque completo y variables: `12-…` §12 y `deploy/respaldo/LEEME.md`. No desplegar los lunes 07:00–08:00 | CP-W68, SLA-09 |
+| P-12 | **Regla R-10** (respaldo ↔ Jira, webhook entrante) | Propietario + IA | Después de P-02. `14-…` §5.3; la URL y el secreto del webhook van solo en `.env.piloto` (`RESPALDO_JIRA_WEBHOOK_URL`/`_TOKEN`) | — |
+| P-13 | **Prueba CP-J04 del monitor** | Propietario | Con la cola «P1 y P2 sin resolver» vacía, enviar desde la cuenta del monitor un correo «[PRUEBA] Monitor is DOWN…» y luego «…UP». Debe crear un INC con P1 y cerrarlo | CP-J04 |
+| P-15 | **Actualizar 14.7.10 del informe** (Word) | Propietario | Con la tabla «Estado de implementación» de `14-…` y la sección 8 del manual PDF | — |
+| P-08 | Exportar el JSON de las reglas y confirmar que el **pago por uso** de automatización está desactivado (D-14) | Propietario | Administración de Atlassian → facturación; Automatización → «···» → Exportar | — |
+
+### 3.2 Corto plazo (antes de la presentación final)
+
+| # | Pendiente | Cómo / dónde |
+|---|---|---|
+| P-09 | Copia del respaldo **fuera del VPS** | Decidir destino (Google Drive con rclone cifrado o `scp` a la PC); variable `RESPALDO_RCLONE_DESTINO` ya prevista |
+| P-17 | Entregable de auditoría: cerrar CP-W68 (sale con P-02), CP-A12 (medir tiempo de calidad), CP-H01 (inspección del soporte), CP-IA01 (desempeño IA); confirmar cuentas de prueba activas | `10-…`, `02-…/entregable-integrador-casos-de-prueba.md` |
+| P-18 | Pantalla de ingreso: «mochila de captura» → «soporte» | `web/templates/web/login.html` línea 14 del repo web (v1.6.3, con las 3 validaciones y entrada en `REPORTE_AVANCE.md`) |
+| P-19 | Corregir el Word del informe (reemplazo WhatsApp→Telegram en textos históricos) | `08-…` pendiente 2 |
+| P-20 | Seguridad: restringir la red de Supabase a la IP del VPS, encender UFW con cuidado (VPS compartido), evaluar Supabase Pro | `11-…` §8, `12-…` §10 |
+| P-16 | (Opcional) Agregar al manual PDF de Jira la captura de la web «Ayuda → Reportar un problema» (requiere iniciar sesión) | Sección 12 del manual; fuente en la bitácora del 05/12 04:20 |
+
+### 3.3 Opcionales o del plan a largo plazo
+
+- Jira, resto del diseño `14-…`: flujo SOL con resoluciones (D-02), «Acuse SOL» (D-05), cancelar por silencio R-06 (D-06), ventana de confirmación como SLA interno, colas adicionales, feriados del calendario (D-13), cerrar el portal después del piloto (D-08), demostración completa CP-J07/J10 (`14-…` §10).
+- Código v1.6.3: C-01…C-07 (`14-…` §8; C-04 necesita SC-10).
+- Aprobación de SC-02 a SC-09 por el comité; modelo IA v3; marcadores reales con coordenadas; prueba de campo completa; iPhone (Fase 5); login sin internet lento (PBKDF2); el controlador no debe pasar a segundo plano.
+- Lista larga con contexto: [`08-estado-versiones-y-pendientes.md`](08-estado-versiones-y-pendientes.md) «Pendientes conocidos».
+
+### 3.4 Ya cerrados (no repetir)
+
+P-01 commit y push del repo web (`59094b9`) · P-03 campos en el formulario INC y nombres para el cliente · P-04 decidido: el monitor sigue en INC (INC-MON id 43 no se usa) · P-05 flujo, SLA, R-01/R-04/R-05 (versión simplificada) · P-06 colas «Esperando al usuario» (34) y «SLA por vencer» (35) · P-07 SOP-8 asignado (falta solo la respuesta, P-11) · confirmar el despliegue de v1.6.2 · manual PDF de la configuración de Jira.
 
 ## 4. Cómo verificar el estado real antes de cambiar algo
 
@@ -85,3 +117,25 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | Reescribir los requerimientos del informe | Las diferencias se justifican con una SC | `AGENTS.md` §2 |
 | Trabajar en `main` de los repos de código | Las ramas de trabajo son `prueba2` y `fase4-sincronizacion` | Sección 1 |
 | Desplegar o reanalizar en masa los lunes 07:00–08:00 (Lima) | CPU compartida con otra tarea pesada | `12-…` §4 |
+
+## 7. Herramientas, accesos y técnicas para una sesión nueva de IA
+
+Lo que necesita una cuenta nueva de Claude (u otra IA) para continuar, y lo que ya se aprendió usándolas:
+
+| Necesidad | Cómo se consigue | Lo aprendido |
+|---|---|---|
+| Leer y editar estas carpetas | En la app de escritorio de Claude: «Add folder» con las 3 carpetas de la sección 1 | Dentro de las carpetas **no se puede borrar** sin permiso: `git commit` deja archivos `.lock`. Por eso el **propietario** hace commit y push (la IA le da los comandos) |
+| Jira (configurar o revisar) | El propietario inicia sesión en `oscoscantonio.atlassian.net` (administrador del sitio) en Chrome o en el navegador integrado de la app; la IA usa **Claude en Chrome** o el **navegador integrado**. Nunca se pide ni se escribe la contraseña | Las consultas y cambios se hicieron con la **API REST de Jira desde una pestaña con sesión iniciada** (`fetch` desde la consola, misma sesión): `/rest/api/3/…` (resoluciones, campos, pantallas, flujos con `workflows/update` + `update/validation`), `/rest/servicedeskapi/…` y la API de automatización `/gateway/api/automation/public/jira/{cloudId}/rest/v1/rule` (el `cloudId` sale de `/_edge/tenant_info`). Antes de escribir: leer, guardar la definición anterior en la bitácora y pedir permiso si es grande |
+| Editores visuales de Jira (formulario, arrastrar y soltar) | Claude en Chrome (ventana amplia) | En el panel angosto del navegador integrado el arrastre falla. Las capturas en Chrome se cuelgan si la ventana está minimizada: para capturas usar el navegador integrado con la ventana emulada en 1100×690 (y volver a «desktop» al terminar) |
+| Responder a un usuario en Jira (comentario público) | Solo con el **permiso expreso del propietario en el chat** para ese mensaje | Un comentario público hecho por la IA sin esa confirmación fue bloqueado (SOP-8) |
+| Dos sitios de Atlassian | — | **Soporte:** `oscoscantonio.atlassian.net` (espacio SOP). **Equipo / Scrum:** `agricolariachuelo.atlassian.net` (espacio SCRUM «Equipo1»). No confundirlos |
+| VPS | La IA **no tiene acceso**: prepara los comandos y el propietario los ejecuta | VPS compartido: solo `/srv/riachuelo` y `riachuelo-*` (`12-…` §4) |
+| Supabase | Panel con la cuenta del propietario; el conector de Supabase de Claude puede mostrar **otros proyectos** que no son Riachuelo | Nunca editar tablas en el panel (`11-…` §9) |
+| Varios agentes (analista, desarrollador, revisor, verificador) | Herramienta de subagentes de la sesión | En la cuenta anterior un subagente falló por facturación (403 `oauth_org_not_allowed`); si pasa, la sesión principal hace el trabajo y lo anota |
+| Generar PDF con capturas anotadas | Python con Pillow (marcos, números, flechas) y ReportLab | Ver la entrada de la bitácora del 05/12 04:20; ocultar correos y datos personales (repositorio **público**) |
+
+## 8. Mensaje sugerido para empezar en una cuenta nueva
+
+Copiar y pegar en el primer mensaje (con las carpetas ya agregadas):
+
+> Soy Oscar, Project Manager del proyecto SIMDPCVAR (Curso Integrador II). Te conecté tres carpetas: `simdpcvar-documentacion` (carpeta maestra de contexto), `agricola-riachuelo-platform` (web Django, rama `prueba2`) y `riachuelo-mobile` (app Expo, rama `fase4-sincronizacion`). Antes de hacer nada lee, en este orden: `simdpcvar-documentacion/AGENTS.md`, la última entrada de `BITACORA.md` y `00-contexto/13-como-continuar-el-trabajo.md` (sección 3 = pendientes vigentes). Respeta las reglas de `AGENTS.md` y de la sección 5 de `13-…`: todo en español y claro, pregúntame antes de cualquier cambio grande o irreversible y recomiéndame sí o no, yo ejecuto el VPS y los push, no me pidas contraseñas, y registra cada avance en `BITACORA.md`. Luego dime en qué punto estamos y qué propones hacer primero.

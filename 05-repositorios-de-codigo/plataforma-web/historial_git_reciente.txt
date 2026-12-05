@@ -1,3 +1,5 @@
+59094b9 2026-12-05 03:36:18 -0500 Respaldo semanal automático (SLA-09), exportación de logs y manuales v1.6.2
+630e4c5 2026-11-19 22:58:30 -0500 v1.6.1 y v1.6.2: cuentas de la app sin rol, manuales y enlace Reportar un problema
 97575dc 2026-11-14 00:18:27 -0500 v1.6: ayuda y manuales, destinatarios guiados, auditoria con contexto y cabeceras de seguridad
 994de52 2026-11-05 11:15:08 -0500 v1.5.1: avisos solo por Telegram y papelera en la bandeja
 9ef42e5 2026-11-05 11:00:14 -0500 v1.5: avisos por Telegram, papelera de fotos y rediseño apple-design
@@ -11,16 +13,3 @@ e38e53d 2026-10-21 02:07:16 -0500 IA: confirmar con 2 cajas altas o 3 medianas2
 6f1a150 2026-10-09 22:09:11 -0500 arreglo de imagenes descartAdas
 a94b73c 2026-10-09 07:32:59 +0000 v1.3.1: triage de la IA en tres franjas, limpieza de fotos y miniaturas firmadas
 07b1599 2026-10-08 20:08:06 -0500 modificacion de credenciales de datos ya puede hacerlas el adm
-531f9d2 2026-10-08 15:19:07 -0500 cortar_mosaicos: validación con externas si no hay fotos propias
-1c71bd7 2026-10-08 14:55:18 -0500 Herramientas de entrenamiento YOLO
-2859348 2026-10-08 01:01:46 -0500 doc guardado
-917aa60 2026-10-08 00:39:27 -0500 Catálogos del fundo desde la web
-908de8e 2026-10-05 21:46:48 -0500 Nueva cuenta desde la web y reglas por tipo de usuario
-29fac64 2026-10-05 16:56:25 -0500 Mostrar logs si la web no arranca
-32995ae 2026-10-05 16:29:54 -0500 instalar.sh: Traefik en modo host
-192e8f2 2026-10-05 16:26:54 -0500 Proyecto completo: plataforma web, API y despliegue en VPS
-8371864 2026-10-04 00:18:55 -0500 chore: actualizar gitignore para proyecto Django y frontend unificado
-690d80d 2026-10-03 23:37:54 -0500 chore: actualizar gitignore para frontend estatico
-b80e304 2026-10-03 23:34:27 -0500 chore: actualizar gitignore para frontend estatico/templates
-832700a 2026-10-02 22:40:33 -0500 chore: agregar archivo gitignore
-41e0f06 2026-10-02 22:27:00 -0500 chore: initial commit
