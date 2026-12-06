@@ -55,6 +55,25 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | P-15 | **Actualizar 14.7.10 del informe** (Word) | Propietario | Con la tabla «Estado de implementación» de `14-…` y la sección 8 del manual PDF | — |
 | P-08 | Exportar el JSON de las reglas y confirmar que el **pago por uso** de automatización está desactivado (D-14) | Propietario | Administración de Atlassian → facturación; Automatización → «···» → Exportar | — |
 
+### 3.1b Presentación final: pedidos del docente (05/12)
+
+Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-del-docente.md`](15-presentacion-final-pedidos-del-docente.md).
+
+| # | Pendiente | Esfuerzo |
+|---|---|---|
+| ~~PF-01~~ | **Hecho (05/12):** pasos 17.7 y 17.8 del manual de Jira; catálogo de 19 servicios en `16-…` §G | — |
+| ~~PF-02~~ | **Hecho (05/12):** `16-…` §A | — |
+| PF-03 | **Tabla hecha (05/12, `16-…` §B).** Falta que el PM cree las etiquetas de versión en git (comandos en §B) | Hoy (PM) |
+| PF-04 | Diagrama de arquitectura e infraestructura actualizado al sistema real | Corto |
+| PF-05 | Mapa de navegación (web y app) y tabla «prototipo vs implementado» | Corto |
+| ~~PF-06~~ | **Hecho (05/12):** RD-01…RD-12 en `16-…` §F | — |
+| PF-07 | Medición Lighthouse/PageSpeed (móvil y escritorio) y peso de foto vs miniatura → KPI de velocidad | Corto |
+| PF-08 | Diagrama entidad-relación generado del esquema real + demostración de persistencia | Corto |
+| PF-09 | «Historial de credenciales»: evidencia hoy (Auditoría, `password_reset_requests`); si se pide no reutilizar contraseñas, código v1.6.3 | Hoy / Corto |
+| PF-10 | Prueba de carga (Locust o k6: 10, 25, 50 usuarios) con `docker stats` | Corto |
+| PF-11 | Demostrar una SOL de punta a punta (portal → atención → web → auditoría → cierre) | Corto |
+| — | **Hecho (05/12):** trazabilidad SC → commit (`16-…` §C, con la SC-10 propuesta) y controles de seguridad con ISO 27001/OWASP (`16-…` §D). Falta: registrar la SC-10 y llevar SC-02…SC-10 al comité | — |
+
 ### 3.2 Corto plazo (antes de la presentación final)
 
 | # | Pendiente | Cómo / dónde |

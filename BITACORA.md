@@ -6,6 +6,49 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 06/12/2026 (00:15 Lima) — Documento con capturas para la presentación final
+
+**Quién:** Claude, a pedido del propietario («un documento nuevo solo con lo que pidió el profesor, desarrollado y con capturas»).
+
+- **Hecho:** nueva carpeta `07-presentacion-final/` con `presentacion-final-respuesta-al-docente.pdf` (41 págs., formato tradicional): introducción y tabla de estado; los 10 puntos con «qué pide el docente», explicación, evidencias y «qué decir»; figuras del prototipo (wireframes y mockups del cap. 9) y de la primera versión desplegada (13.7) frente a la app y la web actuales; Gantt, organigrama, RAM, arquitectura, burndown, matriz de riesgos, modelos de datos y diagrama de despliegue; capturas de Jira (portal, colas, formulario, estados, SLA, SOP-9); pantallas de seguridad (ingreso, contraseñas, roles, celulares, auditoría); app ante fallas (repetir cámara, pausa, sesión sin sincronizar, prueba corta); y **capturas reales del servidor del 05/12** (revisión, respaldo y restauración, despliegue, logs en vivo, copia con sha256) con el nombre del servidor y los correos tapados. Cierra con la tabla de evidencias que faltan.
+- `capturas/` (las del servidor, ya tapadas) y `generar_presentacion_final.py` para regenerarlo.
+- **Evidencias que faltan** (sin acceso desde aquí): Lighthouse, prueba de carga, SOL de punta a punta, GitHub con etiquetas, diagramas E-R y de arquitectura reales, mapa de navegación, capturas de Figma Make.
+
+---
+
+## 05/12/2026 (23:45 Lima) — Evidencias «Hoy» de la presentación final
+
+**Quién:** Claude, a pedido del propietario. Solo documentación (con datos verificados en el código y en los documentos del proyecto).
+
+- **Hecho:** nuevo `00-contexto/16-evidencias-presentacion-final.md`: (A) versión 1 vs actual y línea de versiones de la web y la app; (B) gestión de herramientas de software y comandos para etiquetar versiones en git; (C) trazabilidad RFC → ADR → versión → commit de SC-01…SC-09 y **SC-10 propuesta** (soporte, respaldo y logs, sin RFC todavía); (D) 16 controles de seguridad con referencia a ISO/IEC 27001:2022 Anexo A y OWASP ASVS, incluido el límite de tiempo de sesión, y las brechas (historial de contraseñas, cierre por inactividad, UFW); (E) resumen del despliegue con variables de entorno y errores resueltos; (F) riesgos reales RD-01…RD-12; (G) catálogo de los 19 servicios de `/api/v1`.
+- **Manual de Jira:** pasos **17.7** (historial de llamadas a la API) y **17.8** (documentación OpenAPI) agregados; 46 páginas.
+- **Cerrados:** PF-01, PF-02, PF-06 y la tabla de control de cambios y de seguridad. **PF-03** con la tabla hecha; falta que el PM cree las etiquetas de git.
+- **Commits de la app asignados por fecha** (0.5.0 `1ac1859`, 0.6.1 `7a95da6`): confirmar con `git log` antes de etiquetar.
+- **Siguiente paso:** PM: subir esta carpeta y crear las etiquetas. Luego PF-07 (Lighthouse), PF-10 (prueba de carga), PF-05 (prototipo vs sistema), PF-04/PF-08 (diagramas), PF-11 (SOL completa), y registrar la SC-10.
+
+---
+
+## 05/12/2026 (23:00 Lima) — Pedidos del docente para la presentación final (análisis y plan)
+
+**Quién:** Claude, a pedido del propietario (captura de la lista que dictó el docente, 05/12 19:26–20:00).
+
+- **Hecho:** nuevo `00-contexto/15-presentacion-final-pedidos-del-docente.md`: los 10 puntos del docente (versión 1 vs actual y solicitudes/historial de API; PMBOK con herramientas, roles, arquitectura e infraestructura; riesgos con prototipo vs sistema; SLA con imagen, velocidad, KPI y responsividad; integración con la base; seguridad y límite de tiempo; despliegue; solicitudes de servicio; control de cambios; rendimiento) con qué quiere ver, qué ya hay (con fuente), qué falta y esfuerzo. Pendientes nuevos **PF-01…PF-11** agregados a `13-…` §3.
+- **Verificado en el código** (para el punto 6 y el 10): sesión web de 8 h que se cierra al cerrar el navegador; bloqueo de 5 intentos → 15 min; API con límites (login 10/min); JWT de 15 min y renovación de 14 días con rotación; contraseñas de 8+ con letras y números; cookies seguras, HSTS, CSP; gunicorn 2 procesos × 4 hilos, web 0,8 CPU / 700 MB y worker 0,7 CPU / 1,2 GB. No existe historial de contraseñas (no reutilizar las anteriores): PF-09.
+- **Pendiente del 05/12 que sigue:** P-14 (R-05/SOP-4) y P-11 (SOP-8) sin verificar ni responder (sin navegador disponible); P-12 (R-10).
+- **Siguiente paso (hoy):** PF-02, PF-03, tabla SC → commit, tabla de controles de seguridad, resumen de despliegue, PF-01 y PF-06.
+
+---
+
+## 05/12/2026 (18:40 Lima) — Manual de Jira rehecho en formato tradicional
+
+**Quién:** Claude, a pedido del propietario («sin diseño, más tradicional, pero con las capturas y señalizaciones»).
+
+- **Hecho:** `03-manuales/manual-configuracion-jira-soporte.pdf` rehecho completo (45 páginas): portada, índice con enlaces, presentación, Parte 1 (secciones 1–14), Parte 2 (15–19: demostración de logs y respaldos, pendientes y mejoras futuras) y anexo de enlaces. Letra Liberation Serif 12 pt en negro, interlineado 1,5, márgenes de 2,5 cm, títulos numerados sin color, tablas de líneas simples, figuras y tablas numeradas con título (estilo APA), número de página al pie y marcadores del PDF. Se conservan las **22 capturas con sus marcos y globos rojos** (extraídas del PDF anterior). Cada sección: Ubicación, procedimiento numerado y Justificación; cada paso de la Parte 2: Comando, Resultado esperado y Explicación para la presentación.
+- **Generador:** `03-manuales/fuentes/generar_manual_jira_tradicional.py` (necesita las capturas en `img/f-000.jpg…f-021.jpg`, que se sacan con `pdfimages -j` de cualquier versión anterior del PDF). El generador anterior (`generar_parte2_manual_jira.py`) queda solo como historia.
+- **Sin verificar todavía:** R-05/SOP-4 (no hubo navegador a las 09:10) y SOP-8 sin responder; el PDF los muestra como pendientes.
+
+---
+
 ## 05/12/2026 (05:00–05:10 Lima) — Manual de Jira: Parte 2 «Demostración de logs y respaldos»
 
 **Quién:** Claude, a pedido del propietario (demostración ante el profesor).

@@ -39,7 +39,9 @@ simdpcvar-documentacion/
 │   ├── 11-base-de-datos-supabase.md       ← Supabase a detalle: 41 tablas, diccionario, seguridad, respaldo, qué no hacer
 │   ├── 12-vps-y-despliegue.md             ← VPS compartido, Traefik, Docker, despliegue, operación, errores conocidos
 │   ├── 13-como-continuar-el-trabajo.md    ← traspaso: dónde está cada cosa, en qué punto quedó, qué hacer primero
-│   └── 14-soporte-jira-incidentes-sla-y-logs.md ← (con «Estado de implementación» al 05/12) diseño: ciclo de vida del incidente, SLA, automatizaciones, respaldos y logs
+│   ├── 14-soporte-jira-incidentes-sla-y-logs.md ← (con «Estado de implementación» al 05/12) diseño: ciclo de vida del incidente, SLA, automatizaciones, respaldos y logs
+│   ├── 15-presentacion-final-pedidos-del-docente.md ← lo que pide el docente para la presentación final y el plan
+│   └── 16-evidencias-presentacion-final.md ← tablas listas para la presentación (versiones, herramientas, cambios, seguridad, despliegue, riesgos, API)
 ├── BITACORA.md                   ← registro cronológico de cada avance (la entrada más nueva arriba)
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos
@@ -56,6 +58,7 @@ simdpcvar-documentacion/
 │   ├── manual-de-usuario-plataforma-web.md
 │   ├── manual-de-usuario-app-movil.md
 │   └── media/                    ← capturas de pantalla de los manuales
+├── 07-presentacion-final/        ← respuesta a los 10 puntos del docente con capturas (PDF) y su generador
 ├── 06-figuras/                   ← cada imagen transcrita a texto (qué muestra + todo su texto)
 │   ├── informe-principal/        ← 51 figuras del informe (diagramas, mockups, tablas en imagen, capturas)
 │   ├── manual-web/               ← 32 capturas del manual de la plataforma web

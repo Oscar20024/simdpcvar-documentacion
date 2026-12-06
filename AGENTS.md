@@ -47,6 +47,9 @@ Orden mínimo para cualquier tarea:
 | Implementación, Git, APIs | `capitulo-11-implementacion-del-sistema.md`, `05-…/plataforma-web/docs/INTEGRACION_APP.md`, `04-maestros/MAESTRO_APP_MOVIL.md` §15 |
 | Seguridad y pruebas | `capitulo-12-seguridad-y-pruebas.md`, guías de prueba CP-W/CP-A del doc 02 |
 | Despliegue, VPS, Docker, Traefik, operación y errores conocidos | `00-contexto/12-vps-y-despliegue.md`; además `05-…/plataforma-web/docs/CONTEXTO_WEB.md` §5–§6 y `capitulo-13-despliegue.md` |
+| Presentación final: los 10 puntos que pidió el docente, evidencia y plan (PF-01…PF-11) | `00-contexto/15-presentacion-final-pedidos-del-docente.md` |
+| Presentación final: documento con capturas para el docente (prototipo y v1 vs actual, Jira, web, app, servidor) | `07-presentacion-final/presentacion-final-respuesta-al-docente.pdf` |
+| Presentación final: tablas listas (v1 vs actual, herramientas, SC → commit, controles de seguridad, despliegue, riesgos reales, catálogo de la API) | `00-contexto/16-evidencias-presentacion-final.md` |
 | Retomar el trabajo: repositorios, ramas, carpetas, servicios, **pendientes vigentes (§3)**, herramientas y técnicas para la IA (§7) | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
 | Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026; núcleo mínimo **aplicado y probado el 05/12**: ver «Estado de implementación») |
