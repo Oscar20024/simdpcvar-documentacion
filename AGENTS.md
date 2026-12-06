@@ -48,7 +48,7 @@ Orden mínimo para cualquier tarea:
 | Seguridad y pruebas | `capitulo-12-seguridad-y-pruebas.md`, guías de prueba CP-W/CP-A del doc 02 |
 | Despliegue, VPS, Docker, Traefik, operación y errores conocidos | `00-contexto/12-vps-y-despliegue.md`; además `05-…/plataforma-web/docs/CONTEXTO_WEB.md` §5–§6 y `capitulo-13-despliegue.md` |
 | Presentación final: los 10 puntos que pidió el docente, evidencia y plan (PF-01…PF-11) | `00-contexto/15-presentacion-final-pedidos-del-docente.md` |
-| Presentación final: documento con capturas para el docente (prototipo y v1 vs actual, Jira, web, app, servidor) | `07-presentacion-final/presentacion-final-respuesta-al-docente.pdf` |
+| Respuesta al docente (semana 17): documento con capturas (prototipo y v1 vs actual, Jira, web, app, servidor). Complementa al informe principal, que es el documento final | `07-respuesta-docente-semana-17/respuesta-docente-semana-17.pdf` |
 | Presentación final: tablas listas (v1 vs actual, herramientas, SC → commit, controles de seguridad, despliegue, riesgos reales, catálogo de la API) | `00-contexto/16-evidencias-presentacion-final.md` |
 | Retomar el trabajo: repositorios, ramas, carpetas, servicios, **pendientes vigentes (§3)**, herramientas y técnicas para la IA (§7) | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |

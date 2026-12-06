@@ -1,4 +1,4 @@
-# Documento «Presentación final: respuesta a los puntos del docente, con evidencias» — formato tradicional.
+# Documento «Respuesta al docente – Semana 17: puntos solicitados y evidencias» — formato tradicional.
 import sys
 from PIL import Image as PILImage
 from reportlab.lib.pagesizes import A4
@@ -49,7 +49,7 @@ CONT = {"fig": 0, "tab": 0}
 class Doc(BaseDocTemplate):
     def __init__(self, ruta):
         super().__init__(ruta, pagesize=A4, leftMargin=M, rightMargin=M, topMargin=M, bottomMargin=M,
-                         title="Presentación final — Respuesta a los puntos del docente, con evidencias (SIMDPCVAR)",
+                         title="Respuesta al docente – Semana 17: puntos solicitados y evidencias (SIMDPCVAR)",
                          author="Equipo SIMDPCVAR")
         fr = Frame(M, M, ANCHO, H - 2 * M, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         self.addPageTemplates([PageTemplate(id="portada", frames=[fr]),
@@ -125,7 +125,7 @@ def cmd(t):
 
 def contenido():
     h = [NextPageTemplate("portada"), Spacer(1, 3.5 * cm),
-         P("Presentación final: respuesta a los puntos del docente, con evidencias", portada_t),
+         P("Respuesta al docente – Semana 17", portada_t), P("Puntos solicitados para la exposición y sus evidencias", portada), Spacer(1, 0.5 * cm),
          P("Sistema inteligente para el monitoreo y detección de plagas en cultivos de vid (SIMDPCVAR)", portada),
          Spacer(1, 0.5 * cm), P("Agrícola Riachuelo S.A.C.", portada), Spacer(1, 3 * cm),
          P("Curso Integrador II: Sistemas", portada), P("Facultad de Ingeniería de Sistemas e Informática", portada),
@@ -138,7 +138,7 @@ def contenido():
 
     # Introducción
     h += [P("Introducción", h1),
-          P("El docente pidió para la presentación final diez puntos que, en conjunto, buscan comprobar que SIMDPCVAR "
+          P("En la semana 17 el docente pidió diez puntos para la exposición que, en conjunto, buscan comprobar que SIMDPCVAR "
             "se gestiona como un servicio de TI real: que se planificó, que sus riesgos se conocen, que cumple niveles "
             "de servicio medibles, que sus datos son íntegros, que es seguro, que se despliega de forma controlada, que "
             "las solicitudes se atienden con trazabilidad, que los cambios se controlan y que se conoce su capacidad."),
@@ -148,7 +148,9 @@ def contenido():
             "se indica qué captura falta y cómo obtenerla."),
           P("Las capturas del servidor se tomaron el 05/12/2026 durante la instalación del respaldo semanal; se ocultaron "
             "el nombre del servidor y los correos. Las capturas del sistema son las de los manuales de usuario v1.6.2 "
-            "(web) y v0.6.1 (app). Los prototipos son los del capítulo 9 del informe.")]
+            "(web) y v0.6.1 (app). Los prototipos son los del capítulo 9 del informe."),
+          P("Este documento complementa al informe principal (documento final del proyecto). Su contenido está pensado "
+            "para integrarse más adelante en los capítulos correspondientes del informe (6, 9, 10, 12, 13 y 14).")]
     h += tabla("Los diez puntos del docente y dónde se responden", [
         ["N.º", "Punto del docente", "Estado de la evidencia"],
         ["1", "Versiones (primera vs actual), solicitud de servicio e historial de APIs", "Completa"],

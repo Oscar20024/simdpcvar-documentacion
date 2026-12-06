@@ -72,6 +72,7 @@ Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-d
 | PF-09 | «Historial de credenciales»: evidencia hoy (Auditoría, `password_reset_requests`); si se pide no reutilizar contraseñas, código v1.6.3 | Hoy / Corto |
 | PF-10 | Prueba de carga (Locust o k6: 10, 25, 50 usuarios) con `docker stats` | Corto |
 | PF-11 | Demostrar una SOL de punta a punta (portal → atención → web → auditoría → cierre) | Corto |
+| PF-12 | Integrar en el informe principal (documento final) el contenido de `07-respuesta-docente-semana-17/` y de `16-…`: caps. 6, 9, 10, 12, 13 y 14 | Largo |
 | — | **Hecho (05/12):** trazabilidad SC → commit (`16-…` §C, con la SC-10 propuesta) y controles de seguridad con ISO 27001/OWASP (`16-…` §D). Falta: registrar la SC-10 y llevar SC-02…SC-10 al comité | — |
 
 ### 3.2 Corto plazo (antes de la presentación final)

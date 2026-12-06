@@ -6,11 +6,20 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 06/12/2026 (00:25 Lima) — Documento renombrado: «Respuesta al docente – Semana 17»
+
+**Quién:** Claude, a pedido del propietario: el documento final es el **informe principal**; este documento es la respuesta a lo que pidió el docente en la semana 17 y se integrará al informe más adelante.
+
+- **Hecho:** carpeta nueva `07-respuesta-docente-semana-17/` con `respuesta-docente-semana-17.pdf` (42 págs.; portada «Respuesta al docente – Semana 17» y nota de que complementa al informe principal), su generador, `capturas/` y `README.md`. Índices (`README.md`, `AGENTS.md`) actualizados. Nuevo pendiente **PF-12**: integrar este contenido al informe principal.
+- **Pendiente del propietario:** borrar la carpeta anterior `07-presentacion-final/` (la IA no puede borrar en esta sesión): `git rm -r 07-presentacion-final`.
+
+---
+
 ## 06/12/2026 (00:15 Lima) — Documento con capturas para la presentación final
 
 **Quién:** Claude, a pedido del propietario («un documento nuevo solo con lo que pidió el profesor, desarrollado y con capturas»).
 
-- **Hecho:** nueva carpeta `07-presentacion-final/` con `presentacion-final-respuesta-al-docente.pdf` (41 págs., formato tradicional): introducción y tabla de estado; los 10 puntos con «qué pide el docente», explicación, evidencias y «qué decir»; figuras del prototipo (wireframes y mockups del cap. 9) y de la primera versión desplegada (13.7) frente a la app y la web actuales; Gantt, organigrama, RAM, arquitectura, burndown, matriz de riesgos, modelos de datos y diagrama de despliegue; capturas de Jira (portal, colas, formulario, estados, SLA, SOP-9); pantallas de seguridad (ingreso, contraseñas, roles, celulares, auditoría); app ante fallas (repetir cámara, pausa, sesión sin sincronizar, prueba corta); y **capturas reales del servidor del 05/12** (revisión, respaldo y restauración, despliegue, logs en vivo, copia con sha256) con el nombre del servidor y los correos tapados. Cierra con la tabla de evidencias que faltan.
+- **Hecho:** nueva carpeta `07-presentacion-final/` (renombrada después a `07-respuesta-docente-semana-17/`, ver la entrada de arriba) con `presentacion-final-respuesta-al-docente.pdf` (41 págs., formato tradicional): introducción y tabla de estado; los 10 puntos con «qué pide el docente», explicación, evidencias y «qué decir»; figuras del prototipo (wireframes y mockups del cap. 9) y de la primera versión desplegada (13.7) frente a la app y la web actuales; Gantt, organigrama, RAM, arquitectura, burndown, matriz de riesgos, modelos de datos y diagrama de despliegue; capturas de Jira (portal, colas, formulario, estados, SLA, SOP-9); pantallas de seguridad (ingreso, contraseñas, roles, celulares, auditoría); app ante fallas (repetir cámara, pausa, sesión sin sincronizar, prueba corta); y **capturas reales del servidor del 05/12** (revisión, respaldo y restauración, despliegue, logs en vivo, copia con sha256) con el nombre del servidor y los correos tapados. Cierra con la tabla de evidencias que faltan.
 - `capturas/` (las del servidor, ya tapadas) y `generar_presentacion_final.py` para regenerarlo.
 - **Evidencias que faltan** (sin acceso desde aquí): Lighthouse, prueba de carga, SOL de punta a punta, GitHub con etiquetas, diagramas E-R y de arquitectura reales, mapa de navegación, capturas de Figma Make.
 
