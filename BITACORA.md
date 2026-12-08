@@ -6,6 +6,53 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 07/12/2026 (21:15 Lima) — Pruebas de la web en Windows corregidas y subidas
+
+- `python manage.py test` en la PC: primero 319 pruebas con 1 falla y 1 error, ninguno de v1.6.3 (dos pruebas antiguas no portables a Windows: `/dev/null` y `catalogVersion` en el mismo milisegundo). Corregidas solo las pruebas; el propietario confirmó que pasaron y subió el commit `8e7e69a` a `prueba2` (ya en GitHub). Sin despliegue: el código del VPS no cambia.
+- Estado: web v1.6.3 desplegada y validada (P-22 hecho); app 0.6.2 en GitHub (`c50f4af`), falta el APK (P-23).
+
+---
+
+## 07/12/2026 (21:10 Lima) — Web v1.6.3 desplegada y app 0.6.2 validada
+
+**Quién:** el propietario ejecutó; Claude revisó las capturas.
+
+- **Web v1.6.3** en el VPS (commit `8ae7a7a`): diagnóstico 26 correctos · 1 aviso (13 lotes sin contorno GeoJSON) · 0 errores. La 404 de producción muestra «Código de soporte: 0077807dda2d43a6» → C-01 verificado.
+- `curl -sI …/soporte/` dio **405** porque `-I` envía HEAD y la vista solo aceptaba GET (no afecta a la app, que usa GET). Corregido (`require_safe`, prueba `test_solo_get_y_head`) y **desplegado a las 20:55**: GET y HEAD responden `302 → …/servicedesk/customer/portal/1` (captura `vps_v163_soporte_302.png`, nombre del servidor tapado).
+- **App 0.6.2 subida a GitHub:** commit `c50f4af` en `fase4-sincronizacion` (14 archivos, +415/−7) (captura `pc_app_062_commit_push.png`). Siguiente: `npm run build:apk:piloto`.
+- **App 0.6.2:** `npm run validate` en la PC → tsc y lint sin errores, **Jest 19 suites / 168 pruebas OK**. Siguiente: commit, push y `npm run build:apk:piloto`.
+
+---
+
+## 07/12/2026 (21:00 Lima) — Jira: support@ → INC, regla R-10 y SOL de punta a punta (SOP-10)
+
+**Quién:** Claude, con autorización expresa del propietario en el chat («Sí te autorizo»).
+
+- **Correo `support@`** (Configuración del espacio → Canales → Correo electrónico): tipo de solicitud cambiado de «Emailed request» a **«INC - Reportar un incidente del sistema»**. Los correos de la app 0.6.2 entran como incidentes.
+- **Regla R-10 «Respaldo: resultado desde el VPS (falla → INC P2, SLA-09)»**, habilitada: disparador *Webhook entrante* (sin actividades) → condición `{{webhookData.evento}}` coincide con `respaldo_fallido|restauracion_fallida` → *Crear actividad con tipo de solicitud* INC (resumen «Respaldo semanal falló (SLA-09): {{webhookData.paso}}», descripción con evento, paso, mensaje, último respaldo bueno y fecha; Impacto Medio, Urgencia Media, Componente «Respaldo de la base de datos») → rama *Última actividad creada* → prioridad **High** y etiqueta `respaldo`. `respaldo_ok` no crea nada (queda en el registro de auditoría). El secreto **no se guardó en ningún archivo**: el propietario lo regenera al configurar el VPS (P-25).
+- **SOP-10** (SOL-07, «[PRUEBA] SOL de punta a punta…», PF-11): creada en el portal 20:48 → asignada → «En curso» con respuesta pública al cliente → «Resuelta» con resolución «Resuelto» y comentario interno. SLA «Plazo de atención de solicitudes» 16 h, en pausa fuera del horario. R-05 la cerrará cuando cumpla 2 días.
+- **Capturas** en `07-respuesta-docente-semana-17/capturas/jira_*` (correo del propietario tapado).
+- **Para probar R-10 desde el VPS** (después de P-25), como root:
+  `cd /srv/riachuelo && bash -c 'source deploy/respaldo/comun.sh; avisar_jira respaldo_ok prueba "[PRUEBA] conexion VPS-Jira"; echo "Jira: $JIRA_ESTADO"'` → debe decir `Jira: enviado`; en Jira, R-10 → Registro de auditoría → una ejecución «Sin acciones» (la condición no se cumple con `respaldo_ok`), lo que prueba que la URL y el secreto son correctos.
+
+---
+
+## 07/12/2026 (20:40 Lima) — Soporte en la app (SC-11), web v1.6.3, Lighthouse y evidencias
+
+**Quién:** Claude, a pedido del propietario («opción C y todo lo que puedas»; «empieza con lo que estaba pendiente»). Nada subido a GitHub ni desplegado: lo hace el propietario.
+
+- **Web v1.6.3** (repo `agricola-riachuelo-platform`, sin commit): ruta pública `/soporte/` → `SOPORTE_URL` (ADR-W-015); «Código de soporte» en las páginas 500/404/403 y en el aviso de error de HTMX (C-01, C-02); Auditoría busca por código (C-05); `/api/v1/health` correcto pasa a DEBUG (C-06); ingreso «mochila» → «soporte» (P-18). 10 pruebas nuevas en `web/tests/test_ayuda.py`; entrada en `docs/REPORTE_AVANCE.md`. **Falta:** `check`, `makemigrations --check --dry-run`, `test` en la PC (P-22).
+- **App 0.6.2** (repo `riachuelo-mobile`, sin commit): pantalla **Soporte** (`app/support.tsx`) desde el ingreso y Ajustes, sin internet: horario, datos del celular, último código de soporte, «Reportar por correo» (correo redactado al canal de correo del portal), «Abrir portal» (`<servidor>/soporte/`), «Exportar diagnóstico». ADR 0013, `docs/CAMBIOS.md`, versionCode 14. `tsc` y `eslint` sin errores; Jest `support` + `config` 15/15 en la VM. **Falta:** `npm run validate`, APK e instalación en los 3 celulares (P-23).
+- **SC-10 y SC-11 registradas** en el anexo 37 (formato completo) y el anexo 42 (v1.1 del registro); `16-…` §C actualizado.
+- **Manual de la app** (`03-manuales/manual-de-usuario-app-movil.md`): sección «Pedir soporte desde la app (versión 0.6.2)». El PDF del manual se regenera aparte.
+- **Evidencias nuevas** en `07-respuesta-docente-semana-17/capturas/`: PageSpeed del ingreso (celular 100/100/100/91; computadora 100/100/96/90; FCP 1,0 s y LCP 1,3 s en 4G lenta), Auditoría con filtros, Estado de la IA, Celulares (app 0.6.1 antes de actualizar) y commits de GitHub.
+- **Prueba de carga** lista: `07-…/prueba-de-carga/k6_carga.js` + `README.md` (PF-10).
+- **`respuesta-docente-semana-17.pdf` regenerado** (46 págs.): 4.1 Lighthouse con tabla y figuras, 8.1 soporte desde la app, commits de GitHub en el punto 9, 10.1 prueba de carga y resumen de pendientes al día.
+- `13-…` §3: P-14 hecho, P-11 obsoleto, P-18 hecho en código, nuevos P-22 (desplegar web), P-23 (APK) y P-24 (cambios de Jira por aprobar).
+- **Siguiente paso:** P-22 → P-23 → capturas de la pantalla Soporte y del ticket creado por correo; correr k6 fuera del horario de campo.
+
+---
+
 ## 06/12/2026 (00:25 Lima) — Documento renombrado: «Respuesta al docente – Semana 17»
 
 **Quién:** Claude, a pedido del propietario: el documento final es el **informe principal**; este documento es la respuesta a lo que pidió el docente en la semana 17 y se integrará al informe más adelante.

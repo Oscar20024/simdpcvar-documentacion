@@ -1785,7 +1785,7 @@ todos
 
 EN POCAS PALABRAS
 
-Si algo falla y no se resuelve, exporta el diagnóstico (Ajustes → Exportar diagnóstico) y compártelo con el responsable técnico.
+Si algo falla y no se resuelve, repórtalo desde **Soporte** (Ajustes → Soporte, o «¿Problemas? Soporte» en el ingreso). Desde la app 0.6.2.
 
 Síntoma
 
@@ -1830,6 +1830,21 @@ Espera 15 minutos o ingresa con internet.
 Batería baja
 
 Conecta el power bank; la app no se detiene.
+
+### Pedir soporte desde la app (versión 0.6.2)
+
+Abre **Soporte** desde **Ajustes → Soporte** o, si no puedes ingresar, desde **«¿Problemas? Soporte»** en la pantalla de
+ingreso. Funciona sin internet.
+
+1. Revisa el **horario de atención**: lunes a sábado, de 06:00 a 14:00 (hora de Lima). Si el monitoreo está detenido,
+   llama además a tu supervisor.
+2. Toca **Reportar por correo**. Se abre tu app de correo con el mensaje ya escrito: solo cuenta qué estabas haciendo y
+   qué viste, y envíalo. El correo crea un ticket en el portal de soporte y te responden por correo. Sin señal, el
+   correo queda en la bandeja de salida y se envía solo cuando vuelve la señal.
+3. Los **datos del celular** (función, equipo, versión y el **último código de soporte**) ya van en el correo: no los
+   borres. El código permite encontrar el error en el servidor.
+4. Si te lo piden, toca **Exportar diagnóstico** y adjunta el archivo al correo.
+5. **Abrir portal de soporte** abre el portal en el navegador para ver tus tickets o crear uno nuevo.
 
 ## Problemas frecuentes
 

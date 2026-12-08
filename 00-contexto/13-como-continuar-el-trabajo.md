@@ -47,10 +47,14 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | # | Pendiente | Quién | Cómo / dónde | Cierra |
 |---|---|---|---|---|
 | — | **Subir esta carpeta** (commit + push de la documentación) | Propietario | `git add -A && git commit -m "…" && git push` en `C:\Users\lenovo\Videos\simdpcvar-documentacion` | — |
-| P-14 | **Verificar R-05** después de las 09:00 Lima del 05/12 | Cualquiera | Jira → SOP-4 debe estar «Cerrada»; Automatización → Registro de auditoría de R-05 = «Correcto». Si falló, revisar el JQL en `14-…` «Estado de implementación», fila 6c | CP-J08 |
-| P-11 | **Responder a SOP-8** | Propietario (o IA con su permiso expreso en el chat) | SOP-8 → «Responder al cliente» con el texto sugerido en `BITACORA.md` (entrada «desde las 03:40»); luego transición «Pedir información» (el SLA se pausa) | — |
+| ~~P-22~~ | **Hecho (07/12):** web v1.6.3 desplegada (`8ae7a7a`, `e71122e`); `/soporte/` responde 302 a GET y HEAD; 404 con código de soporte; pruebas portables a Windows (`8e7e69a`) | — | — | — |
+| P-23 | **App 0.6.2** (SC-11): pantalla Soporte | Propietario | **Después de P-22.** En `riachuelo-mobile`: `npm run validate` → commit y push → `npm run build:apk:piloto` → instalar en los **tres** celulares → probar desde el ingreso y desde Ajustes; «Reportar por correo» debe crear un ticket en SOP → capturas (pantalla, correo redactado, ticket) | — |
+| ~~P-24~~ | **Hecho (07/12, con permiso del propietario):** `support@` crea tickets **INC**; regla **R-10** creada y habilitada (webhook entrante → condición `respaldo_fallido`/`restauracion_fallida` → INC con Impacto Medio + Urgencia Media, componente «Respaldo de la base de datos», y rama que pone prioridad **High** y etiqueta `respaldo`); **SOP-10** SOL-07 «[PRUEBA]» creada en el portal, atendida, respondida y resuelta («Resuelto») → R-05 debe cerrarla a las 09:00 cuando cumpla 2 días (verificar el 10/12) | — | Capturas `07-…/capturas/jira_*` | ~~PF-11~~ | **Hecho (07/12):** SOP-10 de punta a punta (portal → En curso con respuesta al cliente → Resuelta). Falta solo ver el cierre automático de R-05 (10/12) | — |
+| P-25 | **Conectar el VPS con R-10** | Propietario | Jira → Automatización → R-10 → Webhook entrante → regenerar el **secreto** (solo se ve una vez) → copiar URL y secreto a `RESPALDO_JIRA_WEBHOOK_URL` y `RESPALDO_JIRA_WEBHOOK_TOKEN` en `/srv/riachuelo/deploy/.env.piloto` → Guardar la regla → probar en el VPS con `avisar_jira respaldo_ok` (ver bitácora 07/12 21:00) y revisar el registro de auditoría de R-10 | CP-J (R-10) |
+| ~~P-14~~ | ~~Verificar R-05~~ **Hecho:** R-05 cerró SOP-4 el 05/12 a las 09:00:19 y SOP-8 el 07/12 a las 09:00 | — | — | CP-J08 |
+| ~~P-11~~ | ~~Responder a SOP-8~~ **Obsoleto:** SOP-8 se respondió y R-05 lo cerró el 07/12 | — | — | — |
 | ~~P-02~~ | ~~**Instalar el respaldo en el VPS**~~ **Hecho el 05/12 04:38** (ver §3.4); queda esta fila como referencia de los comandos | Propietario | En el VPS, como root: `cd /srv/riachuelo && git pull` (trae `59094b9`) → `docker pull postgres:17-alpine` → `bash deploy/respaldo/instalar_respaldo.sh` → `systemctl start riachuelo-respaldo.service` → `journalctl -u riachuelo-respaldo -n 50 --no-pager` (debe terminar en «Listo») → `bash deploy/respaldo/probar_restauracion.sh`; después `bash deploy/actualizar.sh` (llegan los manuales v1.6.2). Bloque completo y variables: `12-…` §12 y `deploy/respaldo/LEEME.md`. No desplegar los lunes 07:00–08:00 | CP-W68, SLA-09 |
-| P-12 | **Regla R-10** (respaldo ↔ Jira, webhook entrante) | Propietario + IA | Ya se puede (P-02 hecho). `14-…` §5.3; la URL y el secreto del webhook van solo en `.env.piloto` (`RESPALDO_JIRA_WEBHOOK_URL`/`_TOKEN`) | — |
+| ~~P-12~~ | ~~Regla R-10~~ **Hecho en Jira (07/12, P-24)**; falta conectar el VPS (P-25) | — | — | — |
 | P-13 | **Prueba CP-J04 del monitor** | Propietario | Con la cola «P1 y P2 sin resolver» vacía, enviar desde la cuenta del monitor un correo «[PRUEBA] Monitor is DOWN…» y luego «…UP». Debe crear un INC con P1 y cerrarlo | CP-J04 |
 | P-15 | **Actualizar 14.7.10 del informe** (Word) | Propietario | Con la tabla «Estado de implementación» de `14-…` y la sección 8 del manual PDF | — |
 | P-08 | Exportar el JSON de las reglas y confirmar que el **pago por uso** de automatización está desactivado (D-14) | Propietario | Administración de Atlassian → facturación; Automatización → «···» → Exportar | — |
@@ -67,13 +71,13 @@ Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-d
 | PF-04 | Diagrama de arquitectura e infraestructura actualizado al sistema real | Corto |
 | PF-05 | Mapa de navegación (web y app) y tabla «prototipo vs implementado» | Corto |
 | ~~PF-06~~ | **Hecho (05/12):** RD-01…RD-12 en `16-…` §F | — |
-| PF-07 | Medición Lighthouse/PageSpeed (móvil y escritorio) y peso de foto vs miniatura → KPI de velocidad | Corto |
+| ~~PF-07~~ | **Hecho en parte (07/12):** PageSpeed del ingreso: celular 100/100/100/91, computadora 100/100/96/90 (capturas en `07-…/capturas/lighthouse_*`). Falta: panel, bandeja y caso con sesión (Chrome F12 → Lighthouse) y peso de foto vs miniatura | Corto |
 | PF-08 | Diagrama entidad-relación generado del esquema real + demostración de persistencia | Corto |
 | PF-09 | «Historial de credenciales»: evidencia hoy (Auditoría, `password_reset_requests`); si se pide no reutilizar contraseñas, código v1.6.3 | Hoy / Corto |
-| PF-10 | Prueba de carga (Locust o k6: 10, 25, 50 usuarios) con `docker stats` | Corto |
-| PF-11 | Demostrar una SOL de punta a punta (portal → atención → web → auditoría → cierre) | Corto |
+| PF-10 | Prueba de carga: **script listo (07/12)** en `07-…/prueba-de-carga/k6_carga.js` (hasta 20 usuarios, 3 min, solo páginas públicas). Falta correrla fuera del horario de campo y capturar el resumen y `docker stats` | Hoy (PM) |
+| ~~PF-11~~ | **Hecho (07/12):** SOP-10 de punta a punta (portal → En curso con respuesta al cliente → Resuelta), capturas `07-…/capturas/jira_sol_*`. Falta solo ver el cierre automático de R-05 (10/12) | — |
 | PF-12 | Integrar en el informe principal (documento final) el contenido de `07-respuesta-docente-semana-17/` y de `16-…`: caps. 6, 9, 10, 12, 13 y 14 | Largo |
-| — | **Hecho (05/12):** trazabilidad SC → commit (`16-…` §C, con la SC-10 propuesta) y controles de seguridad con ISO 27001/OWASP (`16-…` §D). Falta: registrar la SC-10 y llevar SC-02…SC-10 al comité | — |
+| — | **Hecho (05/12 y 07/12):** trazabilidad SC → commit (`16-…` §C) y controles de seguridad (`16-…` §D). **SC-10 y SC-11 registradas el 07/12** en los anexos 37 y 42. Falta: llevar SC-02…SC-11 al comité | — |
 
 ### 3.2 Corto plazo (antes de la presentación final)
 
@@ -81,7 +85,7 @@ Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-d
 |---|---|---|
 | ~~P-09~~ | Copia del respaldo **fuera del VPS**: **primera copia hecha el 05/12 04:55** en la PC del propietario (`%USERPROFILE%\Respaldos-Riachuelo`, sha256 verificado; procedimiento en `12-…` §12). Repetirla cada semana a mano o automatizarla | Decidir destino (Google Drive con rclone cifrado o `scp` a la PC); variable `RESPALDO_RCLONE_DESTINO` ya prevista |
 | P-17 | Entregable de auditoría: cerrar ~~CP-W68~~ (aprobado el 05/12; pasarlo al Excel), CP-A12 (medir tiempo de calidad), CP-H01 (inspección del soporte), CP-IA01 (desempeño IA); confirmar cuentas de prueba activas | `10-…`, `02-…/entregable-integrador-casos-de-prueba.md` |
-| P-18 | Pantalla de ingreso: «mochila de captura» → «soporte» | `web/templates/web/login.html` línea 14 del repo web (v1.6.3, con las 3 validaciones y entrada en `REPORTE_AVANCE.md`) |
+| ~~P-18~~ | ~~Pantalla de ingreso: «mochila» → «soporte»~~ **Hecho en código (07/12, v1.6.3)**; se cierra con P-22 | — |
 | P-19 | Corregir el Word del informe (reemplazo WhatsApp→Telegram en textos históricos) | `08-…` pendiente 2 |
 | P-20 | Seguridad: restringir la red de Supabase a la IP del VPS, encender UFW con cuidado (VPS compartido), evaluar Supabase Pro | `11-…` §8, `12-…` §10 |
 | P-21 | **Aviso del respaldo por Telegram** (dejado en pendiente por el propietario el 05/12) | `docker compose exec web python manage.py telegram` para ver el chat y `RESPALDO_TELEGRAM_CHAT_ID=<chat>` en `deploy/.env.piloto` (sin `actualizar.sh`). Mientras tanto, revisar `tail -n 3 /srv/riachuelo/respaldos/respaldo.log` cada lunes |
@@ -90,8 +94,8 @@ Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-d
 ### 3.3 Opcionales o del plan a largo plazo
 
 - Jira, resto del diseño `14-…`: flujo SOL con resoluciones (D-02), «Acuse SOL» (D-05), cancelar por silencio R-06 (D-06), ventana de confirmación como SLA interno, colas adicionales, feriados del calendario (D-13), cerrar el portal después del piloto (D-08), demostración completa CP-J07/J10 (`14-…` §10).
-- Código v1.6.3: C-01…C-07 (`14-…` §8; C-04 necesita SC-10).
-- Aprobación de SC-02 a SC-09 por el comité; modelo IA v3; marcadores reales con coordenadas; prueba de campo completa; iPhone (Fase 5); login sin internet lento (PBKDF2); el controlador no debe pasar a segundo plano.
+- Código: C-01, C-02, C-05 y C-06 **hechos en v1.6.3 (07/12)**; quedan C-03, C-04 (necesita SC-10 aprobada) y C-07 (`14-…` §8).
+- Aprobación de SC-02 a SC-11 por el comité; modelo IA v3; marcadores reales con coordenadas; prueba de campo completa; iPhone (Fase 5); login sin internet lento (PBKDF2); el controlador no debe pasar a segundo plano.
 - Lista larga con contexto: [`08-estado-versiones-y-pendientes.md`](08-estado-versiones-y-pendientes.md) «Pendientes conocidos».
 
 ### 3.4 Ya cerrados (no repetir)

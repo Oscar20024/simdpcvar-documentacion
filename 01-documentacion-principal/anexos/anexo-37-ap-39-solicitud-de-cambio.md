@@ -1306,3 +1306,300 @@
 <td>El texto de los requerimientos no se modifica; esta solicitud justifica la diferencia. Actualizar la matriz de trazabilidad y el registro de cambios (Anexo 42) con el resultado de la revisión.</td>
 </tr>
 </table>
+
+<table>
+<tr>
+<th colspan="6">CONTROL DE VERSIONES</th>
+</tr>
+<tr>
+<td>Versión</td>
+<td>Hecha por</td>
+<td>Revisada por</td>
+<td>Aprobada por</td>
+<td>Fecha</td>
+<td>Motivo</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>Grace Lucia Peña Reyes</td>
+<td>Oscar Antonio Gutiérrez Rojas</td>
+<td>Comité de Control de Cambios / Jefe de Fundo</td>
+<td>07/12/2026</td>
+<td>Solicitud formal de cambio: operación del servicio (soporte en Jira, respaldo semanal y logs).</td>
+</tr>
+</table>
+
+### SOLICITUD DE CAMBIO Nº10
+
+| Nombre del Proyecto | Siglas del Proyecto | Solicitantes del Cambio |
+|---|---|---|
+| Sistema inteligente para el monitoreo y detección de plagas en cultivos de vid en Agrícola Riachuelo | SIMDPCVAR | Oscar Manuel Guerrero Figari (Desarrollador), Grace Lucia Peña Reyes (Analista Funcional) y Oscar Antonio Gutiérrez Rojas (Project Manager). |
+
+<table style="width:100%;">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 4%" />
+<col style="width: 44%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="4"><p><strong><span class="smallcaps">Tipo de Cambio Requerido</span></strong></p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><em><strong><span class="smallcaps">Generación de Acción Correctiva:</span></strong></em></p>
+</td>
+<td></td>
+<td><p><em><strong><span class="smallcaps">Reparación de Defecto:</span></strong></em></p>
+</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><p><em><strong><span class="smallcaps">Generación de Acción Preventiva:</span></strong></em></p>
+</td>
+<td><p>X</p>
+</td>
+<td><p><em><strong><span class="smallcaps">Actualizaciones:</span></strong></em></p>
+</td>
+<td><p>X</p>
+</td>
+</tr>
+<tr class="odd">
+<td colspan="4"><p><strong>DEFINICIÓN DEL PROBLEMA O SITUACIÓN ACTUAL:</strong> <em>DEFINA Y ACOTE EL PROBLEMA QUE SE VA A RESOLVER, DISTINGUIENDO EL PROBLEMA DE SUS CAUSAS, Y DE SUS CONSECUENCIAS.</em></p>
+</td>
+</tr>
+<tr class="even">
+<td colspan="4"><p>El piloto no tenía una forma formal de recibir y atender incidentes ni solicitudes (todo llegaba por teléfono o WhatsApp), la base de datos no tenía un respaldo automático propio y los registros (logs) del servidor se perdían al recrear los contenedores. Sin esto no se pueden medir los acuerdos de nivel de servicio (SLA) ni demostrar la recuperación ante una falla.</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<tr>
+<th colspan="2">DESCRIPCIÓN DETALLADA DEL CAMBIO SOLICITADO: ESPECIFIQUE CON CLARIDAD EL CAMBIO SOLICITADO, PRECISANDO EL QUÉ, QUIÉN, CÓMO, CUÁNDO Y DÓNDE.</th>
+</tr>
+<tr>
+<td colspan="2">Portal de soporte en Jira Service Management (espacio SOP): tipos de solicitud INC (incidente) y SOL (solicitud de servicio), tres SLA, colas, reglas de automatización R-01 a R-05 y monitor de disponibilidad (UptimeRobot) que abre INC automáticamente.</td>
+</tr>
+<tr>
+<td colspan="2">Enlace «Reportar un problema» en la ayuda y en el pie de todas las pantallas de la web (plataforma v1.6.2).</td>
+</tr>
+<tr>
+<td colspan="2">Respaldo semanal automático de la base en el VPS (domingo 03:30, hora de Lima), con prueba de restauración (CP-W68) y copia fuera del VPS.</td>
+</tr>
+<tr>
+<td colspan="2">Exportación semanal de los logs del servidor a /srv/riachuelo/logs con retención de 12 semanas.</td>
+</tr>
+<tr>
+<td colspan="2">Aplicado del 19/11 al 05/12/2026 por el Desarrollador, en el VPS y en Jira.</td>
+</tr>
+<tr>
+<td colspan="2">RAZÓN POR LA QUE SE SOLICITA EL CAMBIO: ESPECIFIQUE CON CLARIDAD PORQUE MOTIVOS O<br>RAZONES SOLICITA EL CAMBIO, PORQUE MOTIVOS ELIGEN ESTE CURSO DE ACCIÓN Y NO OTRO ALTERNATIVO, Y QUÉ SUCEDERÍA SI EL CAMBIO NO SE REALIZA.</td>
+</tr>
+<tr>
+<td colspan="2">Cumplir la gestión del servicio exigida en el capítulo 14 (SLA, KPI e incidentes) y el SLA-09 (respaldo). Se eligió Jira Service Management gratuito (hasta 3 agentes) en lugar de un sistema propio para no desarrollar ni mantener otro módulo. Si no se hace, no hay evidencia de tiempos de respuesta, se pierden los logs y una falla de la base podría significar perder datos del piloto.</td>
+</tr>
+<tr>
+<td colspan="2">EFECTOS EN EL PROYECTO: DEFINIR EL EFECTO DEL CAMBIO SOLICITADO A CORTO O LARGO PLAZO EN EL ALCANCE DEL PROYECTO.</td>
+</tr>
+<tr>
+<td>En el corto plazo</td>
+<td>En el largo plazo</td>
+</tr>
+<tr>
+<td>Los incidentes quedan registrados con tiempos medibles; la base se puede recuperar de una copia de hasta 7 días.</td>
+<td>Base para la operación continua después del piloto (procedimientos, SLA y respaldos ya probados).</td>
+</tr>
+<tr>
+<td colspan="2">Efectos en otros proyectos, programas, portafolios u operaciones.</td>
+</tr>
+</table>
+
+| Ninguno negativo. La operación del fundo gana un canal formal de soporte. |
+|---|
+| Efectos extra empresariales en clientes, mercados, proveedores, gobierno,<br>ETC. |
+| Ninguno. |
+
+<table>
+<tr>
+<th colspan="2">Observaciones y Comentarios adicionales.</th>
+</tr>
+<tr>
+<td colspan="2">Documentos afectados: capítulo 14 (gestión del servicio), SLA-09 y el manual de configuración de Jira (03-manuales). Evidencias: CP-W68 y CP-J01/J03/J05. Commits 630e4c5, 59094b9 y 9d59621.</td>
+</tr>
+<tr>
+<td colspan="2">Revisión del Comité de Control de Cambios.</td>
+</tr>
+<tr>
+<td>Fecha de Revisión</td>
+<td>Por programar</td>
+</tr>
+<tr>
+<td>Efectuada Por</td>
+<td>Oscar Antonio Gutiérrez Rojas (Project Manager), Jean Pierre Pacheco Tamariz (Asesor Académico) y Jefe de Fundo (Agrícola Riachuelo S.A.C.)</td>
+</tr>
+<tr>
+<td>Resultados de Revisión (APROBADA/RECHAZADA)</td>
+<td>PENDIENTE DE REVISIÓN (cambio ya aplicado en el piloto)</td>
+</tr>
+<tr>
+<td>Responsable de Aplicar/Informar</td>
+<td>Oscar Manuel Guerrero Figari (Desarrollador) y Grace Lucia Peña Reyes (Analista Funcional).</td>
+</tr>
+<tr>
+<td>Observaciones Especiales</td>
+<td>Llevar al comité junto con SC-02 a SC-09 y SC-11. Pendientes asociados: aviso por Telegram si el respaldo falla (P-21) y copia cifrada en Google Drive.</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th colspan="6">CONTROL DE VERSIONES</th>
+</tr>
+<tr>
+<td>Versión</td>
+<td>Hecha por</td>
+<td>Revisada por</td>
+<td>Aprobada por</td>
+<td>Fecha</td>
+<td>Motivo</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>Grace Lucia Peña Reyes</td>
+<td>Oscar Antonio Gutiérrez Rojas</td>
+<td>Comité de Control de Cambios / Jefe de Fundo</td>
+<td>07/12/2026</td>
+<td>Solicitud formal de cambio: soporte desde la app móvil y código de soporte en la web.</td>
+</tr>
+</table>
+
+### SOLICITUD DE CAMBIO Nº11
+
+| Nombre del Proyecto | Siglas del Proyecto | Solicitantes del Cambio |
+|---|---|---|
+| Sistema inteligente para el monitoreo y detección de plagas en cultivos de vid en Agrícola Riachuelo | SIMDPCVAR | Oscar Manuel Guerrero Figari (Desarrollador), Grace Lucia Peña Reyes (Analista Funcional) y Oscar Antonio Gutiérrez Rojas (Project Manager). |
+
+<table style="width:100%;">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 4%" />
+<col style="width: 44%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="4"><p><strong><span class="smallcaps">Tipo de Cambio Requerido</span></strong></p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p><em><strong><span class="smallcaps">Generación de Acción Correctiva:</span></strong></em></p>
+</td>
+<td></td>
+<td><p><em><strong><span class="smallcaps">Reparación de Defecto:</span></strong></em></p>
+</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><p><em><strong><span class="smallcaps">Generación de Acción Preventiva:</span></strong></em></p>
+</td>
+<td></td>
+<td><p><em><strong><span class="smallcaps">Actualizaciones:</span></strong></em></p>
+</td>
+<td><p>X</p>
+</td>
+</tr>
+<tr class="odd">
+<td colspan="4"><p><strong>DEFINICIÓN DEL PROBLEMA O SITUACIÓN ACTUAL:</strong> <em>DEFINA Y ACOTE EL PROBLEMA QUE SE VA A RESOLVER, DISTINGUIENDO EL PROBLEMA DE SUS CAUSAS, Y DE SUS CONSECUENCIAS.</em></p>
+</td>
+</tr>
+<tr class="even">
+<td colspan="4"><p>El operador de campo usa solo la app y no tenía cómo reportar una falla: no tiene cuenta en la web, a menudo no tiene señal en el fundo y no sabe qué datos dar (versión, función del celular, código del error). La web mostraba errores sin un código que permitiera encontrarlos en los logs.</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<tr>
+<th colspan="2">DESCRIPCIÓN DETALLADA DEL CAMBIO SOLICITADO: ESPECIFIQUE CON CLARIDAD EL CAMBIO SOLICITADO, PRECISANDO EL QUÉ, QUIÉN, CÓMO, CUÁNDO Y DÓNDE.</th>
+</tr>
+<tr>
+<td colspan="2">App móvil 0.6.2: nueva pantalla «Soporte» (desde el ingreso y desde Ajustes) que funciona sin internet, con el horario de atención, los datos del celular y el último código de soporte.</td>
+</tr>
+<tr>
+<td colspan="2">«Reportar por correo»: abre el correo con el mensaje ya redactado hacia el canal de correo del portal, que crea el ticket en Jira; sin señal queda en la bandeja de salida.</td>
+</tr>
+<tr>
+<td colspan="2">«Abrir portal»: abre la ruta estable /soporte/ de la plataforma, que redirige al portal vigente (plataforma v1.6.3), para que cambiar de portal no exija un APK nuevo.</td>
+</tr>
+<tr>
+<td colspan="2">Plataforma v1.6.3: las páginas de error (500, 404 y 403) y el aviso de error muestran el «Código de soporte»; Auditoría permite buscar por ese código.</td>
+</tr>
+<tr>
+<td colspan="2">Aplicado el 07/12/2026 por el Desarrollador; se instala con el APK 0.6.2 en los tres celulares de cada juego.</td>
+</tr>
+<tr>
+<td colspan="2">RAZÓN POR LA QUE SE SOLICITA EL CAMBIO: ESPECIFIQUE CON CLARIDAD PORQUE MOTIVOS O<br>RAZONES SOLICITA EL CAMBIO, PORQUE MOTIVOS ELIGEN ESTE CURSO DE ACCIÓN Y NO OTRO ALTERNATIVO, Y QUÉ SUCEDERÍA SI EL CAMBIO NO SE REALIZA.</td>
+</tr>
+<tr>
+<td colspan="2">Cerrar la brecha entre el usuario principal (operador de campo) y el canal de soporte creado en SC-10. Se eligió el correo redactado (opción C) en vez de un formulario dentro de la app conectado a Jira porque no exige guardar credenciales de Jira en el celular. Si no se hace, las fallas de campo siguen llegando por teléfono, sin ticket, sin SLA medible y sin el código para encontrar el error.</td>
+</tr>
+<tr>
+<td colspan="2">EFECTOS EN EL PROYECTO: DEFINIR EL EFECTO DEL CAMBIO SOLICITADO A CORTO O LARGO PLAZO EN EL ALCANCE DEL PROYECTO.</td>
+</tr>
+<tr>
+<td>En el corto plazo</td>
+<td>En el largo plazo</td>
+</tr>
+<tr>
+<td>Reportes de campo con datos completos y trazables hasta el log del servidor.</td>
+<td>Un APK más que instalar (los tres celulares deben tener la misma versión) y una pantalla más que mantener.</td>
+</tr>
+<tr>
+<td colspan="2">Efectos en otros proyectos, programas, portafolios u operaciones.</td>
+</tr>
+</table>
+
+| Ninguno negativo. |
+|---|
+| Efectos extra empresariales en clientes, mercados, proveedores, gobierno,<br>ETC. |
+| Ninguno. |
+
+<table>
+<tr>
+<th colspan="2">Observaciones y Comentarios adicionales.</th>
+</tr>
+<tr>
+<td colspan="2">Decisiones de diseño ADR-W-015 (plataforma) y ADR 0013 (app). Requiere la plataforma v1.6.3 desplegada antes de instalar la app 0.6.2. Reemplaza la recomendación C-09 del documento de soporte (no mostrar el código en la app).</td>
+</tr>
+<tr>
+<td colspan="2">Revisión del Comité de Control de Cambios.</td>
+</tr>
+<tr>
+<td>Fecha de Revisión</td>
+<td>Por programar</td>
+</tr>
+<tr>
+<td>Efectuada Por</td>
+<td>Oscar Antonio Gutiérrez Rojas (Project Manager), Jean Pierre Pacheco Tamariz (Asesor Académico) y Jefe de Fundo (Agrícola Riachuelo S.A.C.)</td>
+</tr>
+<tr>
+<td>Resultados de Revisión (APROBADA/RECHAZADA)</td>
+<td>PENDIENTE DE REVISIÓN (cambio ya aplicado en el piloto)</td>
+</tr>
+<tr>
+<td>Responsable de Aplicar/Informar</td>
+<td>Oscar Manuel Guerrero Figari (Desarrollador) y Grace Lucia Peña Reyes (Analista Funcional).</td>
+</tr>
+<tr>
+<td>Observaciones Especiales</td>
+<td>Probar de punta a punta: un correo desde la app crea un ticket en el espacio SOP. Actualizar el manual de la app y el registro de cambios (Anexo 42).</td>
+</tr>
+</table>

@@ -90,11 +90,12 @@ git push origin --tags
 | SC-07 | Ajustes de la Tabla 30 (sin Supabase Auth, PostGIS, FastAPI, P2P ni iPhone) | — | Octubre | — | — | Pendiente de revisión |
 | SC-08 | Aprobar cuentas de la app sin elegir rol | ADR-W-014 | v1.6.1 | `630e4c5` (19/11) | CP-W35, W36, A21 | Pendiente de revisión |
 | SC-09 | Funciones agregadas en el piloto (Ubicar plaga, segmentos, papelera, ayuda) | ADR-W-007/010/012/013 | v1.3–v1.6 | `9ef42e5` · `97575dc` (14/11) | — | Pendiente de revisión |
-| **SC-10 (propuesta)** | Operación del servicio: soporte en Jira, respaldo semanal, logs, enlace «Reportar un problema» | — | v1.6.2 · operación 05/12 | `630e4c5` · `59094b9` · `9d59621` | CP-W68, CP-J01/J03/J05 | **Por registrar** |
+| SC-10 | Operación del servicio: soporte en Jira, respaldo semanal, logs, enlace «Reportar un problema» | — | v1.6.2 · operación 05/12 | `630e4c5` · `59094b9` · `9d59621` | CP-W68, CP-J01/J03/J05 | Registrada 07/12 · pendiente de revisión |
+| SC-11 | Soporte desde la app (pantalla «Soporte», correo al portal) y «Código de soporte» en la web | ADR-W-015 · app ADR 0013 | v1.6.3 · app 0.6.2 | *por confirmar al hacer commit* | CP-A (por definir) | Registrada 07/12 · pendiente de revisión |
 
 \* Commit asignado por fecha y descripción; confirmar con `git log --oneline` en la PC. Lo mismo para las versiones cuyo commit no figura en el historial reciente (v1.3, v1.4): `git log --oneline --grep "v1.3"`.
 
-**Lo que falta (y cómo decirlo con transparencia):** SC-02 a SC-09 están implementadas pero **pendientes de aprobación formal** por el Comité de Control de Cambios; y los cambios de diciembre (Jira, respaldo, logs) no tienen RFC. Acción: registrar la **SC-10** y llevar SC-02…SC-10 al comité con un acta.
+**Lo que falta (y cómo decirlo con transparencia):** SC-02 a SC-11 están implementadas pero **pendientes de aprobación formal** por el Comité de Control de Cambios. SC-10 y SC-11 quedaron registradas el 07/12 en el Anexo 37 y en el Anexo 42. Acción: llevar SC-02…SC-11 al comité con un acta.
 
 ---
 

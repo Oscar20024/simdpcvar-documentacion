@@ -20,6 +20,14 @@
 <td>14/11/2026</td>
 <td>Registro consolidado de las solicitudes de cambio SC-01 a SC-09.</td>
 </tr>
+<tr>
+<td>1.1</td>
+<td>Grace Lucia Peña Reyes</td>
+<td>Oscar Antonio Gutiérrez Rojas</td>
+<td>Comité de Control de Cambios / Jefe de Fundo</td>
+<td>07/12/2026</td>
+<td>Se agregan SC-10 (operación del servicio) y SC-11 (soporte desde la app).</td>
+</tr>
 </table>
 
 ## REGISTRO DE SOLICITUDES DE CAMBIO
@@ -110,6 +118,22 @@
 <td>Funciones agregadas al alcance durante el piloto</td>
 <td>Actualización</td>
 <td>RF06, RF10, CU8, CU9 (sin modificar su texto)</td>
+<td>Pendiente de revisión</td>
+</tr>
+<tr>
+<td>SC-10</td>
+<td>07/12/2026</td>
+<td>Operación del servicio: soporte en Jira, respaldo semanal y logs</td>
+<td>Acción preventiva y actualización</td>
+<td>Capítulo 14 (gestión del servicio), SLA-09</td>
+<td>Pendiente de revisión (aplicado del 19/11 al 05/12)</td>
+</tr>
+<tr>
+<td>SC-11</td>
+<td>07/12/2026</td>
+<td>Soporte desde la app móvil y código de soporte en la web</td>
+<td>Actualización</td>
+<td>Capítulo 14 (gestión del servicio); app 0.6.2 y plataforma v1.6.3</td>
 <td>Pendiente de revisión</td>
 </tr>
 </table>

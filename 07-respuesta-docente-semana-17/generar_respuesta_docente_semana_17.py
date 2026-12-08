@@ -28,6 +28,7 @@ WEB = U + "03-manuales/media/web/%s.jpeg"
 APP = U + "03-manuales/media/app/%s.jpeg"
 JIRA = "/home/claude/pdfwork/img/f-%03d.jpg"
 EV = (sys.argv[2] if len(sys.argv) > 2 else "/home/claude/ev") + "/%s.png"
+EVJ = EV[:-4] + ".jpg"  # capturas del 07/12/2026 (navegador)
 
 cuerpo = ParagraphStyle("cuerpo", fontName="TR", fontSize=12, leading=18, alignment=TA_JUSTIFY, spaceAfter=8)
 lista = ParagraphStyle("lista", parent=cuerpo, leftIndent=18, bulletIndent=4, spaceAfter=4)
@@ -328,9 +329,31 @@ def contenido():
                  "Página responsiva: la web en un celular", "Las tablas pasan a tarjetas y el menú a una barra.", alto=11 * cm)
     h += figura(WEB % "p22-44", "Detalle de una foto: miniatura en pantalla y original a pedido", "La foto original se abre "
                 "solo cuando se necesita; así la página carga rápido.", alto=9 * cm)
-    h += pendiente("medición con Lighthouse o PageSpeed Insights (móvil y escritorio) del ingreso, el panel, la bandeja "
-                   "y un caso, con el puntaje de rendimiento y el tiempo de carga; y la comparación del peso de la foto "
-                   "original frente a la miniatura.")
+    h += [P("4.1 Velocidad medida con PageSpeed Insights (Lighthouse)", h2),
+          P("El 07/12/2026 se midió la página de ingreso del piloto con PageSpeed Insights de Google, que usa Lighthouse "
+            "y simula un celular de gama media con 4G lenta. Es la primera pantalla que ve todo usuario y la única pública "
+            "(las demás piden sesión, así que Lighthouse no puede entrar a ellas).")]
+    h += tabla("Resultado de PageSpeed Insights en la página de ingreso (07/12/2026)", [
+        ["Medida", "Celular (4G lenta)", "Computadora", "Meta"],
+        ["Rendimiento", "100", "100", "≥ 90"],
+        ["Accesibilidad", "100", "100", "≥ 90"],
+        ["Prácticas recomendadas", "100", "96", "≥ 90"],
+        ["SEO", "91", "90", "No aplica (sistema interno)"],
+        ["Primer contenido visible (FCP)", "1,0 s", "0,4 s", "< 1,8 s"],
+        ["Mayor elemento visible (LCP)", "1,3 s", "0,5 s", "< 2,5 s"],
+        ["Bloqueo total (TBT)", "0 ms", "0 ms", "< 200 ms"],
+        ["Cambio de diseño (CLS)", "0", "0", "< 0,1"],
+        ["Índice de velocidad", "2,5 s", "0,9 s", "< 3,4 s"],
+    ], [5.2 * cm, 3.4 * cm, 3.0 * cm, ANCHO - 11.6 * cm],
+        "Metas de Google para una experiencia «buena». La única observación de SEO es la falta de metadescripción, "
+        "irrelevante para un sistema interno que no debe aparecer en buscadores.")
+    h += figura2(EVJ % "lighthouse_movil_puntajes", EVJ % "lighthouse_ordenador_puntajes", "Celular", "Computadora",
+                 "Puntajes de PageSpeed Insights de la página de ingreso",
+                 "Captura del 07/12/2026 en pagespeed.web.dev.", alto=11 * cm)
+    h += figura(EVJ % "lighthouse_movil_metricas", "Tiempos de carga medidos en el celular simulado (4G lenta)",
+                "La página se ve en 1,0 s y queda completa en 1,3 s; no bloquea ni se mueve al cargar.", alto=11 * cm)
+    h += pendiente("medir también el panel, la bandeja y un caso con Lighthouse desde Chrome (F12 → Lighthouse) con "
+                   "sesión iniciada; y comparar el peso de la foto original frente a la miniatura.")
 
     # ---------------- 5
     h += [PageBreak(), P("5. Integración con la base de datos", h1)]
@@ -388,7 +411,7 @@ def contenido():
     h += figura(WEB % "p39-80", "Auditoría: historial de quién hizo qué", "Cada acción queda registrada y no se puede "
                 "modificar (trigger de solo inserción).", alto=9 * cm)
     h += pendiente("si el docente entiende «historial de credenciales» como impedir reutilizar contraseñas anteriores, "
-                   "hay que programarlo (v1.6.3); también un cierre por inactividad.")
+                   "hay que programarlo (v1.6.4); también un cierre por inactividad.")
 
     # ---------------- 7
     h += [PageBreak(), P("7. Servicio de despliegue", h1)]
@@ -445,8 +468,53 @@ def contenido():
     h += figura(JIRA % 8, "Estados que ve el usuario", "Recibido, En atención, Esperando tu respuesta, Resuelto, Cerrado y Cancelado.", alto=9 * cm)
     h += figura(JIRA % 20, "Ticket de prueba SOP-9 con estado, resolución, SLA y prioridad", "Evidencia de las pruebas CP-J01, CP-J03 y CP-J05.", alto=9 * cm)
     h += figura(WEB % "p41-83", "Ayuda de la web con el acceso «Reportar un problema»", "Lleva al portal de soporte.", alto=9 * cm)
-    h += pendiente("demostrar una SOL de punta a punta (por ejemplo, un alta de cuenta: portal → aprobación en la web → "
-                   "Auditoría → cierre).")
+    h += [P("8.1 Soporte desde la app móvil (SC-11)", h2),
+          P("El operador de campo usa solo la app, a menudo sin señal, y no tiene cuenta en la web. Por eso la versión "
+            "0.6.2 de la app agrega una pantalla <b>Soporte</b>, disponible desde el ingreso y desde Ajustes, que funciona "
+            "sin internet:")]
+    h += V(["<b>Reportar por correo:</b> abre el correo con el mensaje ya escrito (asunto «[App móvil] …», preguntas y "
+            "datos del celular) hacia el canal de correo del portal. Jira crea el ticket solo. Sin señal, el correo "
+            "espera en la bandeja de salida.",
+            "<b>Abrir portal:</b> abre la dirección fija <font name=\"MO\">/soporte/</font> de la plataforma, que redirige "
+            "al portal vigente. Si el portal cambia, no hace falta instalar otra app.",
+            "<b>Código de soporte:</b> el celular muestra el último código de error que le dio el servidor; con él se "
+            "encuentra el error en los logs y en Auditoría. La web 1.6.3 también lo muestra en sus páginas de error."])
+    h += tabla("Cómo se construyó y se configuró el soporte de la app", [
+        ["Pieza", "Dónde", "Qué se configuró"],
+        ["Pantalla Soporte", "App 0.6.2: app/support.tsx", "Ruta sin guarda (con o sin sesión), botones y datos del celular"],
+        ["Correo redactado", "src/support/supportMessage.ts", "Asunto, cuerpo y enlace mailto:; correo en EXPO_PUBLIC_SUPPORT_EMAIL"],
+        ["Enlace estable", "Web 1.6.3: /soporte/", "Redirige a SOPORTE_URL del servidor; no acepta destinos de la petición"],
+        ["Código de soporte", "Web 1.6.3", "Páginas 500/404/403 y aviso de error con el código; búsqueda en Auditoría"],
+        ["Canal de correo", "Jira, espacio SOP", "Correo del portal con acceso abierto: cada correo crea un ticket"],
+        ["Control de cambio", "SC-11, ADR-W-015, ADR 0013", "Registrada en los anexos 37 y 42; 10 pruebas web y 4 de la app"],
+    ], [3.4 * cm, 4.6 * cm, ANCHO - 8.0 * cm])
+    h += figura(EVJ % "jira_correo_support_inc", "Canal de correo del portal: support@ y monitor@ crean incidentes (INC)",
+                "Configuración del 07/12/2026. Los correos que envía la app con «Reportar por correo» entran como INC.",
+                alto=9 * cm)
+    h += [P("8.2 Una solicitud de servicio de punta a punta (SOP-10)", h2),
+          P("El 07/12/2026 se recorrió el ciclo completo de una solicitud de servicio de prueba (SOL-07, capacitación o "
+            "soporte de uso): el usuario la creó en el portal, el agente se la asignó, la pasó a «En curso» con una "
+            "respuesta visible para el cliente y la resolvió con el motivo «Resuelto». La regla R-05 la cierra sola "
+            "cuando pasan 2 días sin reclamos.")]
+    h += figura2(EVJ % "jira_sol_01_formulario", EVJ % "jira_sol_02_creada", "Formulario SOL-07", "Solicitud creada",
+                 "El usuario crea la solicitud en el portal de soporte",
+                 "Correo del usuario tapado. La solicitud recibe el código SOP-10.", alto=10.5 * cm)
+    h += figura2(EVJ % "jira_sol_03_agente_sla", EVJ % "jira_sol_04_resuelta", "Vista del agente con su SLA",
+                 "Resuelta con su motivo", "El agente atiende la solicitud dentro de su SLA",
+                 "Plazo de atención de 16 h de servicio, en pausa fuera del horario (lunes a sábado, 06:00–14:00).",
+                 alto=10.5 * cm)
+    h += figura(EVJ % "jira_sol_05_portal_cliente", "Lo que ve el usuario en el portal: la respuesta y cada cambio de estado",
+                "Cada transición avisa al usuario por correo.", alto=10 * cm)
+    h += [P("8.3 Incidente automático si falla el respaldo (regla R-10)", h2),
+          P("La regla R-10 recibe el resultado del respaldo semanal desde el servidor (webhook entrante). Si el respaldo "
+            "o la prueba de restauración fallan, abre sola un incidente INC con prioridad High (P2), componente "
+            "«Respaldo de la base de datos» y etiqueta «respaldo». Así una falla del respaldo no depende de que alguien "
+            "lea el log.")]
+    h += figura(EVJ % "jira_r10_flujo", "Regla R-10 habilitada en Jira Automation",
+                "Webhook entrante → condición sobre el evento → crear INC → prioridad High y etiqueta.", alto=11 * cm)
+    h += pendiente("capturas de la pantalla Soporte en el celular (desde el ingreso y desde Ajustes), del correo "
+                   "redactado y del ticket que se crea en Jira; el cierre automático de SOP-10 por R-05; y la prueba de "
+                   "R-10 desde el servidor cuando se configure su secreto.")
 
     # ---------------- 9
     h += [PageBreak(), P("9. Control de cambios: commits y RFC", h1)]
@@ -463,12 +531,18 @@ def contenido():
         ["SC-05", "Límite de repeticiones", "app 0.6.1", "7a95da6", "En revisión"],
         ["SC-08", "Aprobar cuentas sin rol", "v1.6.1", "630e4c5", "En revisión"],
         ["SC-09", "Funciones del piloto", "v1.3–v1.6", "9ef42e5 · 97575dc", "En revisión"],
-        ["SC-10*", "Soporte en Jira, respaldo y logs", "v1.6.2 · 05/12", "630e4c5 · 59094b9 · 9d59621", "Por registrar"],
+        ["SC-10", "Soporte en Jira, respaldo y logs", "v1.6.2 · 05/12", "630e4c5 · 59094b9 · 9d59621", "En revisión"],
+        ["SC-11", "Soporte desde la app y código de soporte", "v1.6.3 · app 0.6.2", "Al subir los cambios", "En revisión"],
     ], [1.6 * cm, 5.4 * cm, 3.0 * cm, 3.6 * cm, ANCHO - 13.6 * cm],
-        "SC-06 y SC-07 son aclaraciones de documento, sin código. *Propuesta: los cambios de diciembre aún no tienen RFC.")
+        "SC-06 y SC-07 son aclaraciones de documento, sin código. SC-10 y SC-11 se registraron el 07/12/2026 en los "
+        "anexos 37 (formato de solicitud) y 42 (registro).")
     h += [P("El envío de un cambio a GitHub, con su mensaje descriptivo y los archivos modificados, se muestra en el "
             "punto 7 (captura «Desde la computadora: commit y envío a GitHub»).")]
-    h += pendiente("captura del historial de commits en GitHub y del formato de una solicitud de cambio (anexo 37).")
+    h += figura(EVJ % "github_commits_prueba2", "Historial de commits en GitHub (rama prueba2 de la plataforma)",
+                "Cada commit describe el cambio y su evidencia; por ejemplo, el respaldo semanal (SLA-09) y la "
+                "corrección de la exportación de logs (CP-W68).", alto=12 * cm)
+    h += pendiente("captura del formato de una solicitud de cambio (anexo 37, SC-11) y de las etiquetas de versión en "
+                   "GitHub cuando se creen.")
 
     # ---------------- 10
     h += [PageBreak(), P("10. Rendimiento y capacidad", h1)]
@@ -499,8 +573,14 @@ def contenido():
                  "La sesión no se pierde si algo falla", "Lo capturado queda en el celular hasta sincronizar.", alto=10.5 * cm)
     h += figura2(APP % "p14-34", APP % "p14-36", "Prueba corta antes de ejecutar", "Prueba corta aprobada",
                  "Prueba corta: se verifica que los tres celulares responden antes de empezar", "Reduce las fallas en el campo.", alto=10.5 * cm)
-    h += pendiente("prueba de carga con Locust o k6 (10, 25 y 50 usuarios a la vez) y captura de docker stats durante la "
-                   "prueba; y prueba de falla en campo (apagar una cámara a mitad de una pasada).")
+    h += [P("10.1 Prueba de carga preparada", h2),
+          P("Se dejó lista una prueba de carga con k6 (carpeta <font name=\"MO\">prueba-de-carga/</font> de este "
+            "documento): hasta 20 usuarios a la vez durante 3 minutos contra el ingreso y la salud de la API, sin iniciar "
+            "sesión ni crear datos. Los umbrales de aprobación son menos de 1 % de errores y que el 95 % de las "
+            "respuestas tarde menos de 0,8 s. Se corre fuera del horario de campo con un solo comando:")]
+    h += [cmd("docker run --rm -i grafana/k6 run - < k6_carga.js")]
+    h += pendiente("correr la prueba de carga y capturar su resumen junto con docker stats en el servidor; y la prueba "
+                   "de falla en campo (apagar una cámara a mitad de una pasada).")
 
     # Cierre
     h += [PageBreak(), P("Resumen de evidencias pendientes", h1)]
@@ -508,12 +588,12 @@ def contenido():
         ["Punto", "Qué falta", "Cómo obtenerlo"],
         ["2", "Arquitectura actualizada; GitHub con ramas y etiquetas", "Diagrama nuevo; crear etiquetas y capturar GitHub"],
         ["3", "Mapa de navegación; prototipo en Figma", "Árbol de pantallas; exportar capturas de Figma Make"],
-        ["4", "Velocidad de página y peso de imágenes", "Lighthouse / PageSpeed en el ingreso, panel, bandeja y caso"],
+        ["4", "Velocidad del panel, bandeja y caso; peso de imágenes", "Lighthouse en Chrome con sesión (el ingreso ya se midió)"],
         ["5", "Diagrama E-R real; demostración de persistencia", "Generar desde el esquema; crear un dato y verlo en Auditoría"],
-        ["6", "Historial de contraseñas (si se pide)", "Programar en v1.6.3"],
-        ["8", "Una SOL de punta a punta", "Crear y cerrar una SOL en Jira con su evidencia"],
-        ["9", "Historial de commits; formato de RFC", "Capturas de GitHub y del anexo 37"],
-        ["10", "Prueba de carga; prueba de falla en campo", "Locust o k6 + docker stats; prueba con los celulares"],
+        ["6", "Historial de contraseñas (si se pide)", "Programar en v1.6.4"],
+        ["8", "Soporte en la app; cierre de SOP-10; prueba de R-10", "Instalar la app 0.6.2 y capturar; ver SOP-10 el 10/12; configurar el secreto de R-10"],
+        ["9", "Formato de RFC; etiquetas de versión", "Captura del anexo 37 (SC-11); crear etiquetas en GitHub"],
+        ["10", "Correr la prueba de carga; prueba de falla en campo", "k6 (script listo) + docker stats; prueba con los celulares"],
     ], [1.4 * cm, 6.6 * cm, ANCHO - 8.0 * cm])
     return h
 
