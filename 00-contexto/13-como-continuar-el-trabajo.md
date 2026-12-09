@@ -18,25 +18,27 @@ Estado al **05/12/2026, 04:45 Lima**. Este archivo es para la persona o la IA qu
 | Gestión ágil | Jira Software, sitio `agricolariachuelo.atlassian.net` (distinto al de soporte), tablero **SCRUM** «Equipo1» | — | — |
 | Monitoreo externo | UptimeRobot (cada 5 min a `/api/v1/health`) → Gmail del equipo → correo del portal de Jira | — | — |
 | Dominio y DNS | Hostinger (`agricolariachuelo.org`, registro A `monitoreo`) | — | — |
+| Presentación y guion | Claude (artefactos privados del propietario): diapositivas «Monitoreo y detección de plagas en vid · Agrícola Riachuelo» <https://claude.ai/artifact/9TL6q7zn7NtW3Usv9FBy1R> y documento «Guion de la exposición» <https://claude.ai/artifact/9mCF94rPrArU2RNfMitKkm> | — | — (descargables en PowerPoint o PDF desde la diapositiva) |
 | IA (entrenamiento) | Google Colab + Drive + Roboflow (proyecto privado «riachuelo-chanchito») | — | Notebook en `tools/ia/` del repo web |
 
-## 2. En qué punto quedó (05/12/2026, 04:45 Lima)
+## 2. En qué punto quedó (08/12/2026, 22:05 Lima)
 
 La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md) (la entrada más nueva arriba). **La lista única de pendientes vigentes es la sección 3 de este archivo**; las tablas P-01…P-15 de las entradas viejas de la bitácora son historia (su estado actual está aquí).
 
 | Tema | Estado |
 |---|---|
 | Web en producción | **v1.6.3** (07/12, VPS en `e71122e`): `/soporte/` → 302 al portal (GET y HEAD), «Código de soporte» en errores. Health: `/api/v1/health` → UP. El manual de la app con «Pedir soporte» (08/12) se publica con el próximo `git pull` + `actualizar.sh` |
-| Repo web (GitHub, `prueba2`) | `8e7e69a` (07/12, pruebas portables a Windows) sobre `e71122e` y `8ae7a7a` (v1.6.3). Pendiente de subir: manual de la app con «Pedir soporte» y su script (08/12) |
+| Repo web (GitHub, `prueba2`) | **Al día y subido:** `406883d` (08/12, manual de la app con «Pedir soporte desde la app») sobre `8e7e69a`, `e71122e` y `8ae7a7a` (v1.6.3). El manual nuevo llega al VPS con el próximo `git pull` + `actualizar.sh` |
 | App | **0.6.2** en GitHub (`c50f4af`, 07/12); el APK se está compilando. Los 3 celulares siguen en **0.6.1** hasta instalarlo (ver `17-…` §2) |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
 | Respaldo semanal y logs | **Instalado en el VPS el 05/12 04:38** (timer `riachuelo-respaldo`, domingo 03:30 Lima; primer respaldo 399 KB, 41 tablas). **CP-W68 aprobado** (restauración aislada 41/41 tablas, 0 errores, 22 s). Logs exportados en `/srv/riachuelo/logs/` (corrección `--since 168h`). Primera copia fuera del VPS en la PC (05/12, P-09). Faltan: aviso por Telegram (P-21) y aviso a Jira (P-12) |
 | Jira (mesa de servicio, espacio SOP) | **Núcleo mínimo aplicado y probado el 05/12**: 6 resoluciones; formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales); nombres de estado para el cliente; flujo con «Esperando por el cliente» (131/141); SLA de restablecimiento con pausas; reglas R-01 (×4), R-04, R-05 + 2 del monitor = 8 activas; 5 colas en español. Evidencia: SOP-9. Detalle e ID: `14-…` «Estado de implementación». **Manual con capturas:** [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf) (dónde, cómo y por qué) |
-| Tickets abiertos | **SOP-8** «Error al iniciar sesion» (04/12): asignado al Project Manager, sin respuesta al usuario (P-11). **SOP-4** (prueba del 19/11, Completado): R-05 debe cerrarlo hoy 05/12 a las 09:00 Lima (P-14) |
-| Repo de documentación (esta carpeta) | `main` subido hasta `611587e` (traspaso, 05/12 04:22). La actualización del respaldo instalado (05/12 04:45) queda **sin commit**: la sube el propietario (sección 3, «Subir esta carpeta») |
+| Tickets abiertos | SOP-4 y SOP-8 cerrados por R-05 (05/12 y 07/12). SOP-10 (prueba SOL del 07/12) resuelta: verificar su cierre automático (PF-11) |
+| Repo de documentación (esta carpeta) | `main` subido hasta `91b8139` (08/12 21:59, traspaso del propietario). Lo agregado después (esta revisión del contexto) queda sin commit |
 | Entregable de auditoría entre grupos | Excel con 116 casos (112 aprobados, 4 pendientes). Ver [`10-entregable-de-auditoria-y-manuales-v1-6-2.md`](10-entregable-de-auditoria-y-manuales-v1-6-2.md) |
 | Informe | Versión de 353 págs. (noviembre). Falta: 14.7.10 con lo de Jira del 05/12 y errores del reemplazo WhatsApp→Telegram en el Word |
-| Solicitudes de cambio | SC-01 aceptada; SC-02 a SC-09 pendientes del comité |
+| Presentación final | Diapositivas (38) y guion de la exposición en Claude; criterios obligatorios en [`19-…`](19-criterios-de-las-diapositivas.md). Falta completar los datos del pretest/postest (P-26) y los códigos de los integrantes (P-27) |
+| Solicitudes de cambio | SC-01 aceptada; SC-02 a SC-11 implementadas, pendientes del acta del comité (SC-06 y SC-07 sin código) |
 
 ## 3. Pendientes vigentes (lista única, en orden)
 
@@ -53,6 +55,8 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 | P-23 | **App 0.6.2** (SC-11): pantalla Soporte | Propietario | **Después de P-22.** En `riachuelo-mobile`: `npm run validate` → commit y push → `npm run build:apk:piloto` → instalar en los **tres** celulares → probar desde el ingreso y desde Ajustes; «Reportar por correo» debe crear un ticket en SOP → capturas (pantalla, correo redactado, ticket) | — |
 | ~~P-24~~ | **Hecho (07/12, con permiso del propietario):** `support@` crea tickets **INC**; regla **R-10** creada y habilitada (webhook entrante → condición `respaldo_fallido`/`restauracion_fallida` → INC con Impacto Medio + Urgencia Media, componente «Respaldo de la base de datos», y rama que pone prioridad **High** y etiqueta `respaldo`); **SOP-10** SOL-07 «[PRUEBA]» creada en el portal, atendida, respondida y resuelta («Resuelto») → R-05 debe cerrarla a las 09:00 cuando cumpla 2 días (verificar el 10/12) | — | Capturas `07-…/capturas/jira_*` | ~~PF-11~~ | **Hecho (07/12):** SOP-10 de punta a punta (portal → En curso con respuesta al cliente → Resuelta). Falta solo ver el cierre automático de R-05 (10/12) | — |
 | P-25 | **Conectar el VPS con R-10** | Propietario | Jira → Automatización → R-10 → Webhook entrante → regenerar el **secreto** (solo se ve una vez) → copiar URL y secreto a `RESPALDO_JIRA_WEBHOOK_URL` y `RESPALDO_JIRA_WEBHOOK_TOKEN` en `/srv/riachuelo/deploy/.env.piloto` → Guardar la regla → probar en el VPS con `avisar_jira respaldo_ok` (ver bitácora 07/12 21:00) y revisar el registro de auditoría de R-10 | CP-J (R-10) |
+| P-26 | **Datos del pretest y postest en la presentación** | Propietario | Pasar los valores medidos en los 12 segmentos (tiempo por segmento, % de registros bien documentados, tiempo para volver a ubicar un hallazgo) y si cada hipótesis se cumple; se completan los corchetes de la diapositiva «Resultados por hipótesis» y del guion. No se inventan cifras | Antes de exponer |
+| P-27 | **Códigos de estudiante** de los cuatro integrantes en la portada (hoy «[ ]») | Propietario | Escribirlos directo en la diapositiva o pasarlos para que se coloquen | Antes de exponer |
 | ~~P-14~~ | ~~Verificar R-05~~ **Hecho:** R-05 cerró SOP-4 el 05/12 a las 09:00:19 y SOP-8 el 07/12 a las 09:00 | — | — | CP-J08 |
 | ~~P-11~~ | ~~Responder a SOP-8~~ **Obsoleto:** SOP-8 se respondió y R-05 lo cerró el 07/12 | — | — | — |
 | ~~P-02~~ | ~~**Instalar el respaldo en el VPS**~~ **Hecho el 05/12 04:38** (ver §3.4); queda esta fila como referencia de los comandos | Propietario | En el VPS, como root: `cd /srv/riachuelo && git pull` (trae `59094b9`) → `docker pull postgres:17-alpine` → `bash deploy/respaldo/instalar_respaldo.sh` → `systemctl start riachuelo-respaldo.service` → `journalctl -u riachuelo-respaldo -n 50 --no-pager` (debe terminar en «Listo») → `bash deploy/respaldo/probar_restauracion.sh`; después `bash deploy/actualizar.sh` (llegan los manuales v1.6.2). Bloque completo y variables: `12-…` §12 y `deploy/respaldo/LEEME.md`. No desplegar los lunes 07:00–08:00 | CP-W68, SLA-09 |

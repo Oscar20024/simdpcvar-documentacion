@@ -1,6 +1,6 @@
 # 18 · Guion de demostración en vivo (presentación final)
 
-Actualizado: 08/12/2026. Recorrido de **15 a 20 minutos** que muestra la construcción y la configuración, en el orden
+Actualizado: 08/12/2026. **El guion completo de la exposición** (las 38 diapositivas, qué señalar y qué decir en cada una, en tono descriptivo) está en Claude: «Guion de la exposición» <https://claude.ai/artifact/9mCF94rPrArU2RNfMitKkm>. Este archivo queda como apoyo para la parte en vivo. Recorrido de **15 a 20 minutos** que muestra la construcción y la configuración, en el orden
 de los 10 puntos del docente. Cada paso dice **qué abrir**, **qué mostrar** y **qué decir**. El respaldo por escrito
 (con capturas) es `07-respuesta-docente-semana-17/respuesta-docente-semana-17.pdf`; los diagramas están en
 `07-respuesta-docente-semana-17/diagramas/`.

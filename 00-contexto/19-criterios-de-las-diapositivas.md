@@ -1,23 +1,26 @@
 # 19 · Criterios obligatorios para las diapositivas de la exposición
 
-Actualizado: 08/12/2026. Lo pidió el propietario y **se cumple siempre** en cualquier versión de las diapositivas
+Actualizado: 08/12/2026 (22:05 Lima). Lo pidió el propietario y **se cumple siempre** en cualquier versión de las diapositivas
 (la presentación está en Claude como artefacto de diapositivas, «Monitoreo y detección de plagas en vid»).
 
 ## Qué NO debe aparecer
 
 - La línea «SIMDPCVAR · web v1.6.3 · app 0.6.2 · modelo de IA …» ni etiquetas de versión en encabezados o rótulos
   («Deployment V1 → web v1.6.3 · app 0.6.2», «web v1.6.3», «app 0.6.2» como etiqueta). Las versiones solo aparecen
-  cuando son el contenido mismo (tabla «primera versión frente a la actual» y línea de tiempo del punto 1).
+  cuando son el contenido mismo (tabla «primera versión frente a la actual» y la tabla de versiones de la web y la app del punto 1, con los 18 commits de la app).
 - «Semana 17», «semana 18», «Semana 17 → semana 18» ni «Exposición final», en ninguna diapositiva ni en las notas.
 - «Ica, diciembre de 2026» ni fechas de ese tipo en portada, rótulos o pies («diciembre 2026», «Estado al …»).
 - «Ciclo IX» ni una diapositiva de resumen de los 10 puntos («Diez pedidos del docente…» con tarjetas de
-  versiones, API, seguridad, despliegue, solicitudes…). Después de la portada se entra directo al punto 1.
-- Títulos genéricos («Agenda», «Introducción», «Gracias»), pies de página ni números de diapositiva.
+  versiones, API, seguridad, despliegue, solicitudes…). Después de la portada va el planteamiento y luego el punto 1.
+- Títulos genéricos («Agenda», «Introducción»), pies de página ni números de diapositiva. Excepción pedida por el
+  propietario: las diapositivas «Conclusiones» y «Gracias» al final.
+- Redundancia: cada dato vive en la diapositiva dueña del tema; las demás remiten a ella («punto 5») en vez de repetirlo
+  (revisión con un agente revisor el 08/12).
 
 ## Qué SÍ debe tener
 
-- Nombres de las ramas en las diapositivas: **RiachueloWeb** (plataforma web) y **RiachueloApp** (app móvil).
-
+- Nombres de las ramas en las diapositivas: **RiachueloWeb** (plataforma web) y **RiachueloApp** (app móvil). Son
+  nombres de presentación: en GitHub siguen siendo `prueba2` y `fase4-sincronizacion` (las capturas reales lo muestran).
 - Portada: título del proyecto, curso, los cuatro integrantes con su código **en blanco entre corchetes** («[ ]»)
   y el docente (Pacheco Tamariz, Jean Pierre).
 - Logo de la UTP en todas las diapositivas, en un lateral (esquina superior derecha).

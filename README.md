@@ -43,7 +43,8 @@ simdpcvar-documentacion/
 │   ├── 15-presentacion-final-pedidos-del-docente.md ← lo que pide el docente para la presentación final y el plan
 │   ├── 16-evidencias-presentacion-final.md ← tablas listas para la presentación (versiones, herramientas, cambios, seguridad, despliegue, riesgos, API)
 │   ├── 17-pasos-pendientes-del-propietario.md ← lo que falta y solo puede hacer el propietario, en orden y con comandos (R-10, APK, k6, etiquetas)
-│   └── 18-guion-de-demostracion.md ← recorrido en vivo de 15–20 min por los 10 puntos del docente (qué abrir, qué mostrar, qué decir)
+│   ├── 18-guion-de-demostracion.md ← recorrido en vivo de 15–20 min por los 10 puntos del docente (qué abrir, qué mostrar, qué decir)
+│   └── 19-criterios-de-las-diapositivas.md ← reglas obligatorias de la presentación (qué no debe aparecer, estructura, diseño, guion aparte)
 ├── BITACORA.md                   ← registro cronológico de cada avance (la entrada más nueva arriba)
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos

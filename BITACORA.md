@@ -6,6 +6,24 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 08/12/2026 (22:05 Lima) — Presentación final terminada, guion aparte y contexto al día
+
+**Quién:** Claude, a pedido del propietario. Antes, a las 21:59, el propietario subió `91b8139` («Traspaso completo…») con todo lo pendiente de esta carpeta.
+
+- **Diapositivas (38)** en Claude: «Monitoreo y detección de plagas en vid · Agrícola Riachuelo». Cambios de la tarde (13:40–14:35):
+  - Detalles agrícolas discretos: ramita de vid con uvas en el borde inferior izquierdo, hoja en los paneles oscuros, barra lateral dorado→verde.
+  - Ramas mostradas como **RiachueloWeb** y **RiachueloApp**; sin «Ciclo IX»; se eliminó la diapositiva de resumen de los 10 puntos.
+  - Punto 1: una sola tabla con las 9 versiones de la web y los 18 commits de la app (6 en `main`, 12 en la rama de la app).
+  - Punto 2: arquitectura con tarjetas explicativas; infraestructura en dos diapositivas (diagrama en alta resolución con las ramas renombradas + «Cuatro preguntas que responde la operación»).
+  - Revisión de redundancia con un agente revisor: cada dato queda en su diapositiva y las demás remiten («punto 5», «punto 8»).
+  - Estructura de informe: «El problema que planteamos al inicio», «Cuatro objetivos y cuatro hipótesis» (general + eficiencia, efectividad, trazabilidad), «Resultados por hipótesis» (pretest → postest **en corchetes**: no hay datos medidos en la documentación), «Conclusiones» (una por objetivo) y «Gracias».
+- **Guion de la exposición** (documento aparte en Claude): las 38 diapositivas con «Señalar» y «Decir» en tono descriptivo («En este apartado se puede ver…»), pasos de la demostración y preguntas probables.
+- **Contexto actualizado:** `13-…` §1 (dónde están la presentación y el guion), §2 (estado al 08/12 22:05: repo web `406883d` subido, docs `91b8139`, tickets y SC al día) y §3 (nuevos **P-26** datos del pretest/postest y **P-27** códigos de estudiante); `08-…` (corte); `18-…` (enlace al guion); `19-…` (criterios corregidos: planteamiento antes del punto 1, «Conclusiones» y «Gracias» permitidas, regla de no redundancia, nombres de rama solo de presentación); `README.md` (árbol con `19-…`).
+- **Observación:** la carpeta `Claude outputs/` (3 PNG duplicados de `07-…/diagramas/`) quedó dentro del commit `91b8139`; se puede borrar o ignorar.
+- **Siguiente paso (propietario):** P-26 y P-27 antes de exponer; subir esta carpeta; P-23 (APK 0.6.2), P-25 (R-10 en el VPS), PF-10 (prueba de carga) y etiquetas (PF-03).
+
+---
+
 ## 08/12/2026 (13:35 Lima) — Diapositivas de la exposición: correcciones del propietario
 
 - Diapositivas en Claude (artefacto «Monitoreo y detección de plagas en vid · Agrícola Riachuelo», 34 diapositivas).
