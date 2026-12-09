@@ -62,6 +62,7 @@ simdpcvar-documentacion/
 │   ├── manual-de-usuario-app-movil.md
 │   └── media/                    ← capturas de pantalla de los manuales
 ├── 07-respuesta-docente-semana-17/ ← respuesta a los 10 puntos del docente (semana 17) con capturas (PDF) y su generador
+├── 08-entregables-finales/ ← informe principal (Word), presentación final (PPTX y PDF) y guion de la exposición
 ├── 06-figuras/                   ← cada imagen transcrita a texto (qué muestra + todo su texto)
 │   ├── informe-principal/        ← 51 figuras del informe (diagramas, mockups, tablas en imagen, capturas)
 │   ├── manual-web/               ← 32 capturas del manual de la plataforma web

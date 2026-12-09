@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Copias locales con datos personales o cuentas de prueba: NO se suben (repositorio público)
+08-entregables-finales/informe-principal/*.docx
+03-manuales/Manual_de_usuario_Plataforma_Web.pdf
+03-manuales/Manual_de_usuario_App_Movil.pdf
+03-manuales/Documentacion_del_sistema_y_guia_de_pruebas.pdf

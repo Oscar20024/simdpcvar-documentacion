@@ -38,5 +38,7 @@ Actualizado: 08/12/2026 (22:05 Lima). Lo pidió el propietario y **se cumple sie
   **4 objetivos y 4 hipótesis** (general + eficiencia, efectividad, trazabilidad). Al final, **resultados por hipótesis**
   (pretest → postest, sin inventar cifras: corchetes hasta tener los datos), **conclusiones** (una por objetivo) y
   **Gracias** (sin «¿Preguntas?»).
+- **Copia en la carpeta:** cada cambio a las diapositivas o al guion se vuelve a exportar y **reemplaza** los archivos de
+  `08-entregables-finales/presentacion/` (mismo nombre; ver su README) y se anota en la bitácora.
 - Muchas diapositivas cortas (10 a 15 min) y tiempo para la demostración en vivo de la web y la app.
 - Capturas, diagramas y la información principal de los 10 puntos del docente, sin repetir lo ya expuesto.
