@@ -15,7 +15,7 @@ Este repositorio **no contiene código ejecutable**. Reúne en Markdown toda la 
 - **Solución.** Tres celulares Android en un **soporte tipo T** (un *controlador* y dos *cámaras*) recorren cada hilera por sus dos lados (lateral A y lateral B) y fotografían cada punto **sin internet**. Con señal, el controlador **sincroniza** con una **plataforma Django** en la nube; un **modelo YOLO** analiza cada foto y **sugiere indicios**; el **especialista fitosanitario** confirma o descarta en la web; al confirmarse, **Telegram** avisa al jefe de fundo y al supervisor con foto, lugar exacto y botón «Cómo llegar». La app tiene además «Ubicar plaga» para llegar a pie a la planta.
 - **Componentes.** App móvil (Expo/React Native) · Plataforma web + API `/api/v1` (Django 5.2 + HTMX + Leaflet) · Worker de IA (YOLO26n en ONNX) · Supabase PostgreSQL · Cloudinary · Telegram Bot API · VPS Hostinger con Docker y Traefik.
 - **En producción (piloto):** <https://monitoreo.agricolariachuelo.org> · salud: `/api/v1/health` → `{"status":"UP"}`.
-- **Versiones documentadas (05/12/2026):** web **v1.6.2** desplegada (VPS en `9d59621`, con el respaldo semanal **instalado** el 05/12 y CP-W68 aprobado) · app **0.6.1** · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md).
+- **Versiones documentadas (08/12/2026):** web **v1.6.3** desplegada (VPS en `e71122e`, 07/12: `/soporte/` y «Código de soporte»; respaldo semanal instalado el 05/12 y CP-W68 aprobado) · app **0.6.2** en GitHub (`c50f4af`, pantalla Soporte; los celulares siguen en 0.6.1 hasta instalar el APK) · modelo IA **2026.10-v2** (provisional). Qué corre hoy y qué falta: [`00-contexto/08-estado-versiones-y-pendientes.md`](00-contexto/08-estado-versiones-y-pendientes.md). Lo que falta y solo puede hacer el propietario: [`00-contexto/17-pasos-pendientes-del-propietario.md`](00-contexto/17-pasos-pendientes-del-propietario.md).
 - **Soporte:** portal de Jira Service Management <https://oscoscantonio.atlassian.net/servicedesk/customer/portal/1> (incidentes INC y solicitudes SOL con SLA).
 
 ## Mapa del repositorio
@@ -41,7 +41,9 @@ simdpcvar-documentacion/
 │   ├── 13-como-continuar-el-trabajo.md    ← traspaso: dónde está cada cosa, en qué punto quedó, qué hacer primero
 │   ├── 14-soporte-jira-incidentes-sla-y-logs.md ← (con «Estado de implementación» al 05/12) diseño: ciclo de vida del incidente, SLA, automatizaciones, respaldos y logs
 │   ├── 15-presentacion-final-pedidos-del-docente.md ← lo que pide el docente para la presentación final y el plan
-│   └── 16-evidencias-presentacion-final.md ← tablas listas para la presentación (versiones, herramientas, cambios, seguridad, despliegue, riesgos, API)
+│   ├── 16-evidencias-presentacion-final.md ← tablas listas para la presentación (versiones, herramientas, cambios, seguridad, despliegue, riesgos, API)
+│   ├── 17-pasos-pendientes-del-propietario.md ← lo que falta y solo puede hacer el propietario, en orden y con comandos (R-10, APK, k6, etiquetas)
+│   └── 18-guion-de-demostracion.md ← recorrido en vivo de 15–20 min por los 10 puntos del docente (qué abrir, qué mostrar, qué decir)
 ├── BITACORA.md                   ← registro cronológico de cada avance (la entrada más nueva arriba)
 ├── 01-documentacion-principal/   ← el informe completo (353 págs.) partido en capítulos y anexos
 │   ├── README.md                 ← índice detallado de capítulos y anexos

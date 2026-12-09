@@ -1,4 +1,5 @@
-# Documento «Respuesta al docente – Semana 17: puntos solicitados y evidencias» — formato tradicional.
+# Guía de exposición de la semana 17 (con «qué decir» y pendientes). El documento para entregar al docente es
+# respuesta-docente-semana-17.pdf, generado con generar_resultados_semana_17.py.
 import sys
 from PIL import Image as PILImage
 from reportlab.lib.pagesizes import A4
@@ -53,8 +54,14 @@ class Doc(BaseDocTemplate):
                          title="Respuesta al docente – Semana 17: puntos solicitados y evidencias (SIMDPCVAR)",
                          author="Equipo SIMDPCVAR")
         fr = Frame(M, M, ANCHO, H - 2 * M, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+        frh = Frame(M, M, H - 2 * M, W - 2 * M, id="fh", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         self.addPageTemplates([PageTemplate(id="portada", frames=[fr]),
-                               PageTemplate(id="normal", frames=[fr], onPage=self.pie)])
+                               PageTemplate(id="normal", frames=[fr], onPage=self.pie),
+                               PageTemplate(id="horizontal", frames=[frh], onPage=self.pie_h, pagesize=(H, W))])
+
+    @staticmethod
+    def pie_h(c, doc):
+        c.saveState(); c.setFont("TR", 11); c.drawCentredString(H / 2, 1.3 * cm, str(doc.page)); c.restoreState()
 
     @staticmethod
     def pie(c, doc):
@@ -87,6 +94,16 @@ def figura(ruta, titulo, nota_txt, ancho=ANCHO, alto=11.5 * cm):
     CONT["fig"] += 1
     return [KeepTogether([P(f"Figura {CONT['fig']}", fig_num), P(titulo, fig_tit), img(ruta, ancho, alto),
                           P(f"<i>Nota.</i> {nota_txt}", nota)])]
+
+
+def figura_girada(ruta, titulo, nota_txt, alto=None):
+    """Diagramas muy anchos: van solos en una página horizontal para que se lean completos."""
+    CONT["fig"] += 1
+    ancho_h, alto_h = H - 2 * M, W - 2 * M - 3.2 * cm
+    return [NextPageTemplate("horizontal"), PageBreak(),
+            KeepTogether([P(f"Figura {CONT['fig']}", fig_num), P(titulo, fig_tit), img(ruta, ancho_h, alto_h),
+                          P(f"<i>Nota.</i> {nota_txt}", nota)]),
+            NextPageTemplate("normal"), PageBreak()]
 
 
 def figura2(r1, r2, e1, e2, titulo, nota_txt, alto=10.5 * cm):
@@ -147,23 +164,25 @@ def contenido():
             "proyecto</b>, las <b>evidencias</b> (capturas de pantalla del prototipo, del sistema en producción, de Jira "
             "y de la consola del servidor) y <b>qué decir en la presentación</b>. Cuando una evidencia todavía no existe, "
             "se indica qué captura falta y cómo obtenerla."),
-          P("Las capturas del servidor se tomaron el 05/12/2026 durante la instalación del respaldo semanal; se ocultaron "
-            "el nombre del servidor y los correos. Las capturas del sistema son las de los manuales de usuario v1.6.2 "
-            "(web) y v0.6.1 (app). Los prototipos son los del capítulo 9 del informe."),
+          P("Las capturas del servidor se tomaron el 05/12/2026 (instalación del respaldo semanal) y el 07/12/2026 "
+            "(despliegue de la v1.6.3); se ocultaron el nombre del servidor y los correos. Las capturas del sistema son las "
+            "de los manuales de usuario v1.6.2 (web) y v0.6.1 (app), más las tomadas en producción el 07/12/2026 (Jira, "
+            "PageSpeed, mediciones y GitHub). Los diagramas de arquitectura, navegación y entidad-relación se generaron el "
+            "07/12/2026 a partir del código desplegado. Los prototipos son los del capítulo 9 del informe."),
           P("Este documento complementa al informe principal (documento final del proyecto). Su contenido está pensado "
             "para integrarse más adelante en los capítulos correspondientes del informe (6, 9, 10, 12, 13 y 14).")]
     h += tabla("Los diez puntos del docente y dónde se responden", [
         ["N.º", "Punto del docente", "Estado de la evidencia"],
         ["1", "Versiones (primera vs actual), solicitud de servicio e historial de APIs", "Completa"],
         ["2", "Planificación (PMBOK): herramientas, versiones, roles, arquitectura e infraestructura", "Completa"],
-        ["3", "Gestión de riesgos: prototipo frente al sistema y riesgos de desarrollo y despliegue", "Completa (falta el mapa de navegación)"],
-        ["4", "SLA: optimización de imagen, velocidad de página, KPI y página responsiva", "Parcial (falta medir con Lighthouse)"],
+        ["3", "Gestión de riesgos: prototipo frente al sistema y riesgos de desarrollo y despliegue", "Completa (mapas de navegación y tabla prototipo vs sistema)"],
+        ["4", "SLA: optimización de imagen, velocidad de página, KPI y página responsiva", "Completa (PageSpeed 100, tiempos con sesión y peso de imágenes)"],
         ["5", "Integración con la base de datos", "Completa"],
         ["6", "Gestión de seguridad y límite de tiempo", "Completa"],
         ["7", "Servicio de despliegue", "Completa"],
-        ["8", "Gestión de solicitudes de servicio", "Completa (falta una SOL de punta a punta)"],
+        ["8", "Gestión de solicitudes de servicio", "Completa (SOL de punta a punta SOP-10; faltan capturas de la app 0.6.2)"],
         ["9", "Control de cambios: commits y RFC", "Completa"],
-        ["10", "Rendimiento y capacidad", "Parcial (falta la prueba de carga)"],
+        ["10", "Rendimiento y capacidad", "Parcial (prueba de carga lista para correr)"],
     ], [1.2 * cm, 10.0 * cm, ANCHO - 11.2 * cm])
     h += [PageBreak()]
 
@@ -180,14 +199,14 @@ def contenido():
             "Django, Supabase y Cloudinary, más simple de mantener para el fundo. Las pantallas también evolucionaron "
             "desde el prototipo de diseño hasta la versión en producción.")]
     h += tabla("Primera versión frente a la versión actual", [
-        ["Aspecto", "Primera versión (Deployment V1)", "Versión actual (web v1.6.2 · app 0.6.1)"],
+        ["Aspecto", "Primera versión (Deployment V1)", "Versión actual (web v1.6.3 · app 0.6.2)"],
         ["Servidor", "Spring Boot", "Django 5.2 + API /api/v1 con JWT"],
         ["Web", "Angular (pruebas locales)", "Django + HTMX + Leaflet, responsiva"],
         ["Base de datos", "PostgreSQL tradicional", "Supabase PostgreSQL 17.11 (41 tablas)"],
         ["Fotos", "Amazon S3", "Cloudinary (subida directa y miniaturas)"],
         ["IA", "RabbitMQ + microservicio", "Worker con cola en la base y YOLO26n (ONNX)"],
         ["Avisos", "WhatsApp (diseño)", "Telegram (SC-02)"],
-        ["App", "Compilación de desarrollo", "APK 0.6.1, trabajo sin internet, 3 celulares"],
+        ["App", "Compilación de desarrollo", "APK 0.6.2, trabajo sin internet, 3 celulares, pantalla Soporte"],
         ["Servidor en la nube", "VPS de prueba", "VPS con Docker, Traefik y HTTPS; respaldo semanal"],
     ], [3.2 * cm, 5.4 * cm, ANCHO - 8.6 * cm], "Fuente: capítulo 13 del informe, solicitudes de cambio (anexo 37) y "
                                                "REPORTE_AVANCE.md del repositorio web.")
@@ -219,7 +238,10 @@ def contenido():
         ["v1.6 / v1.6.1", "14/11", "Ayuda y manuales, auditoría, cabeceras de seguridad, aprobar cuentas"],
         ["v1.6.2", "19/11", "«Reportar un problema» (portal de soporte en Jira)"],
         ["Operación", "05/12", "Respaldo semanal y exportación de logs"],
-    ], [3.0 * cm, 2.6 * cm, ANCHO - 5.6 * cm], "La app pasó de 0.2.0 a 0.6.1 entre el 03/10 y el 29/10 (docs/CAMBIOS.md).")
+        ["v1.6.3", "07/12", "Enlace /soporte/ para la app; «Código de soporte» en errores y Auditoría (SC-11)"],
+        ["App 0.6.2", "07/12", "Pantalla Soporte: correo al portal, enlace al portal y código de soporte (SC-11)"],
+    ], [3.0 * cm, 2.6 * cm, ANCHO - 5.6 * cm], "La app pasó de 0.2.0 a 0.6.1 entre el 03/10 y el 29/10, y a 0.6.2 el 07/12 "
+        "(docs/CAMBIOS.md).")
     h += [P("1.2 Solicitud de servicio", h2),
           P("Los usuarios piden ayuda desde el portal de soporte (Jira Service Management): «INC» para reportar una falla "
             "y «SOL» para pedir un servicio (alta de cuenta, cambio de rol, catálogos, etc.). La web tiene el botón "
@@ -253,7 +275,7 @@ def contenido():
         ["Jira Service Management", "Soporte: INC, SOL y SLA", "Espacio SOP"],
         ["Docker y Traefik", "Ejecutar el sistema con HTTPS", "VPS Hostinger"],
         ["Supabase / Cloudinary", "Base de datos / fotos", "PostgreSQL 17.11 / plan Free"],
-        ["Expo EAS", "Compilar el APK", "Perfil piloto, app 0.6.1"],
+        ["Expo EAS", "Compilar el APK", "Perfil piloto, app 0.6.2"],
         ["Google Colab y Roboflow", "Entrenar la IA", "Modelo 2026.10-v2"],
         ["UptimeRobot / Telegram", "Monitoreo externo / avisos", "Cada 5 min / bot del sistema"],
     ], [4.6 * cm, 5.0 * cm, ANCHO - 9.6 * cm], "Cada versión queda en el mensaje del commit y en REPORTE_AVANCE.md "
@@ -266,8 +288,18 @@ def contenido():
     h += figura(INF % "17.jpeg", "Arquitectura física (planificada)", "Informe, 8.10. La infraestructura real se "
                 "muestra en el punto 7.", alto=10 * cm)
     h += figura(INF % "79.jpeg", "Burndown del sprint 4 (migración y despliegue)", "Anexo 60 (AS-12).", alto=8 * cm)
-    h += pendiente("diagrama de arquitectura actualizado al sistema real (Telegram, sin PostGIS ni FastAPI) y captura "
-                   "de los repositorios en GitHub con sus ramas y etiquetas de versión.")
+    h += [P("2.1 Arquitectura e infraestructura reales (diciembre 2026)", h2),
+          P("Los dos diagramas siguientes muestran el sistema tal como funciona hoy, no como se planificó. Frente a la "
+            "arquitectura planificada: el backend es un solo Django (SC-01) en lugar de varios servicios, la IA corre como "
+            "un proceso de fondo con YOLO en ONNX (sin FastAPI), no se usa PostGIS, los avisos salen por Telegram (SC-02) y "
+            "se agregó toda la capa de operación: Jira, respaldo semanal, monitor externo y control de versiones.")]
+    h += figura_girada(EV % "pf04_arquitectura_solucion", "Arquitectura de la solución: campo, servidor y servicios en la nube",
+                       "Elaborado a partir de la configuración real (deploy/docker-compose.yml, variables de entorno y "
+                       "código).")
+    h += figura_girada(EV % "pf04_infraestructura_operacion", "Infraestructura de operación: despliegue, respaldo, monitoreo y soporte",
+                       "Cada flecha es un mecanismo en funcionamiento y probado (ver puntos 7, 8 y 9).")
+    h += pendiente("captura de los repositorios en GitHub con sus etiquetas de versión (las crea el PM con los comandos "
+                   "del archivo 17 de la documentación).")
 
     # ---------------- 3
     h += [PageBreak(), P("3. Gestión de riesgos: prototipo y riesgos de desarrollo y despliegue", h1)]
@@ -305,7 +337,26 @@ def contenido():
         ["Baja precisión inicial de la IA", "Recall bajo del modelo provisional", "La IA solo sugiere; decide el especialista; modelo v3"],
         ["Romper la app al cambiar la API", "Riesgo", "No se quitan campos; los nuevos son opcionales"],
     ], [4.6 * cm, 4.6 * cm, ANCHO - 9.2 * cm])
-    h += pendiente("mapa de navegación (árbol de pantallas) de la web y de la app, y capturas del prototipo en Figma Make.")
+    h += [P("3.1 Mapa de navegación del sistema implementado", h2),
+          P("Los mapas muestran todas las pantallas y cómo se llega a cada una. En la web, cada pantalla exige un permiso "
+            "según el rol; en la app, las rutas se habilitan según el estado de la sesión, el rol y la función del celular.")]
+    h += figura(EV % "pf05_navegacion_web", "Mapa de navegación de la plataforma web v1.6.3",
+                "Generado a partir de web/urls.py y web/permissions.py.", alto=15 * cm)
+    h += figura(EV % "pf05_navegacion_app", "Mapa de navegación de la app móvil 0.6.2",
+                "Generado a partir de las rutas de Expo Router (carpeta app/) y sus guardas.", alto=15 * cm)
+    h += tabla("Prototipo frente a lo implementado", [
+        ["Pantalla del prototipo", "Pantalla implementada", "Qué cambió"],
+        ["Selección de rol", "Elegir función (app)", "Se elige la función del celular: Controlador, Cámara 1 o Cámara 2"],
+        ["Recorrido activo", "Pasada activa (app)", "Lateral A/B, segmentos fijos y repetición máx. 2 (SC-04, SC-05)"],
+        ["Sincronización", "Sincronizar (app)", "Sin internet en campo: se sincroniza al volver la señal, sin duplicar"],
+        ["Dashboard", "Panel del fundo (web)", "Indicadores y actividad en vivo"],
+        ["Revisión de detecciones", "Revisar un caso (web)", "Solo decide el especialista; la IA sugiere (SC-03)"],
+        ["Mapa operativo", "Mapa del fundo y plano (web)", "Capas por lote y edición de catálogos"],
+        ["Sesiones de captura", "Sesiones y detalle de foto (web)", "Miniatura en pantalla y original a pedido"],
+        ["Configuración de alertas", "Destinatarios de Telegram (web)", "Telegram en vez de WhatsApp (SC-02)"],
+        ["—", "Ubicar plaga · Papelera · Ayuda · Soporte · Prueba corta · Auditoría", "Agregadas durante el piloto (SC-09, SC-11)"],
+    ], [4.0 * cm, 5.0 * cm, ANCHO - 9.0 * cm])
+    h += pendiente("capturas del prototipo en Figma Make, si se quieren mostrar junto a las del informe.")
 
     # ---------------- 4
     h += [PageBreak(), P("4. Niveles de servicio (SLA): imagen, velocidad, KPI y página responsiva", h1)]
@@ -352,8 +403,21 @@ def contenido():
                  "Captura del 07/12/2026 en pagespeed.web.dev.", alto=11 * cm)
     h += figura(EVJ % "lighthouse_movil_metricas", "Tiempos de carga medidos en el celular simulado (4G lenta)",
                 "La página se ve en 1,0 s y queda completa en 1,3 s; no bloquea ni se mueve al cargar.", alto=11 * cm)
-    h += pendiente("medir también el panel, la bandeja y un caso con Lighthouse desde Chrome (F12 → Lighthouse) con "
-                   "sesión iniciada; y comparar el peso de la foto original frente a la miniatura.")
+    h += [P("4.2 Velocidad con sesión iniciada y optimización de imágenes", h2),
+          P("Las páginas con sesión no se pueden medir desde PageSpeed (exigen ingresar), así que se midieron desde el "
+            "navegador con sesión de administrador en producción: cinco lecturas de cada página. Todas responden muy por "
+            "debajo de la meta de 1,5 s (RNF-W01). La foto es lo que más pesa: por eso la web nunca muestra el original, sino una "
+            "versión reducida que genera Cloudinary según dónde se ve.")]
+    h += figura_girada(EV % "pf07_imagenes_y_tiempos", "Peso de las imágenes y tiempos de respuesta medidos el 07/12/2026",
+                       "Una bandeja con 25 casos descarga unos 0,8 MB de miniaturas; con las fotos originales serían unos "
+                       "47 MB.", alto=16 * cm)
+    h += tabla("KPI de velocidad e imagen (07/12/2026)", [
+        ["Indicador", "Valor medido", "Meta"],
+        ["Rendimiento PageSpeed (celular / computadora)", "100 / 100", "≥ 90"],
+        ["Respuesta del servidor, páginas con sesión (mediana)", "160 a 424 ms", "< 1,5 s (RNF-W01)"],
+        ["Peso de la miniatura frente al original", "32 KB frente a 1.899 KB (−98 %)", "Miniatura en listas"],
+        ["Peso del visor del caso frente al original", "539 KB frente a 1.899 KB (−72 %)", "Original solo a pedido"],
+    ], [7.0 * cm, 5.0 * cm, ANCHO - 12.0 * cm])
 
     # ---------------- 5
     h += [PageBreak(), P("5. Integración con la base de datos", h1)]
@@ -380,8 +444,17 @@ def contenido():
     h += figura(EV % "pc_copia_hash", "Copia del respaldo fuera del servidor, verificada con su huella (sha256)",
                 "La huella calculada en la computadora (8f8cbd9f…7b29cfb) es igual a la registrada en el servidor: la copia "
                 "llegó idéntica.", alto=4 * cm)
-    h += pendiente("diagrama entidad-relación generado del esquema real (el del informe tiene diferencias) y una "
-                   "demostración en vivo: crear un dato desde la web y verlo en la Auditoría.")
+    h += [P("5.1 Modelo entidad-relación del esquema real", h2),
+          P("El diagrama se generó leyendo los modelos de Django del código desplegado: 28 tablas del dominio agrupadas por "
+            "módulo, con sus llaves foráneas (la pata de gallo marca el lado «muchos»). Las 13 tablas restantes de las 41 son "
+            "internas de Django (sesiones, permisos, migraciones) y la tabla intermedia de destinatarios por lote. Para que "
+            "se lea, no se dibujan las referencias a «users» (se indican con «→ users») ni las copias de acceso rápido que "
+            "guarda review_cases (lote, hilera, segmento, sesión).")]
+    h += figura_girada(EV % "pf08_entidad_relacion", "Modelo entidad-relación del esquema real (28 tablas del dominio)",
+                       "Fuente: campo, cuentas, monitoreo, evidencias, ia, revision, notificaciones y auditoria (models.py).")
+    h += figura(EVJ % "web_auditoria_filtros", "Persistencia comprobada: cada acción queda guardada en la Auditoría",
+                "Registro de producción del 07/12/2026 (ingreso a la web); la tabla audit_events no admite cambios ni borrados.",
+                alto=10 * cm)
 
     # ---------------- 6
     h += [PageBreak(), P("6. Gestión de seguridad y límite de tiempo", h1)]
@@ -425,7 +498,7 @@ def contenido():
         ["Tema", "Detalle"],
         ["Nube", "VPS Hostinger (1 vCPU, 3,8 GB, Ubuntu 24.04) + Supabase PostgreSQL 17.11 (sa-east-1) + Cloudinary"],
         ["Contenedores", "Web (2 procesos × 4 hilos; 0,8 CPU / 700 MB) y worker de IA (0,7 CPU / 1,2 GB), detrás de Traefik con HTTPS"],
-        ["Versión", "Web v1.6.2 (servidor en el commit 9d59621), app 0.6.1, modelo de IA 2026.10-v2"],
+        ["Versión", "Web v1.6.3 (servidor en el commit e71122e, desplegado el 07/12), app 0.6.2, modelo de IA 2026.10-v2"],
         ["Variables de entorno", "DJANGO_SECRET_KEY, ALLOWED_HOSTS, DATABASE_URL, CLOUDINARY_URL, TELEGRAM_BOT_TOKEN, MODEL_PATH, SOPORTE_URL, LOG_SLOW_MS y otras; los valores están solo en el servidor"],
         ["Validaciones", "Antes de subir: check, migraciones y 309 pruebas. En el servidor: healthcheck cada 30 s, diagnóstico y /api/v1/health"],
         ["Bitácora", "BITACORA.md, REPORTE_AVANCE.md e historial de GitHub"],
@@ -437,6 +510,15 @@ def contenido():
                 "descriptivo (commit 9d59621).", alto=7 * cm)
     h += figura(EV % "vps_pull_logs", "En el servidor: git pull, exportación de logs y contenedores actualizados",
                 "Nombre del servidor ocultado.", alto=9 * cm)
+    h += [P("7.1 Despliegue más reciente: v1.6.3 (07/12/2026)", h2),
+          P("El ciclo completo se repitió con la v1.6.3: pruebas en la computadora (check, migraciones y 319 pruebas), "
+            "commit y envío a GitHub, actualización en el servidor con el diagnóstico automático (26 correctos, 0 errores) "
+            "y verificación en producción con curl. Durante la verificación apareció un detalle (la ruta /soporte/ "
+            "respondía 405 a las peticiones HEAD); se corrigió con una prueba nueva y se volvió a desplegar el mismo día.")]
+    h += figura(EV % "vps_v163_soporte_302", "Verificación en producción de la v1.6.3: diagnóstico y /soporte/ → 302 al portal",
+                "Nombre del servidor ocultado.", alto=10 * cm)
+    h += figura(EV % "pc_app_062_commit_push", "App 0.6.2: commit y envío a GitHub tras «npm run validate» (19 grupos, 168 pruebas)",
+                "Luego se compila el APK con Expo EAS (perfil piloto) y se instala en los tres celulares.", alto=9 * cm)
     h += tabla("Errores al desplegar y su solución", [
         ["Error", "Causa", "Solución"],
         ["Falla al construir los archivos estáticos", "Referencia rota en leaflet.js", "Se quitó la referencia"],
@@ -532,7 +614,7 @@ def contenido():
         ["SC-08", "Aprobar cuentas sin rol", "v1.6.1", "630e4c5", "En revisión"],
         ["SC-09", "Funciones del piloto", "v1.3–v1.6", "9ef42e5 · 97575dc", "En revisión"],
         ["SC-10", "Soporte en Jira, respaldo y logs", "v1.6.2 · 05/12", "630e4c5 · 59094b9 · 9d59621", "En revisión"],
-        ["SC-11", "Soporte desde la app y código de soporte", "v1.6.3 · app 0.6.2", "Al subir los cambios", "En revisión"],
+        ["SC-11", "Soporte desde la app y código de soporte", "v1.6.3 · app 0.6.2", "8ae7a7a · e71122e (web) · c50f4af (app)", "En revisión"],
     ], [1.6 * cm, 5.4 * cm, 3.0 * cm, 3.6 * cm, ANCHO - 13.6 * cm],
         "SC-06 y SC-07 son aclaraciones de documento, sin código. SC-10 y SC-11 se registraron el 07/12/2026 en los "
         "anexos 37 (formato de solicitud) y 42 (registro).")
@@ -586,10 +668,8 @@ def contenido():
     h += [PageBreak(), P("Resumen de evidencias pendientes", h1)]
     h += tabla("Capturas y pruebas que faltan para completar la presentación", [
         ["Punto", "Qué falta", "Cómo obtenerlo"],
-        ["2", "Arquitectura actualizada; GitHub con ramas y etiquetas", "Diagrama nuevo; crear etiquetas y capturar GitHub"],
-        ["3", "Mapa de navegación; prototipo en Figma", "Árbol de pantallas; exportar capturas de Figma Make"],
-        ["4", "Velocidad del panel, bandeja y caso; peso de imágenes", "Lighthouse en Chrome con sesión (el ingreso ya se midió)"],
-        ["5", "Diagrama E-R real; demostración de persistencia", "Generar desde el esquema; crear un dato y verlo en Auditoría"],
+        ["2", "Etiquetas de versión en GitHub", "Crear las etiquetas (archivo 17) y capturar GitHub"],
+        ["3", "Capturas del prototipo en Figma (opcional)", "Exportar desde Figma Make"],
         ["6", "Historial de contraseñas (si se pide)", "Programar en v1.6.4"],
         ["8", "Soporte en la app; cierre de SOP-10; prueba de R-10", "Instalar la app 0.6.2 y capturar; ver SOP-10 el 10/12; configurar el secreto de R-10"],
         ["9", "Formato de RFC; etiquetas de versión", "Captura del anexo 37 (SC-11); crear etiquetas en GitHub"],
@@ -601,6 +681,19 @@ def contenido():
 if __name__ == "__main__":
     doc = Doc(sys.argv[1])
     crudo = contenido()
+    # Dos páginas horizontales seguidas: quitar la vuelta a la vertical entre ambas (evita una página en blanco).
+    def _plantilla(f):
+        return getattr(f, "action", (None, None))[1] if isinstance(f, NextPageTemplate) else None
+    limpio, i = [], 0
+    while i < len(crudo):
+        if (i + 3 < len(crudo) and _plantilla(crudo[i]) == "normal" and isinstance(crudo[i + 1], PageBreak)
+                and _plantilla(crudo[i + 2]) == "horizontal" and isinstance(crudo[i + 3], PageBreak)):
+            limpio += [crudo[i + 2], crudo[i + 3]]
+            i += 4
+            continue
+        limpio.append(crudo[i])
+        i += 1
+    crudo = limpio
     historia = []
     for f in crudo:
         if isinstance(f, Paragraph) and f.style.name in ("h1", "h2"):

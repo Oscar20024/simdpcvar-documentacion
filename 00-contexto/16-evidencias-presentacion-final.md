@@ -8,7 +8,7 @@ Estado al **05/12/2026, 23:30 Lima**. Resuelve los pendientes «Hoy» de [`15-pr
 
 **Cómo explicarlo:** «La primera versión (Deployment V1) usaba una arquitectura más pesada que no cabía en el presupuesto ni en el tiempo del piloto. Con la SC-01 la simplificamos y desde ahí cada cambio quedó registrado en una versión, con su decisión de diseño (ADR) y su solicitud de cambio.»
 
-| Aspecto | Deployment V1 (cap. 13.5, antes del 22/09/2026) | Versión actual (web v1.6.2 · app 0.6.1) | Justificación |
+| Aspecto | Deployment V1 (cap. 13.5, antes del 22/09/2026) | Versión actual (web v1.6.3 · app 0.6.2) | Justificación |
 |---|---|---|---|
 | Backend | Spring Boot (API REST) | Django 5.2 + Django REST Framework (`/api/v1`, JWT) | SC-01 |
 | Web | Angular (pruebas locales) | Django Templates + HTMX + Leaflet (sin frameworks de JavaScript) | SC-01 |
@@ -16,7 +16,7 @@ Estado al **05/12/2026, 23:30 Lima**. Resuelve los pendientes «Hoy» de [`15-pr
 | Fotos | Amazon S3 | Cloudinary (subida directa desde el celular con ticket firmado; fotos privadas; miniaturas) | SC-01 |
 | Cola e IA | RabbitMQ + microservicio Python | Worker Django con cola en la tabla `ai_tasks` (`FOR UPDATE SKIP LOCKED`) y YOLO26n en ONNX | SC-01, SC-07 |
 | Avisos | WhatsApp Cloud API (diseño) | Telegram Bot API con foto, lugar y «Cómo llegar» | SC-02 |
-| App | Compilación de desarrollo de Expo | APK de Expo EAS 0.6.1 (offline con SQLite, 3 celulares: controlador y 2 cámaras) | SC-04, SC-05 |
+| App | Compilación de desarrollo de Expo | APK de Expo EAS 0.6.2 (offline con SQLite, 3 celulares: controlador y 2 cámaras; pantalla Soporte) | SC-04, SC-05 |
 | Despliegue | Docker en un VPS de prueba | VPS Hostinger con Docker Compose + Traefik (HTTPS Let's Encrypt), `git pull` + `actualizar.sh` | SC-07 |
 | Seguridad | JWT básico | Bloqueo de ingreso, sesiones de 8 h, JWT de 15 min con rotación, roles, celulares revocables, cabeceras de seguridad, auditoría de solo inserción (sección D) | v1.0–v1.6 |
 | Soporte | — | Jira Service Management: portal, INC y SOL, SLA, 8 reglas, monitor externo (UptimeRobot) | 14.7.10 |
@@ -35,6 +35,7 @@ Estado al **05/12/2026, 23:30 Lima**. Resuelve los pendientes «Hoy» de [`15-pr
 | v1.6 | 14/11 | Ayuda y manuales, auditoría con contexto, cabeceras de seguridad | ADR-W-013 |
 | v1.6.1 | 14/11 | Aprobar cuentas de la app sin rol | ADR-W-014 |
 | v1.6.2 | 19/11 | «Reportar un problema» → portal de Jira | — |
+| v1.6.3 | 07/12 | `/soporte/` para la app y «Código de soporte» en errores y Auditoría | SC-11 |
 | Operación | 05/12 | Respaldo semanal y exportación de logs | `deploy/respaldo/` |
 
 **App móvil** (fuente: `docs/CAMBIOS.md` del repo de la app): 0.2.0 → 0.4.0 (03–06/10, sincronización con Django y Cloudinary) → 0.4.1–0.4.6 (06–07/10, correcciones de campo: QR, cámara, 12 MP) → 0.5.0 (08/10, «Ubicar plaga») → 0.5.1 (09/10) → 0.6.0 (20/10, segmentos fijos) → **0.6.1** (29/10, límite de repeticiones).
@@ -65,9 +66,11 @@ Estado al **05/12/2026, 23:30 Lima**. Resuelve los pendientes «Hoy» de [`15-pr
 cd C:\Users\lenovo\Videos\agricola-riachuelo-platform
 git tag -a v1.6.2 630e4c5 -m "v1.6.2: Reportar un problema"
 git tag -a v1.6.2-op1 9d59621 -m "Respaldo semanal y logs (operación 05/12)"
+git tag -a v1.6.3 e71122e -m "v1.6.3: /soporte/ y código de soporte (SC-11)"
 git push origin --tags
 cd C:\Users\lenovo\Documents\riachuelo-mobile
 git tag -a app-0.6.1 7a95da6 -m "App 0.6.1: límite de repeticiones"
+git tag -a app-0.6.2 c50f4af -m "App 0.6.2: pantalla Soporte (SC-11)"
 git push origin --tags
 ```
 
@@ -91,7 +94,7 @@ git push origin --tags
 | SC-08 | Aprobar cuentas de la app sin elegir rol | ADR-W-014 | v1.6.1 | `630e4c5` (19/11) | CP-W35, W36, A21 | Pendiente de revisión |
 | SC-09 | Funciones agregadas en el piloto (Ubicar plaga, segmentos, papelera, ayuda) | ADR-W-007/010/012/013 | v1.3–v1.6 | `9ef42e5` · `97575dc` (14/11) | — | Pendiente de revisión |
 | SC-10 | Operación del servicio: soporte en Jira, respaldo semanal, logs, enlace «Reportar un problema» | — | v1.6.2 · operación 05/12 | `630e4c5` · `59094b9` · `9d59621` | CP-W68, CP-J01/J03/J05 | Registrada 07/12 · pendiente de revisión |
-| SC-11 | Soporte desde la app (pantalla «Soporte», correo al portal) y «Código de soporte» en la web | ADR-W-015 · app ADR 0013 | v1.6.3 · app 0.6.2 | *por confirmar al hacer commit* | CP-A (por definir) | Registrada 07/12 · pendiente de revisión |
+| SC-11 | Soporte desde la app (pantalla «Soporte», correo al portal) y «Código de soporte» en la web | ADR-W-015 · app ADR 0013 | v1.6.3 · app 0.6.2 | `8ae7a7a` · `e71122e` (web) · `c50f4af` (app) | CP-A (por definir) | Registrada 07/12 · pendiente de revisión |
 
 \* Commit asignado por fecha y descripción; confirmar con `git log --oneline` en la PC. Lo mismo para las versiones cuyo commit no figura en el historial reciente (v1.3, v1.4): `git log --oneline --grep "v1.3"`.
 
@@ -137,7 +140,7 @@ git push origin --tags
 |---|---|---|
 | Nube | VPS Hostinger KVM 1 (1 vCPU, 3,8 GB, Ubuntu 24.04), compartido; Supabase PostgreSQL 17.11 (sa-east-1); Cloudinary; Telegram; dominio `monitoreo.agricolariachuelo.org` | `12-…` §1–§5 |
 | Componentes | `riachuelo-web-1` (gunicorn: 2 procesos × 4 hilos, tope 0,8 CPU / 700 MB) y `riachuelo-worker-1` (IA, tope 0,7 CPU / 1,2 GB) detrás de Traefik | `deploy/docker-compose.yml` |
-| Versión en producción | Web v1.6.2 (VPS en `9d59621`), app 0.6.1, modelo de IA 2026.10-v2 | `08-…` |
+| Versión en producción | Web v1.6.3 (VPS en `e71122e`, 07/12), app 0.6.2 (en instalación), modelo de IA 2026.10-v2 | `08-…` |
 | Variables de entorno | `APP_ENV`, `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `PUBLIC_BASE_URL`, `SOPORTE_URL`, `DATABASE_URL`, `DB_SSLMODE`, `CLOUDINARY_URL`, `IA_DETECTOR`, `MODEL_PATH`, `TELEGRAM_BOT_TOKEN`, `PAPELERA_DIAS`, `LOG_LEVEL`, `LOG_SLOW_MS`, `RESPALDO_*` (solo nombres; los valores viven en `.env.piloto` del VPS, fuera de git) | `deploy/env.piloto.plantilla` |
 | Proceso | PC: 3 validaciones de Django + commit + push → VPS: `git pull && bash deploy/actualizar.sh` (exporta logs, construye, migra, espera *healthy*, ejecuta `diagnostico`) | `12-…` §6 |
 | Validaciones | `manage.py check`, `makemigrations --check`, `manage.py test` (309 pruebas) antes de subir; *healthcheck* cada 30 s; `/api/v1/health`; UptimeRobot | W-24, manual §16 |

@@ -6,6 +6,53 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 08/12/2026 (13:35 Lima) — Diapositivas de la exposición: correcciones del propietario
+
+- Diapositivas en Claude (artefacto «Monitoreo y detección de plagas en vid · Agrícola Riachuelo», 34 diapositivas).
+- Se quitaron: línea SIMDPCVAR con versiones, «semana 17/18», «exposición final», «Ica, diciembre de 2026» y las
+  etiquetas de versión en rótulos; los códigos de los integrantes quedan en blanco entre corchetes.
+- Se agregó texto de apoyo en las diapositivas que solo tenían imagen (organigrama y cronograma se dividieron en dos).
+- Diseño con animaciones de entrada, números que cuentan, barra lateral dorada y transiciones entre puntos.
+- Los criterios quedaron guardados en `00-contexto/19-criterios-de-las-diapositivas.md` (índice en `AGENTS.md`).
+
+## 08/12/2026 (12:55 Lima) — Documento final para el docente (semana 17)
+
+**Quién:** Claude, a pedido del propietario («formato simple, sin colores, detallado, no tan técnico, conciso»).
+
+- **Nuevo** `07-respuesta-docente-semana-17/respuesta-docente-semana-17.pdf` (40 págs.): portada, índice, introducción con resumen de resultados por punto, los 10 puntos con «Lo solicitado», «Resultado» y evidencias, y «Estado de cierre» (4 acciones en curso: APK 0.6.2 en los celulares, R-10 en el VPS, prueba de carga y etiquetas/acta). Sin guion de exposición, comandos ni avisos internos. Generador: `generar_resultados_semana_17.py`.
+- La versión anterior (con «qué decir» y pendientes) queda como `guia-de-exposicion-semana-17.pdf` (62 págs.).
+- Gráfico `pf07_imagenes_y_tiempos.png` con la meta oficial de velocidad (1,5 s, RNF-W01) en vez de 0,8 s (la de la prueba de carga).
+- Revisión de estado: web `406883d` (manual de la app subido); sin etiquetas; sin tickets nuevos en Jira (R-10 y app 0.6.2 aún sin probar); la sesión de la web del navegador de Claude venció (no se verificó la lista de celulares).
+
+---
+
+## 08/12/2026 (00:50 Lima) — Pulido final: manual de la app, versiones al día y guion de la demostración
+
+**Quién:** Claude, a pedido del propietario («continúa con lo pendiente y pule lo que falta»).
+
+- **Revisión de estado:** docs subidas hasta `01bd90c`; web `8e7e69a`; app `c50f4af`; sin etiquetas en git todavía; en la web los celulares siguen en 0.6.1 (APK 0.6.2 aún no instalado); Jira sin tickets nuevos (R-10 aún sin conectar al VPS).
+- **Manual de la app (repo web):** `web/manuales/Manual_de_usuario_App_Movil.pdf` con el recuadro «Pedir soporte desde la app · nuevo · versión 0.6.2» en la pág. 35 (cap. 19); script `docs/fuente_documentacion/manual_app_062.py` + `caja_soporte_062.html`; entrada en `REPORTE_AVANCE.md`. **Falta subir y desplegar** (`17-…` paso 1b).
+- **Versiones al día** en `README.md`, `08-…`, `13-…` §2 y `16-…` (web v1.6.3 desplegada, app 0.6.2 en GitHub, celulares en 0.6.1 hasta instalar; comandos de etiquetas con v1.6.3 y app-0.6.2; SC-11 con sus commits).
+- **Documento semana 17 (62 págs.):** versiones actualizadas (v1.6.3 · 0.6.2) en las tablas, nueva sección 7.1 «Despliegue más reciente: v1.6.3» con las capturas del VPS y del commit de la app, SC-11 con commits.
+- **Nuevo** `00-contexto/18-guion-de-demostracion.md`: recorrido en vivo de 15–20 min por los 10 puntos (qué abrir, qué mostrar, qué decir) y preguntas probables.
+- **Observación:** la lista de Celulares de la web acumula instalaciones antiguas habilitadas (cada reinstalación crea un equipo nuevo). Revocar es irreversible: decidir después del piloto, no antes de la presentación.
+
+---
+
+## 07/12/2026 (21:40 Lima) — Diagramas, mediciones y pasos pendientes del propietario
+
+**Quién:** Claude, a pedido del propietario («avanza todo lo que puedas sin mí»).
+
+- **Pasos pendientes del propietario** guardados en orden y con comandos: [`00-contexto/17-pasos-pendientes-del-propietario.md`](00-contexto/17-pasos-pendientes-del-propietario.md) (docs, APK, **R-10 en §3**, etiquetas, k6, monitor, falla en campo, SOP-10). Enlazado desde `13-…`, `README.md` y `AGENTS.md`.
+- **PF-04:** `07-…/diagramas/pf04_arquitectura_solucion.png` y `pf04_infraestructura_operacion.png` (Graphviz, fuentes en `diagramas/fuentes/`).
+- **PF-05:** `pf05_navegacion_web.png` (desde `web/urls.py` y `web/permissions.py`) y `pf05_navegacion_app.png` (rutas de `app/`), más tabla «prototipo vs implementado».
+- **PF-07:** medido en producción con sesión de administrador: panel 192 ms, bandeja 327 ms, caso 424 ms, mapa 160 ms, sesiones 269 ms, reportes 160 ms (mediana de 5). Foto: original 2448×3264 = 1.899 KB; visor 1600 px = 539 KB; miniatura 400 px = 32 KB. Gráfico `pf07_imagenes_y_tiempos.png`.
+- **PF-08:** `pf08_entidad_relacion.png`, 28 tablas del dominio leídas de los `models.py` (las otras 13 de las 41 son internas de Django). El conector de Supabase de esta sesión no tiene el proyecto del piloto, por eso se generó desde el código desplegado.
+- **Documento semana 17 regenerado: 61 páginas**; los diagramas anchos van en páginas horizontales. Nuevas secciones 2.1, 3.1, 4.2 y 5.1; tabla de estado de los 10 puntos actualizada.
+- **Siguiente:** propietario → `17-…` en orden. Claude → integrar las capturas que lleguen (APK, R-10, k6).
+
+---
+
 ## 07/12/2026 (21:15 Lima) — Pruebas de la web en Windows corregidas y subidas
 
 - `python manage.py test` en la PC: primero 319 pruebas con 1 falla y 1 error, ninguno de v1.6.3 (dos pruebas antiguas no portables a Windows: `/dev/null` y `catalogVersion` en el mismo milisegundo). Corregidas solo las pruebas; el propietario confirmó que pasaron y subió el commit `8e7e69a` a `prueba2` (ya en GitHub). Sin despliegue: el código del VPS no cambia.

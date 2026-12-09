@@ -1,17 +1,17 @@
 # Estado actual, versiones y pendientes
 
-Corte de este repositorio: **05/12/2026, 04:45 Lima** (a las 04:38 se **instaló el respaldo semanal en el VPS** y se aprobó CP-W68; el VPS quedó en `9d59621`. Antes, el 05/12 se aplicó y probó el núcleo mínimo del soporte en Jira, se subió el respaldo automático al repo web (`59094b9`) y se hizo el manual PDF de Jira. **La lista única de pendientes vigentes está en [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) §3**; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
+Corte de este repositorio: **08/12/2026, 00:45 Lima** (07/12: web **v1.6.3** desplegada y app **0.6.2** en GitHub, SC-11; Jira: `support@` → INC, regla R-10 y SOL de punta a punta SOP-10; diagramas y mediciones para la presentación en `07-respuesta-docente-semana-17/`; pasos del propietario en [`17-pasos-pendientes-del-propietario.md`](17-pasos-pendientes-del-propietario.md)). Corte anterior: **05/12/2026, 04:45 Lima** (a las 04:38 se **instaló el respaldo semanal en el VPS** y se aprobó CP-W68; el VPS quedó en `9d59621`. Antes, el 05/12 se aplicó y probó el núcleo mínimo del soporte en Jira, se subió el respaldo automático al repo web (`59094b9`) y se hizo el manual PDF de Jira. **La lista única de pendientes vigentes está en [`13-como-continuar-el-trabajo.md`](13-como-continuar-el-trabajo.md) §3**; bitácora en [`../BITACORA.md`](../BITACORA.md). Estado del sistema al 19/11/2026; el 27/11 se actualizó el informe a la versión de 353 págs. y se transcribieron todas las figuras; el 27–28/11 se prepararon los manuales v1.6.2 y el entregable de auditoría; el 04/12 se agregaron la base de datos, el VPS y la guía de traspaso).
 
 ## Qué está ejecutándose ahora
 
 | Pieza | Dónde | Versión / estado |
 |---|---|---|
-| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). **v1.6.2** desplegada; el VPS está en `9d59621` (05/12 04:40: `git pull` + `actualizar.sh`, llegan los manuales v1.6.2). Respaldo semanal **instalado** (timer `riachuelo-respaldo`, domingo 03:30 Lima) |
+| Web + API `/api/v1` | VPS Hostinger (Docker: contenedores `web` y `worker`, Traefik con HTTPS) en <https://monitoreo.agricolariachuelo.org> | En marcha (`/api/v1/health` → UP). **v1.6.3** desplegada el 07/12 (VPS en `e71122e`; antes **v1.6.2** en `9d59621` (05/12 04:40: `git pull` + `actualizar.sh`, llegan los manuales v1.6.2). Respaldo semanal **instalado** (timer `riachuelo-respaldo`, domingo 03:30 Lima) |
 | Worker de IA | Mismo VPS, contenedor `worker` | Modelo **2026.10-v2** (provisional) con triage 2 cajas ≥ 0,70 o 3 ≥ 0,50 |
 | Base de datos | Supabase PostgreSQL (proyecto del piloto, plan Free) | En uso; solo Django se conecta |
 | Fotos | Cloudinary (plan Free, fotos privadas) | En uso |
 | Avisos | Telegram Bot API | En uso (WhatsApp retirado) |
-| App móvil | APK en los 3 celulares Android del piloto | **0.6.1** |
+| App móvil | APK en los 3 celulares Android del piloto | **0.6.1** instalada; **0.6.2** compilándose el 07/12 (instalar en los 3, RN-17) |
 | Monitoreo externo | UptimeRobot, cada 5 min a `/api/v1/health` | Activo; alertas por correo |
 | Mesa de servicio | Jira Service Management Free, espacio SOP, portal «Soporte SIMDPCVAR · Agrícola Riachuelo» | Activo: 3 SLA con calendario «Horario piloto Riachuelo», INC y SOL-01…08, 6 resoluciones, formulario INC con impacto y urgencia, estado «Esperando por el cliente», **8 reglas** (R-01 ×4, R-04, R-05 y 2 del monitor), 5 colas en español, 3 agentes. Detalle: `14-…` «Estado de implementación» y `03-manuales/manual-configuracion-jira-soporte.pdf` |
 | Gestión ágil | Jira Software, tablero SCRUM | Activo; algunas historias desactualizadas (WhatsApp) |
@@ -21,12 +21,12 @@ Corte de este repositorio: **05/12/2026, 04:45 Lima** (a las 04:38 se **instaló
 
 | Componente | Versión | Notas |
 |---|---|---|
-| Plataforma web + API | **v1.6.2** en código (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`) y **desplegada** (verificado el 05/12). El 05/12 se subieron `59094b9` (respaldo semanal, logs y manuales v1.6.2) y `9d59621` (corrección `--since 168h` en la exportación de logs); sin cambios de Python. **Ambos en el VPS** desde el 05/12 04:42 |
-| App móvil | **0.6.1** | Último commit en GitHub: `7a95da6` (30/10/2026). CFG-11; SQLite con migraciones 001–005. Sin cambios por v1.6.2 |
+| Plataforma web + API | **v1.6.3** en código y desplegada (07/12/2026, `8ae7a7a` · `e71122e`; pruebas portables a Windows `8e7e69a`): `/soporte/` para la app y «Código de soporte» en errores y Auditoría (SC-11, ADR-W-015). Antes: **v1.6.2** (19/11/2026) | v1.6.1 (14/11): aprobar cuentas de la app sin rol (SC-08), manuales con cuentas de prueba. v1.6.2 (19/11): botón «Reportar un problema» al portal de Jira en Ayuda y pie de página (`SOPORTE_URL`). 309 pruebas OK. Subida a GitHub (`630e4c5`) y **desplegada** (verificado el 05/12). El 05/12 se subieron `59094b9` (respaldo semanal, logs y manuales v1.6.2) y `9d59621` (corrección `--since 168h` en la exportación de logs); sin cambios de Python. **Ambos en el VPS** desde el 05/12 04:42 |
+| App móvil | **0.6.2** en GitHub (`c50f4af`, 07/12/2026): pantalla Soporte (SC-11, ADR 0013); `npm run validate` 19 grupos / 168 pruebas OK. **0.6.1** (`7a95da6`, 30/10/2026) sigue en los celulares hasta instalar el APK. | CFG-11; SQLite con migraciones 001–005. Sin cambios por v1.6.2 |
 | Modelo IA | **2026.10-v2** (provisional) | Activo desde el 21/10/2026 |
 | Informe principal | Noviembre 2026 | 353 págs. (PDF); incluye 14.7.10 (Jira) y SC-02 a SC-09, Esri + OpenStreetMap, «soporte» en vez de «prototipo vestible», cámaras A/B y Telegram en RF10. Aún no menciona UptimeRobot ni las reglas automáticas |
 | Doc. del sistema | v1.6.1 | Con cuentas de prueba |
-| Manuales de usuario | **v1.6.2** (28/11/2026) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
+| Manuales de usuario | **v1.6.2** (28/11/2026); el 08/12 el manual de la app agrega el recuadro «Pedir soporte desde la app (0.6.2)» en la pág. 35 (repo web, falta desplegar) | Página 3 nueva con enlace de ingreso, cuentas y descarga del APK (Expo) con QR; web 44 págs. y app 36 págs. Ver `10-entregable-de-auditoria-y-manuales-v1-6-2.md` |
 | Entregable integrador (auditoría) | 28/11/2026 | Excel del curso con 116 casos de prueba (112 aprobados, 4 pendientes: CP-W68, CP-A12, CP-H01, CP-IA01), RF/RNF/HU/RN, control de cambios y trazabilidad. Texto en `02-…/entregable-integrador-casos-de-prueba.md` |
 
 ## Cambios del 05/12/2026, 04:34–04:45 (respaldo instalado en el VPS, CP-W68 aprobado)

@@ -26,9 +26,9 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 
 | Tema | Estado |
 |---|---|
-| Web en producción | **v1.6.2**; el VPS está en `9d59621` (05/12 04:40: `git pull` + `actualizar.sh`, manuales v1.6.2 publicados). Health: `/api/v1/health` → UP |
-| Repo web (GitHub, `prueba2`) | **Al día y subido:** `9d59621` «Respaldo: exportar logs con --since 168h…» (05/12), sobre `59094b9` (respaldo semanal y manuales v1.6.2). Copia local, GitHub y VPS en el mismo commit |
-| App | **0.6.1** (`7a95da6`, 30/10/2026) en GitHub; copia local limpia. Es la versión instalada en los 3 celulares |
+| Web en producción | **v1.6.3** (07/12, VPS en `e71122e`): `/soporte/` → 302 al portal (GET y HEAD), «Código de soporte» en errores. Health: `/api/v1/health` → UP. El manual de la app con «Pedir soporte» (08/12) se publica con el próximo `git pull` + `actualizar.sh` |
+| Repo web (GitHub, `prueba2`) | `8e7e69a` (07/12, pruebas portables a Windows) sobre `e71122e` y `8ae7a7a` (v1.6.3). Pendiente de subir: manual de la app con «Pedir soporte» y su script (08/12) |
+| App | **0.6.2** en GitHub (`c50f4af`, 07/12); el APK se está compilando. Los 3 celulares siguen en **0.6.1** hasta instalarlo (ver `17-…` §2) |
 | Modelo IA | **2026.10-v2** provisional, activo desde el 21/10/2026; recall bajo (≈ 11 % por caja). El v3 espera 150–200 fotos propias |
 | Respaldo semanal y logs | **Instalado en el VPS el 05/12 04:38** (timer `riachuelo-respaldo`, domingo 03:30 Lima; primer respaldo 399 KB, 41 tablas). **CP-W68 aprobado** (restauración aislada 41/41 tablas, 0 errores, 22 s). Logs exportados en `/srv/riachuelo/logs/` (corrección `--since 168h`). Primera copia fuera del VPS en la PC (05/12, P-09). Faltan: aviso por Telegram (P-21) y aviso a Jira (P-12) |
 | Jira (mesa de servicio, espacio SOP) | **Núcleo mínimo aplicado y probado el 05/12**: 6 resoluciones; formulario INC con Componente, Impacto, Urgencia, Fecha y hora y Código de soporte (opcionales); nombres de estado para el cliente; flujo con «Esperando por el cliente» (131/141); SLA de restablecimiento con pausas; reglas R-01 (×4), R-04, R-05 + 2 del monitor = 8 activas; 5 colas en español. Evidencia: SOP-9. Detalle e ID: `14-…` «Estado de implementación». **Manual con capturas:** [`../03-manuales/manual-configuracion-jira-soporte.pdf`](../03-manuales/manual-configuracion-jira-soporte.pdf) (dónde, cómo y por qué) |
@@ -43,6 +43,8 @@ La historia detallada de cada sesión está en [`../BITACORA.md`](../BITACORA.md
 **Quién:** «Propietario» = Oscar (Project Manager), que tiene las cuentas. Una IA prepara, revisa y documenta; no hace push, no entra al VPS, no escribe contraseñas y no envía mensajes a usuarios sin permiso expreso.
 
 ### 3.1 Inmediatos (hoy y esta semana)
+
+**Paso a paso del propietario, en orden y con comandos:** [`17-pasos-pendientes-del-propietario.md`](17-pasos-pendientes-del-propietario.md) (R-10 en §3).
 
 | # | Pendiente | Quién | Cómo / dónde | Cierra |
 |---|---|---|---|---|
@@ -68,11 +70,11 @@ Detalle de cada punto, evidencia y esfuerzo en [`15-presentacion-final-pedidos-d
 | ~~PF-01~~ | **Hecho (05/12):** pasos 17.7 y 17.8 del manual de Jira; catálogo de 19 servicios en `16-…` §G | — |
 | ~~PF-02~~ | **Hecho (05/12):** `16-…` §A | — |
 | PF-03 | **Tabla hecha (05/12, `16-…` §B).** Falta que el PM cree las etiquetas de versión en git (comandos en §B) | Hoy (PM) |
-| PF-04 | Diagrama de arquitectura e infraestructura actualizado al sistema real | Corto |
-| PF-05 | Mapa de navegación (web y app) y tabla «prototipo vs implementado» | Corto |
+| ~~PF-04~~ | **Hecho (07/12):** diagramas «Arquitectura de la solución» e «Infraestructura de operación» del sistema real (`07-…/diagramas/pf04_*.png`, fuentes `.dot`) | — |
+| ~~PF-05~~ | **Hecho (07/12):** mapas de navegación web v1.6.3 y app 0.6.2 (`07-…/diagramas/pf05_*.png`) y tabla prototipo vs implementado (documento semana 17, punto 3.1). Opcional: capturas de Figma Make | — |
 | ~~PF-06~~ | **Hecho (05/12):** RD-01…RD-12 en `16-…` §F | — |
-| ~~PF-07~~ | **Hecho en parte (07/12):** PageSpeed del ingreso: celular 100/100/100/91, computadora 100/100/96/90 (capturas en `07-…/capturas/lighthouse_*`). Falta: panel, bandeja y caso con sesión (Chrome F12 → Lighthouse) y peso de foto vs miniatura | Corto |
-| PF-08 | Diagrama entidad-relación generado del esquema real + demostración de persistencia | Corto |
+| ~~PF-07~~ | **Hecho (07/12):** PageSpeed del ingreso (celular 100/100/100/91; computadora 100/100/96/90) + páginas con sesión 160–424 ms (mediana de 5) + foto original 1.899 KB vs visor 539 KB (−72 %) vs miniatura 32 KB (−98 %) (`07-…/diagramas/pf07_imagenes_y_tiempos.png`) | — |
+| ~~PF-08~~ | **Hecho (07/12):** diagrama entidad-relación de las 28 tablas del dominio generado desde los modelos (`07-…/diagramas/pf08_entidad_relacion.png`, `fuentes/generar_er.py`) + persistencia (Auditoría y prueba de restauración CP-W68) | — |
 | PF-09 | «Historial de credenciales»: evidencia hoy (Auditoría, `password_reset_requests`); si se pide no reutilizar contraseñas, código v1.6.3 | Hoy / Corto |
 | PF-10 | Prueba de carga: **script listo (07/12)** en `07-…/prueba-de-carga/k6_carga.js` (hasta 20 usuarios, 3 min, solo páginas públicas). Falta correrla fuera del horario de campo y capturar el resumen y `docker stats` | Hoy (PM) |
 | ~~PF-11~~ | **Hecho (07/12):** SOP-10 de punta a punta (portal → En curso con respuesta al cliente → Resuelta), capturas `07-…/capturas/jira_sol_*`. Falta solo ver el cierre automático de R-05 (10/12) | — |

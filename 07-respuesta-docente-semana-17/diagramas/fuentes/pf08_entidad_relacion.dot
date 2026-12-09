@@ -1,0 +1,81 @@
+digraph ER {
+graph [rankdir=LR, fontname="Liberation Sans", fontsize=24, labelloc=t, label="Modelo entidad-relación del esquema real (28 tablas del dominio · Django 5.2 sobre Supabase PostgreSQL 17)\nPata de gallo = lado «muchos». «→ users (n)»: n referencias a la tabla de usuarios (no se dibujan para que se lea)\n ", nodesep=0.25, ranksep=0.9, pad=0.3, splines=true, concentrate=false];
+node [fontname="Liberation Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", margin="0.15,0.08"];
+edge [fontname="Liberation Sans", fontsize=10, color="#666666", arrowhead=none, arrowtail=crow, dir=back, penwidth=1.0];
+subgraph cluster_cuentas { label="Cuentas y seguridad"; style="rounded,filled"; fillcolor="#fff7e6"; color="#c58a1b"; fontsize=16; labeljust=l;
+  "users" [label="users\n14 campos", penwidth=2.2];
+  "user_roles" [label="user_roles\n3 campos\n→ users (1)", penwidth=1.2];
+  "devices" [label="devices\n10 campos\n→ users (2)", penwidth=1.2];
+  "password_reset_requests" [label="password_reset_requests\n6 campos\n→ users (2)", penwidth=1.2];
+}
+subgraph cluster_auditoria { label="Auditoría"; style="rounded,filled"; fillcolor="#f2f2f2"; color="#777777"; fontsize=16; labeljust=l;
+  "audit_events" [label="audit_events\n8 campos\n→ users (1)", penwidth=1.2];
+}
+subgraph cluster_campo { label="Catálogos del fundo"; style="rounded,filled"; fillcolor="#eef6ec"; color="#6a9a5b"; fontsize=16; labeljust=l;
+  "field_lots" [label="field_lots\n5 campos", penwidth=1.2];
+  "field_rows" [label="field_rows\n6 campos", penwidth=1.2];
+  "field_segments" [label="field_segments\n7 campos", penwidth=1.2];
+  "markers" [label="markers\n9 campos", penwidth=1.2];
+  "points_of_interest" [label="points_of_interest\n8 campos\n→ users (1)", penwidth=1.2];
+  "quality_profiles" [label="quality_profiles\n3 campos", penwidth=1.2];
+}
+subgraph cluster_monitoreo { label="Monitoreo en campo"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#4a74b0"; fontsize=16; labeljust=l;
+  "monitoring_sessions" [label="monitoring_sessions\n14 campos\n→ users (1)", penwidth=2.2];
+  "session_devices" [label="session_devices\n10 campos\n→ users (1)", penwidth=1.2];
+  "monitoring_passes" [label="monitoring_passes\n17 campos", penwidth=1.2];
+  "marker_changes" [label="marker_changes\n9 campos", penwidth=1.2];
+  "capture_sequences" [label="capture_sequences\n18 campos", penwidth=1.2];
+  "incidents" [label="incidents\n12 campos", penwidth=1.2];
+}
+subgraph cluster_evidencias { label="Fotos (evidencias)"; style="rounded,filled"; fillcolor="#e8f6f7"; color="#3c8f96"; fontsize=16; labeljust=l;
+  "captures" [label="captures\n28 campos\n→ users (3)", penwidth=2.2];
+  "quality_results" [label="quality_results\n6 campos", penwidth=1.2];
+  "deleted_captures" [label="deleted_captures\n8 campos\n→ users (1)", penwidth=1.2];
+  "deleted_sessions" [label="deleted_sessions\n3 campos\n→ users (1)", penwidth=1.2];
+}
+subgraph cluster_ia { label="Inteligencia artificial"; style="rounded,filled"; fillcolor="#f6f0fb"; color="#7b5aa6"; fontsize=16; labeljust=l;
+  "model_configs" [label="model_configs\n17 campos", penwidth=1.2];
+  "ai_tasks" [label="ai_tasks\n17 campos", penwidth=1.2];
+  "detections" [label="detections\n8 campos", penwidth=1.2];
+}
+subgraph cluster_revision { label="Revisión humana"; style="rounded,filled"; fillcolor="#fdf0ee"; color="#b0584a"; fontsize=16; labeljust=l;
+  "review_cases" [label="review_cases\n24 campos\n→ users (1)", penwidth=2.2];
+  "human_reviews" [label="human_reviews\n12 campos\n→ users (1)", penwidth=1.2];
+}
+subgraph cluster_notificaciones { label="Avisos por Telegram"; style="rounded,filled"; fillcolor="#fbf6e3"; color="#a08a2a"; fontsize=16; labeljust=l;
+  "notification_recipients" [label="notification_recipients\n9 campos\n→ users (1)", penwidth=1.2];
+  "notifications" [label="notifications\n18 campos", penwidth=1.2];
+}
+"field_lots" -> "field_rows" [label="lot"];
+"field_rows" -> "field_segments" [label="row"];
+"field_rows" -> "markers" [label="row"];
+"field_segments" -> "markers" [label="segment"];
+"devices" -> "monitoring_sessions" [label="controller_device"];
+"monitoring_sessions" -> "session_devices" [label="session"];
+"devices" -> "session_devices" [label="device"];
+"monitoring_sessions" -> "monitoring_passes" [label="session"];
+"field_rows" -> "monitoring_passes" [label="row"];
+"markers" -> "monitoring_passes" [label="start_marker"];
+"markers" -> "monitoring_passes" [label="end_marker"];
+"monitoring_passes" -> "marker_changes" [label="monitoring_pass"];
+"markers" -> "marker_changes" [label="marker"];
+"monitoring_passes" -> "capture_sequences" [label="monitoring_pass"];
+"field_segments" -> "capture_sequences" [label="segment"];
+"markers" -> "capture_sequences" [label="marker"];
+"capture_sequences" -> "incidents" [label="sequence"];
+"capture_sequences" -> "captures" [label="sequence"];
+"devices" -> "captures" [label="device"];
+"captures" -> "captures" [label="replaces_capture"];
+"captures" -> "quality_results" [label="capture"];
+"captures" -> "ai_tasks" [label="capture"];
+"model_configs" -> "ai_tasks" [label="model_config"];
+"ai_tasks" -> "detections" [label="task"];
+"captures" -> "review_cases" [label="capture"];
+"ai_tasks" -> "review_cases" [label="ai_task"];
+"review_cases" -> "human_reviews" [label="case"];
+"human_reviews" -> "human_reviews" [label="supersedes"];
+"field_lots" -> "notification_recipients" [label="lots (M:N)"];
+"review_cases" -> "notifications" [label="case"];
+"human_reviews" -> "notifications" [label="review"];
+"notification_recipients" -> "notifications" [label="recipient"];
+}

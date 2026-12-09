@@ -50,6 +50,9 @@ Orden mínimo para cualquier tarea:
 | Presentación final: los 10 puntos que pidió el docente, evidencia y plan (PF-01…PF-11) | `00-contexto/15-presentacion-final-pedidos-del-docente.md` |
 | Respuesta al docente (semana 17): documento con capturas (prototipo y v1 vs actual, Jira, web, app, servidor). Complementa al informe principal, que es el documento final | `07-respuesta-docente-semana-17/respuesta-docente-semana-17.pdf` |
 | Presentación final: tablas listas (v1 vs actual, herramientas, SC → commit, controles de seguridad, despliegue, riesgos reales, catálogo de la API) | `00-contexto/16-evidencias-presentacion-final.md` |
+| Lo que falta y solo puede hacer el propietario (paso a paso con comandos: R-10 en el VPS, APK 0.6.2, etiquetas, k6, monitor) | `00-contexto/17-pasos-pendientes-del-propietario.md` |
+| Guion de la demostración en vivo (10 puntos del docente, qué abrir y qué decir, preguntas probables) | `00-contexto/18-guion-de-demostracion.md` |
+| Criterios obligatorios de las diapositivas (qué no debe aparecer, texto de apoyo en cada una, animaciones) | `00-contexto/19-criterios-de-las-diapositivas.md` |
 | Retomar el trabajo: repositorios, ramas, carpetas, servicios, **pendientes vigentes (§3)**, herramientas y técnicas para la IA (§7) | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
 | Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026; núcleo mínimo **aplicado y probado el 05/12**: ver «Estado de implementación») |

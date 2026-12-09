@@ -1,0 +1,42 @@
+digraph G {
+  graph [rankdir=LR, fontname="Liberation Sans", fontsize=22, labelloc=t, label="Infraestructura de operación: despliegue, respaldo, monitoreo y soporte\n ", nodesep=0.5, ranksep=1.1, pad=0.3, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=14, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", penwidth=1.2, margin="0.2,0.12"];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#444444", penwidth=1.3, arrowsize=0.8];
+
+  subgraph cluster_dev {
+    label="Desarrollo y control de cambios"; style="rounded,filled"; fillcolor="#f2f2f2"; color="#777777"; fontsize=16; labeljust=l;
+    pc [label="PC del desarrollador\nVS Code · pruebas\n(check · migraciones · test)"];
+    gh [label="GitHub\nplataforma (rama prueba2)\napp (rama fase4-sincronizacion)\ncommits · etiquetas · RFC → commit"];
+    eas [label="Expo EAS Build\nAPK del piloto"];
+    pc -> gh [label="git push"];
+    gh -> eas [label="npm run build:apk:piloto"];
+  }
+
+  subgraph cluster_vps {
+    label="VPS Hostinger (/srv/riachuelo)"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#4a74b0"; fontsize=16; labeljust=l;
+    deploy [label="actualizar.sh\nrevisión → build → migraciones\n→ docker compose up → diagnóstico"];
+    app [label="Contenedores web + worker\n/api/v1/health"];
+    timer [label="systemd riachuelo-respaldo\ndomingo 03:30 (Lima)\npg_dump + logs (12 semanas)"];
+    deploy -> app;
+  }
+
+  supa [label="Supabase\nPostgreSQL 17", fillcolor="#f6f0fb", color="#7b5aa6"];
+  copia [label="Copia fuera del VPS\nPC del responsable (sha256)"];
+  celulares [label="3 celulares del juego\n(misma versión)", fillcolor="#eef6ec", color="#6a9a5b"];
+
+  subgraph cluster_soporte {
+    label="Gestión del servicio (ITIL)"; style="rounded,filled"; fillcolor="#fdf0ee"; color="#b0584a"; fontsize=16; labeljust=l;
+    uptime [label="UptimeRobot\ncada 5 min"];
+    jira [label="Jira Service Management · espacio SOP\nPortal · INC / SOL · 3 SLA · colas\nR-01 prioridad · R-04 reanudar · R-05 cierre\nR-10 falla de respaldo → INC P2", penwidth=2];
+    usuarios [label="Usuarios\nweb: «Reportar un problema» (/soporte/)\napp: Soporte → correo redactado"];
+  }
+
+  gh -> deploy [label="git pull", style=dashed];
+  eas -> celulares [label="instalar APK"];
+  timer -> supa [label="respaldo semanal"];
+  timer -> copia [label="copia semanal manual\n(scp + sha256)", style=dashed];
+  timer -> jira [label="webhook R-10", style=dashed];
+  uptime -> app [label="GET /health"];
+  uptime -> jira [label="correo DOWN/UP → INC P1", style=dashed];
+  usuarios -> jira [label="correo / portal → INC o SOL"];
+}

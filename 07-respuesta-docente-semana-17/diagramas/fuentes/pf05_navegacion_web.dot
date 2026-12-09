@@ -1,0 +1,30 @@
+digraph W {
+  graph [rankdir=LR, fontname="Liberation Sans", fontsize=22, labelloc=t, label="Mapa de navegación · Plataforma web v1.6.3\n(A = Administrador · E = Especialista · S = Supervisor; cada pantalla exige su permiso)\n ", nodesep=0.18, ranksep=0.6, pad=0.3];
+  node [fontname="Liberation Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", margin="0.14,0.07"];
+  edge [color="#777777", arrowsize=0.7];
+  login [label="Ingreso\n/ingresar/", fillcolor="#fff7e6", color="#c58a1b", penwidth=2];
+  cambio [label="Cambiar contraseña\n(obligatorio la 1.ª vez)"];
+  soporte [label="/soporte/ → portal Jira\n(público)", fillcolor="#fdf0ee", color="#b0584a"];
+  panel [label="Panel del fundo\nA E S", penwidth=2];
+  login -> cambio [style=dashed]; login -> panel; login -> soporte [style=dotted];
+  subgraph cluster_op { label="Operación"; style="rounded,filled"; fillcolor="#eef6ec"; color="#6a9a5b"; fontsize=15; labeljust=l;
+    bandeja [label="Casos (bandeja)\nA E S"]; caso [label="Revisar un caso\nver A E S · decidir/corregir E"];
+    descartadas [label="Descartadas por la IA\nA E S"];
+    mapa [label="Mapa del fundo\nA E S"]; plano [label="Plano de hileras"]; editar [label="Editar mapa\nA S"];
+    sesiones [label="Sesiones de captura\nA E S"]; sesion [label="Detalle de sesión"]; captura [label="Detalle de foto\nminiatura · original a pedido"];
+    reportes [label="Reportes\nexportar CSV · A E S"]; avisos [label="Notificaciones\nA E S"];
+  }
+  subgraph cluster_admin { label="Administración"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#4a74b0"; fontsize=15; labeljust=l;
+    usuarios [label="Usuarios y roles · A\n(aprobar cuentas de la app)"]; celulares [label="Celulares · A\n(revocar)"];
+    destin [label="Destinatarios Telegram · A"]; catalogos [label="Catálogos · A S\nlotes, hileras, segmentos, marcadores"];
+    ia [label="Estado de la IA · A E\n(reencolar: A)"]; auditoria [label="Auditoría · A\n(buscar por código de soporte)"];
+    limpieza [label="Limpieza de fotos · A"]; papelera [label="Papelera (30 días) · A"];
+  }
+  ayuda [label="Ayuda y manuales PDF\nA E S · «Reportar un problema»", fillcolor="#fdf0ee", color="#b0584a"];
+  panel -> {bandeja mapa sesiones reportes avisos ayuda};
+  bandeja -> caso; bandeja -> descartadas;
+  mapa -> plano; mapa -> editar;
+  sesiones -> sesion -> captura; caso -> captura [style=dashed];
+  panel -> {usuarios celulares destin catalogos ia auditoria limpieza papelera} [color="#4a74b0"];
+  ayuda -> soporte [style=dotted];
+}

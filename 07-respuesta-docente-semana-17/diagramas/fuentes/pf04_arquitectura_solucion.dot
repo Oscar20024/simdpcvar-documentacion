@@ -1,0 +1,40 @@
+digraph G {
+  graph [rankdir=LR, fontname="Liberation Sans", fontsize=22, labelloc=t, label="Arquitectura de la solución (sistema real, diciembre 2026)\n ", nodesep=0.45, ranksep=1.0, pad=0.3, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=14, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", penwidth=1.2, margin="0.2,0.12"];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#444444", penwidth=1.3, arrowsize=0.8];
+
+  subgraph cluster_campo {
+    label="Campo (fundo) · funciona sin internet"; style="rounded,filled"; fillcolor="#eef6ec"; color="#6a9a5b"; fontsize=16;
+    cam1 [label="Cámara 1\nApp móvil 0.6.2"];
+    cam2 [label="Cámara 2\nApp móvil 0.6.2"];
+    ctrl [label="Controlador\nApp móvil 0.6.2\nExpo / React Native\nSQLite + archivos\n(offline-first)", penwidth=2];
+    cam1 -> ctrl [label="Wi-Fi local · WebSocket", dir=both];
+    cam2 -> ctrl [dir=both];
+  }
+  usuarios [label="Especialista · Supervisor ·\nAdministrador\nNavegador (PC o celular)\nWeb responsiva HTMX + Leaflet", fillcolor="#fff7e6", color="#c58a1b"];
+
+  subgraph cluster_vps {
+    label="VPS Hostinger · 1 vCPU · 3,8 GB · Docker Compose"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#4a74b0"; fontsize=16;
+    traefik [label="Traefik\nHTTPS (Let's Encrypt)\nmonitoreo.agricolariachuelo.org"];
+    web [label="Contenedor «web»\nDjango 5.2 + DRF · gunicorn 2 × 4\nWeb + API REST /api/v1\n(19 servicios · JWT)\n0,8 CPU · 700 MB", penwidth=2];
+    worker [label="Contenedor «worker»\nCola de análisis IA\nYOLO en ONNX\n0,7 CPU · 1,2 GB"];
+    traefik -> web [label=":8000"];
+    web -> worker [label="tareas de IA\n(cola en la base)", style=dashed];
+  }
+
+  subgraph cluster_nube {
+    label="Servicios administrados en la nube"; style="rounded,filled"; fillcolor="#f6f0fb"; color="#7b5aa6"; fontsize=16;
+    supa [label="Supabase\nPostgreSQL 17 · 41 tablas\nRLS · TLS · auditoría\nsolo inserción", penwidth=2];
+    cloud [label="Cloudinary\nfotos originales\ny miniaturas"];
+    tg [label="Telegram Bot API\navisos con foto"];
+  }
+
+  ctrl -> traefik [label="sincronización\nHTTPS /api/v1\n(JWT + celular)", color="#2f6a2a", fontcolor="#2f6a2a", penwidth=2.2];
+  usuarios -> traefik [label="HTTPS\nsesión 8 h", color="#a66d00", fontcolor="#a66d00", penwidth=2.2];
+  ctrl -> cloud [label="subida firmada (ticket del servidor)", style=dashed, color="#2f6a2a", fontcolor="#2f6a2a", constraint=false];
+  web -> supa [label="SQL"];
+  worker -> supa [label="casos"];
+  worker -> cloud [label="descarga\npara IA"];
+  worker -> tg [label="aviso"];
+  { rank=same; ctrl; usuarios; }
+}

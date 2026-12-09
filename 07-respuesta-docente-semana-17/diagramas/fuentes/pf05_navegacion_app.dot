@@ -1,0 +1,31 @@
+digraph A {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=22, labelloc=t, label="Mapa de navegación · App móvil 0.6.2 (rutas protegidas por estado de sesión, rol y función del celular)\n ", nodesep=0.2, ranksep=0.45, pad=0.3];
+  node [fontname="Liberation Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", margin="0.14,0.07"];
+  edge [color="#777777", arrowsize=0.7];
+  inicio [label="Arranque\n(carga y decide ruta)", penwidth=2];
+  subgraph cluster_auth { label="Sin sesión"; style="rounded,filled"; fillcolor="#fff7e6"; color="#c58a1b"; fontsize=15; labeljust=l;
+    login [label="Ingreso\n(con o sin internet)", penwidth=2]; registro [label="Crear cuenta"]; pendiente [label="Cuenta pendiente\nde aprobación"]; olvido [label="Olvidé mi contraseña"];
+  }
+  soporte [label="Soporte (nuevo 0.6.2)\ncorreo · portal · diagnóstico", fillcolor="#fdf0ee", color="#b0584a", penwidth=2];
+  cambio [label="Cambiar contraseña\n(obligatorio la 1.ª vez)"];
+  subgraph cluster_setup { label="Preparación (operador)"; style="rounded,filled"; fillcolor="#f2f2f2"; color="#777777"; fontsize=15; labeljust=l;
+    permisos [label="Permisos\n(cámara, ubicación)"]; funcion [label="Elegir función\nControlador · Cámara 1 · Cámara 2"];
+  }
+  subgraph cluster_ctrl { label="Controlador"; style="rounded,filled"; fillcolor="#eef6ec"; color="#6a9a5b"; fontsize=15; labeljust=l;
+    cpanel [label="Panel del controlador", penwidth=2]; catal [label="Catálogos"]; nsesion [label="Nueva sesión"]; vincular [label="Vincular cámaras (QR)"];
+    corta [label="Prueba corta"]; npasada [label="Nueva pasada\n(lateral A/B, segmento)"]; pasada [label="Pasada activa: capturar\n(repetir máx. 2)", penwidth=2];
+    marcador [label="Cambiar marcador"]; incid [label="Incidencias"]; cerrar [label="Terminar pasada"]; resumen [label="Resumen de la sesión"]; sync [label="Sincronizar"];
+  }
+  subgraph cluster_cam { label="Cámara 1 y 2"; style="rounded,filled"; fillcolor="#e8f6f7"; color="#3c8f96"; fontsize=15; labeljust=l;
+    cindex [label="Esperando vinculación"]; ctest [label="Prueba de cámara"]; clive [label="Cámara en vivo\n(dispara por orden)"];
+  }
+  subgraph cluster_com { label="Comunes con sesión"; style="rounded,filled"; fillcolor="#eaf1fb"; color="#4a74b0"; fontsize=15; labeljust=l;
+    ajustes [label="Ajustes"]; galeria [label="Fotos guardadas"]; plaga [label="Ubicar plaga (mapa)\noperador · admin · especialista"]; pdet [label="Detalle y «Cómo llegar»"];
+  }
+  inicio -> login; login -> registro -> pendiente; login -> olvido; login -> soporte [color="#b0584a"];
+  login -> cambio [style=dashed]; login -> permisos -> funcion;
+  funcion -> cpanel; funcion -> cindex;
+  cpanel -> catal; cpanel -> nsesion -> vincular -> corta -> npasada -> pasada; pasada -> marcador; pasada -> incid; pasada -> cerrar -> resumen -> sync; cpanel -> sync;
+  cindex -> ctest -> clive; clive -> pasada [style=dotted, label="Wi-Fi local", fontsize=11, fontname="Liberation Sans"];
+  cpanel -> ajustes; clive -> ajustes [style=dashed]; ajustes -> soporte [color="#b0584a"]; ajustes -> galeria; ajustes -> plaga -> pdet; ajustes -> cambio [style=dashed];
+}
