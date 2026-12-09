@@ -21,7 +21,7 @@ Actualizado: 08/12/2026 (22:05 Lima). Lo pidió el propietario y **se cumple sie
 
 - Nombres de las ramas en las diapositivas: **RiachueloWeb** (plataforma web) y **RiachueloApp** (app móvil). Son
   nombres de presentación: en GitHub siguen siendo `prueba2` y `fase4-sincronizacion` (las capturas reales lo muestran).
-- Portada: título del proyecto, curso, los cuatro integrantes con su código **en blanco entre corchetes** («[ ]»)
+- Portada: título del proyecto, curso, los cuatro integrantes con su código de estudiante (tomado del informe principal; puesto el 08/12 a pedido del propietario)
   y el docente (Pacheco Tamariz, Jean Pierre).
 - Logo de la UTP en todas las diapositivas, en un lateral (esquina superior derecha).
 - **Texto de apoyo en cada diapositiva**: ninguna lleva solo una imagen y un título. Debe haber texto que el
