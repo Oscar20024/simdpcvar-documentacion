@@ -31,7 +31,7 @@ El tono es descriptivo: primero se ubica al público («en este apartado se pued
 
 **Señalar:** la tabla, fila por fila, empezando por la fila dorada.
 
-**Decir:** «En esta tabla se pueden ver los cuatro objetivos y las cuatro hipótesis. La fila dorada es la general: determinar en qué medida el sistema mejora el desempeño del proceso de monitoreo, con la hipótesis de que lo mejora significativamente. Las otras tres filas son las dimensiones de ese desempeño. La primera es la eficiencia operativa, que medimos con el tiempo total, las personas-hora y los segmentos por hora. La segunda es la efectividad, es decir, que los hallazgos queden bien registrados y organizados. Y la tercera es la trazabilidad: poder volver a ubicar un hallazgo y seguirlo hasta su atención. Con esto presente, pasamos a los diez puntos.»
+**Decir:** «En esta tabla se pueden ver los cuatro objetivos y las cuatro hipótesis. La fila dorada es la general: determinar en qué medida el sistema mejora el desempeño del monitoreo fitosanitario, con la hipótesis de que lo mejora significativamente. Las otras tres filas son las dimensiones de ese desempeño. La eficiencia operativa la medimos con las plantas que revisa cada operador al día y con las horas que pasan hasta que el especialista confirma. La efectividad, con las fotos que no sirven como evidencia. Y la trazabilidad, con los registros que tienen errores de ubicación y el tiempo hasta que se emite la alerta de un foco. Al final volvemos a esta tabla con los resultados. Con esto presente, pasamos a los diez puntos.»
 
 # Punto 1 · Versiones, solicitud de servicio e historial de la API
 
@@ -75,15 +75,15 @@ El tono es descriptivo: primero se ubica al público («en este apartado se pued
 
 ## Diapositiva 10 · Lo que corre hoy: campo, servidor y nube
 
-**Señalar:** el diagrama de izquierda a derecha (campo, servidor, nube) y después las cuatro tarjetas.
+**Señalar:** las tres franjas de arriba (campo, servidor y personas), los cinco pasos de izquierda a derecha y la franja de la nube.
 
-**Decir:** «En este diagrama se puede ver la arquitectura real, la que está funcionando hoy. A la izquierda está el campo: tres celulares que trabajan sin internet; el Controlador dirige la pasada y las dos cámaras toman las fotos. Cuando vuelve la señal, el Controlador sincroniza con el servidor y las fotos suben directo a Cloudinary. Al centro está el servidor: un solo Django atiende la web y la API, y un segundo contenedor, el worker, analiza las fotos con la IA en segundo plano. A la derecha está la nube: Supabase guarda la base, Cloudinary las fotos y Telegram envía los avisos. Las tarjetas de abajo resumen los cambios frente al plan: un solo servidor por la SC-01, la IA en segundo plano, los avisos por Telegram por la SC-02, y la capa de operación que agregamos.»
+**Decir:** «En este diagrama se puede ver la arquitectura real siguiendo el camino de una foto. Primero, en la hilera, dos cámaras montadas en un soporte T fotografían el mismo punto y el Controlador dirige la pasada; todo se guarda en el celular, aunque no haya internet. Segundo, cuando vuelve la señal, el Controlador sincroniza con el servidor y cada foto sube directo a la nube. Tercero, en el servidor, un solo Django atiende la web y la API, y el worker analiza cada foto con el modelo YOLO para marcar indicios de chanchito blanco y melaza. Cuarto, el especialista revisa esos indicios en la web y confirma o descarta. Y quinto, cuando el caso se confirma, el bot de Telegram avisa al jefe de fundo con la foto y la ubicación. Abajo está la nube: Supabase guarda la base de datos, Cloudinary las fotos y Telegram envía los avisos. Los dos cambios frente al plan son un solo servidor, por la SC-01, y los avisos por Telegram, por la SC-02.»
 
 ## Diapositiva 11 · La operación que sostiene el sistema
 
-**Señalar:** cada zona del diagrama mientras se nombra: arriba, centro y abajo.
+**Señalar:** cada columna de arriba abajo: actualizar, respaldar, vigilar y atender.
 
-**Decir:** «En este apartado se puede ver la operación, es decir, lo que mantiene el sistema funcionando día a día. Arriba, en la franja de desarrollo, se ve la parte de actualizar: el camino de un cambio va desde la computadora del desarrollador a GitHub y luego al servidor. En el recuadro del servidor se ve la parte de respaldar: cada semana se copia la base de datos y, a la derecha, se ve que una copia se guarda fuera del servidor. Abajo, en la gestión del servicio, se ve la parte de vigilar: un servicio externo, UptimeRobot, revisa cada 5 minutos que la web responda. Y en ese mismo recuadro se ve la parte de atender: los usuarios reportan desde la web o desde la app y su pedido llega al portal de Jira.»
+**Decir:** «En este apartado se puede ver la operación, es decir, lo que mantiene el sistema funcionando día a día. La primera columna es actualizar: el cambio se prueba en la computadora del desarrollador, se sube a GitHub y llega al servidor con un solo script; a los celulares llega como un APK nuevo. La segunda es respaldar: cada domingo a las 3:30 se copia la base completa, se guardan doce semanas de copias y una copia se lleva fuera del servidor. La tercera es vigilar: UptimeRobot revisa la web cada cinco minutos y, si no responde, Jira abre solo un incidente P1. Y la cuarta es atender: el usuario reporta desde la web o desde la app y su pedido entra al portal de soporte de Jira con su tiempo de atención.»
 
 ## Diapositiva 12 · Cuatro preguntas que responde la operación
 
@@ -101,9 +101,9 @@ El tono es descriptivo: primero se ubica al público («en este apartado se pued
 
 ## Diapositiva 14 · Toda la navegación, pantalla por pantalla
 
-**Señalar:** el mapa de la web a la izquierda y el de la app a la derecha.
+**Señalar:** a la izquierda, los dos grupos de la web con las letras de rol; a la derecha, el recorrido de la app de arriba abajo.
 
-**Decir:** «Aquí se ven los mapas de navegación completos. A la izquierda, la web: cada pantalla tiene las letras del rol que puede entrar, A para administrador, E para especialista y S para supervisor; sin iniciar sesión solo se ve el ingreso. A la derecha, la app: sin sesión solo están el ingreso y la creación de cuenta; con sesión, el celular elige su función, y según esa función se abren las pantallas del Controlador o de las cámaras.»
+**Decir:** «Aquí se ven los mapas de navegación. A la izquierda, la web: después del ingreso todos llegan al Panel del fundo. Las pantallas de operación, como los casos, el mapa y las sesiones, las ven los tres roles, pero decidir un caso solo lo hace el especialista. Las de administración son del administrador, salvo los catálogos, que también ve el supervisor, y el estado de la IA, que también ve el especialista. Las letras A, E y S indican quién entra. A la derecha, la app: sin sesión solo están el ingreso, que funciona sin internet, y la creación de cuenta. Con sesión, el celular elige su función. El Controlador crea la sesión, vincula las cámaras con un QR, hace la pasada por el lateral A o B y sincroniza; las cámaras esperan el vínculo, se prueban y toman la foto cuando el Controlador lo ordena. Ubicar plaga, fotos guardadas, soporte y ajustes están disponibles para todos.»
 
 ## Diapositiva 15 · Ocho riesgos ocurrieron; los ocho tienen respuesta
 
@@ -115,9 +115,9 @@ El tono es descriptivo: primero se ubica al público («en este apartado se pued
 
 ## Diapositiva 16 · Más rápido que la meta, en celular y en computadora
 
-**Señalar:** los tres números grandes y después las dos capturas de PageSpeed.
+**Señalar:** los tres números grandes, después las dos capturas de PageSpeed y, al final, las tres notas de abajo.
 
-**Decir:** «En este punto se puede ver qué tan rápido es el sistema. El primer número es 100: es el puntaje de rendimiento que nos dio PageSpeed de Google, tanto en celular como en computadora, cuando la meta era 90. El segundo, 424 milisegundos, es lo que tarda la página más lenta con sesión iniciada; la meta del requerimiento era 1,5 segundos. Y el tercero, menos 98 %, es cuánto pesa menos la miniatura de una foto frente a la foto original. Abajo están las capturas de PageSpeed que lo comprueban.»
+**Decir:** «En este punto se puede ver qué tan rápido es el sistema. El primer número es 100: es el puntaje de rendimiento que nos dio PageSpeed, la herramienta de Google que califica de 0 a 100 cómo carga una página. Lo obtuvimos tanto en celular como en computadora, y la meta era 90. En las capturas se ven las cuatro notas que da la herramienta: rendimiento, accesibilidad, buenas prácticas y SEO; todas están en verde, que es el rango de 90 a 100. En celular, la prueba simula un teléfono con una conexión 4G lenta, y aun así el contenido aparece en un segundo. El segundo número, 424 milisegundos, es lo que tarda la página más lenta una vez iniciada la sesión: medimos cada página cinco veces y todas responden entre 160 y 424 milisegundos, cuando la meta del requerimiento RNF04 es un segundo y medio. Y el tercero, menos 98 %, es cuánto menos pesa la miniatura frente a la foto original: la original pesa casi 1,9 megabytes, el visor del caso usa una versión de 539 kilobytes y la bandeja solo una miniatura de 32 kilobytes. Por eso las pantallas cargan rápido aunque haya muchas fotos.»
 
 ## Diapositiva 17 · Una bandeja de 25 casos baja 0,8 MB, no 47 MB
 
@@ -141,9 +141,9 @@ El tono es descriptivo: primero se ubica al público («en este apartado se pued
 
 ## Diapositiva 20 · El esquema real: 28 tablas y sus relaciones
 
-**Señalar:** el diagrama de izquierda a derecha y después las cuatro tarjetas de abajo.
+**Señalar:** las cuatro franjas de arriba abajo y la cadena de flechas.
 
-**Decir:** «Aquí se ve el modelo entidad-relación, generado desde el código que está en producción. Para leerlo, las tarjetas de abajo agrupan las tablas en cuatro bloques. Primero, el fundo y las cuentas: lotes, hileras, segmentos, usuarios y celulares. Segundo, el campo: las sesiones de monitoreo, las pasadas y las fotos. Tercero, la IA y la revisión: lo que sugiere la IA y lo que decide el especialista. Y cuarto, los avisos por Telegram y la auditoría. Todo parte del fundo y termina en la decisión del especialista.»
+**Decir:** «Aquí se ve el modelo entidad-relación del código en producción, ordenado en cuatro bloques. Arriba, el fundo y las cuentas: un lote tiene hileras, cada hilera tiene segmentos y cada segmento su marcador; también están los usuarios y los celulares. Luego el campo: una sesión tiene pasadas por el lateral A o B, cada pasada recorre una hilera y se divide en secuencias, y cada secuencia guarda las fotos de las dos cámaras. Después la IA y la revisión: cada foto tiene su análisis con sus cajas detectadas; si hay indicios se abre un caso y el especialista registra su revisión. Al final están los avisos por Telegram a cada destinatario y la auditoría, que registra cada acción. Con las 11 tablas de apoyo del recuadro suman 28.»
 
 ## Diapositiva 21 · Los datos sobreviven a una restauración completa
 
@@ -265,11 +265,9 @@ Antes de empezar: sesión iniciada en la web como administrador, Jira abierto en
 
 ## Diapositiva 36 · Resultados por hipótesis
 
-**Señalar:** la tabla, fila por fila; en cada fila, primero lo que aporta el sistema y después el indicador.
+**Señalar:** la tabla fila por fila; en cada fila, primero el pretest y después el postest.
 
-**Decir:** «En esta tabla se pueden ver los resultados por cada hipótesis. En la eficiencia operativa, el sistema permite registrar foto, lugar y hora en un solo recorrido; el tiempo por segmento pasó de [ ] a [ ]. En la efectividad, cada hallazgo queda con doble foto y la decisión del especialista; los registros bien documentados pasaron de [ ] % a [ ] %. En la trazabilidad, cada caso guarda su ubicación exacta; el tiempo para volver a encontrarlo pasó de [ ] a [ ]. Con estos resultados, la hipótesis general [se cumple / no se cumple].»
-
-*Completar los corchetes con los valores del pretest y el postest antes de la exposición.*
+**Decir:** «En esta tabla se pueden ver los resultados por hipótesis, tomados de los anexos 48 y 50 del informe. En la eficiencia operativa, cada operador pasó de revisar 339 plantas al día a 841, y el tiempo hasta que el especialista confirma bajó de 51 horas a poco más de una hora. En la efectividad, las fotos que no servían como evidencia pasaron de 41 % a 0 %, porque el celular rechaza la foto borrosa antes de enviarla. En la trazabilidad, los registros con error de ubicación pasaron de 67 % a 0 %, y la alerta de un foco pasó de 31 horas a segundos, por Telegram. Los cinco indicadores mejoran, así que se cumplen las tres hipótesis específicas y, con ellas, la general.»
 
 ## Diapositiva 37 · Conclusiones
 

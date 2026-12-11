@@ -6,6 +6,20 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 10/12/2026 (22:30 Lima) — Diapositivas corregidas por pedido del equipo: tablas de hipótesis y diagramas
+
+**Quién:** Claude, a pedido del propietario (comentarios de los compañeros sobre la presentación).
+
+- **Diapositiva 3** («Cuatro objetivos y cuatro hipótesis»): reescrita con frases completas (objetivo e hipótesis en cada fila) y los indicadores con los que realmente se midió (los de los anexos 48 y 50). Antes la frase se partía entre el encabezado y la celda y no se entendía.
+- **Diapositiva 36** («Resultados por hipótesis»): sin corchetes. Pretest → postest tomados de los anexos 48 (AI-06) y 50 (AI-08): plantas por operador al día 339 → 841; horas hasta la confirmación 51,1 → 1,2; fotos que no sirven 41,3 % → 0 %; registros con error de ubicación 66,7 % → 0 %; horas hasta la alerta 31,2 h → 8,5 s. Las cuatro hipótesis: «Sí». Fuente citada en la diapositiva. Cierra P-26 con los datos del informe.
+- **Diagramas redibujados** (antes eran diagramas técnicos con letra muy pequeña): 10 (arquitectura como el camino de una foto en 5 pasos: hilera → sincronización → IA → especialista → Telegram, y la nube), 11 (operación en 4 columnas: actualizar, respaldar, vigilar, atender), 14 (navegación web por grupos con letras de rol y app por función) y 20 (entidad-relación en 4 franjas con las 17 tablas principales y las 11 de apoyo).
+- Notas del orador de esas 6 diapositivas y el guion (`.md`, `.docx` y `.pdf`) actualizados. Reemplazados en `08-entregables-finales/presentacion/` (PPTX, PDF y guion).
+- **Observación (pendiente del equipo):** el informe no es coherente consigo mismo. El capítulo 3 y la diapositiva 2 hablan de 12 segmentos de 25 plantas, pero los anexos 47–50 registran 15 jornadas. Además, el anexo 50 dice mAP@0,5 = 88,75 %, mientras que `00-contexto/07-…` registra mAP50 de 0,126 y 0,065. Conviene alinearlos antes de exponer.
+- **22:35:** diapositiva 16 (velocidad) con más texto de apoyo: «Cómo leer las capturas» en el panel verde y tres notas bajo las capturas (PageSpeed, tiempo con sesión 160–424 ms, pesos de la foto 1.899 / 539 / 32 KB); notas del orador y guion ampliados.
+- **Siguiente paso (propietario):** revisar las 7 diapositivas, decidir sobre la observación y subir la carpeta (commit + push).
+
+---
+
 ## 08/12/2026 (22:05 Lima) — Presentación final terminada, guion aparte y contexto al día
 
 **Quién:** Claude, a pedido del propietario. Antes, a las 21:59, el propietario subió `91b8139` («Traspaso completo…») con todo lo pendiente de esta carpeta.
