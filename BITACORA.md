@@ -6,6 +6,26 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 10/12/2026 (23:15 Lima) — Hoja de comandos del VPS para la exposición
+
+**Quién:** Claude, a pedido del propietario.
+
+- Nuevo `08-entregables-finales/presentacion/Comandos del VPS para la exposicion.md`, copia del documento en Claude «Comandos del VPS para la exposición». Son bloques listos para copiar como root, con «Vas a ver» y «Qué decir»: entrar al VPS, salud del sistema y diagnóstico, logs (en vivo, por hora, errores, código de soporte, exportados), respaldo del domingo, respaldo en vivo, prueba de restauración, carpetas de `/srv/riachuelo` y actualización desde GitHub (remoto, rama, llave con `ssh -T git@github.com`, `git fetch`; `actualizar.sh` solo explicado, no en vivo). Incluye «Si algo sale mal» y «No ejecutar». Sin IP ni secretos.
+- Confirmado con los scripts: cada respaldo pesa unos 400 KB, el disco es de 48 GB al 50 %, se guardan como máximo 11 respaldos, no respalda si quedan menos de 500 MB y el bloqueo impide un respaldo y una restauración a la vez.
+
+---
+
+## 10/12/2026 (22:45 Lima) — Guion con recuadro «Para entender» en cada diapositiva
+
+**Quién:** Claude, a pedido del propietario.
+
+- Debajo de cada una de las 38 diapositivas del guion hay un recuadro **«Para entender · diapositiva N»** con la idea en una frase, resaltada y en letra más grande, y las **palabras que vas a decir** explicadas en lenguaje simple (por ejemplo worker, YOLO, SLA, RACI, token o 1:n). Así quien expone entiende antes de leer el «Decir».
+- La miniatura de cada diapositiva es ahora casi el doble de grande, y cada diapositiva ocupa su propia página (39 páginas).
+- Reemplazados `Guion de la exposicion.md`, `.docx` y `.pdf` en `08-entregables-finales/presentacion/`. En el `.md` y el `.docx` el recuadro aparece como cita.
+- **Siguiente paso (propietario):** revisar y subir (commit + push).
+
+---
+
 ## 10/12/2026 (22:30 Lima) — Diapositivas corregidas por pedido del equipo: tablas de hipótesis y diagramas
 
 **Quién:** Claude, a pedido del propietario (comentarios de los compañeros sobre la presentación).
