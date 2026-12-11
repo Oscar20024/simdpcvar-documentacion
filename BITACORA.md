@@ -6,6 +6,46 @@ Formato de cada entrada: fecha y hora de Lima · tema · qué se hizo · archivo
 
 ---
 
+## 11/12/2026 (15:50 Lima) — Revisión completa de las 3 carpetas y documento maestro
+
+**Quién:** Claude, a pedido del propietario (para poder llevar todo a otra cuenta de Claude con el contexto completo).
+
+**Qué se revisó y resultado:**
+
+- **Documentación (`main`, 8bf3ece):** al día con GitHub; `git fsck` sin errores; los 9 PDF, 2 DOCX y el PPTX abren bien; 741 enlaces internos revisados: solo fallan 10 imágenes `img/web/*.png` citadas en `04-maestros/MAESTRO_WEB.md` (venían del PDF original y nunca estuvieron en la carpeta; no afectan nada). La presentación (31 diapositivas), su PDF y el guion coinciden byte a byte con la última versión entregada.
+- **Web (`prueba2`, 406883d):** al día con GitHub y sin cambios locales; `check` sin errores (solo el aviso esperado de clave temporal en la copia de prueba), sin migraciones pendientes y **319 pruebas OK** (13 omitidas).
+- **App (`fase4-sincronizacion`, c50f4af):** al día con GitHub y sin cambios locales; `tsc` y `eslint` sin errores y **168 pruebas OK** (19 grupos).
+- **Producción:** `/api/v1/health` responde `UP` (11/12, 15:42 Lima).
+
+**Archivos tocados (repo de documentación):** `08-entregables-finales/documento-maestro/Documento maestro - Monitoreo de plagas en vid.pdf` (nuevo, 63 págs.), `08-entregables-finales/README.md` (31 diapositivas, comandos del VPS y documento maestro), `AGENTS.md` (índice), `README.md` (árbol), esta bitácora.
+
+**Estado:** hecho. **Pendiente del propietario:** commit y push de la carpeta de documentación (presentación y guion recortados del 10/12, documento maestro y estos índices). Al pasar a otra cuenta: el informe Word y los 3 manuales PDF **no están en GitHub** (datos personales y cuentas de prueba): copiar la carpeta local completa, no solo clonar el repositorio.
+
+---
+
+## 10/12/2026 (23:35 Lima) — Exposición final: 31 diapositivas, sin apoyo después de «Gracias»
+
+**Quién:** Claude, a pedido del propietario. Corrige la entrada de las 23:45 (que dejaba 13 diapositivas de apoyo).
+
+- Después de «Gracias» no queda ninguna diapositiva. Se borraron el separador «Diapositivas de apoyo» y 7 diapositivas: antes 9 (Gantt y RACI), 12 (cuatro preguntas), 14 (navegación), 17 (peso de la bandeja), 23 (permisos por rol en pantalla), 26 (errores al desplegar) y 31 (commit de la SC-11). Siguen en el historial de git.
+- Volvieron a su lugar, con un «Decir» de una o dos frases: 5 (versiones web y app), 8 (roles), 25 (tres pasos a producción), 28 (solicitud real SOP-10), 29 (soporte desde la app) y 33 (fallas en campo).
+- Orden (números de la versión de 38): 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 15, 16, 18, 19, 20, 21, 22, 24, 25, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37 y 38.
+- Unas 1.100 palabras para decir: unos 14,6 minutos a ritmo lento (100 palabras/min) y 12 a ritmo normal, con pausas y demostración. Reemplazados el PPTX, su PDF y el guion (`.md`, `.docx` y `.pdf`, 32 páginas).
+
+---
+
+## 10/12/2026 (23:45 Lima) — Exposición recortada a 15 minutos (25 diapositivas + 13 de apoyo)
+
+**Quién:** Claude, a pedido del propietario. Con el guion completo, la exposición duraba unos 50 minutos a ritmo lento (4.030 palabras).
+
+- **Se exponen 25 diapositivas**, en este orden (números de la versión anterior): 1, 2, 3, 4, 6, 7, 10, 11, 13, 15, 16, 18, 19, 20, 21, 22, 24, 27, 30, 32, 34, 35, 36, 37 y 38. Se mantiene la portada de cada uno de los 10 puntos.
+- **13 diapositivas pasan a apoyo**, detrás de una diapositiva nueva «Diapositivas de apoyo» que va después de «Gracias»: antes 5, 8, 9, 12, 14, 17, 23, 25, 26, 28, 29, 31 y 33 (ahora A1–A13). Solo se muestran si el profesor pregunta.
+- **Demostración** (diapositivas 21 y 22): en las imágenes quedan 3 pasos en la web (bandeja, caso, auditoría) y 3 en la app (función, pasada, soporte), más una línea «Si sobra tiempo».
+- **Guion corto:** unas 1.060 palabras para decir. Son unos 14 minutos a ritmo lento (100 palabras/min), 12 a ritmo normal y 15,4 muy lento, con pausas y demostración. Cada diapositiva conserva su recuadro «Para entender». Las de apoyo traen el texto anterior como «Si preguntan». Las notas del orador del PPTX llevan el texto corto.
+- Reemplazados el PPTX, su PDF y el guion (`.md`, `.docx` y `.pdf`) en `08-entregables-finales/presentacion/`. La versión larga del guion queda en el historial de git.
+
+---
+
 ## 10/12/2026 (23:15 Lima) — Hoja de comandos del VPS para la exposición
 
 **Quién:** Claude, a pedido del propietario.

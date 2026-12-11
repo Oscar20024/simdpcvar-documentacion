@@ -1,12 +1,14 @@
 # 08 · Entregables finales
 
-Copia de los entregables finales del proyecto, para tenerlos en un solo lugar. Actualizado: 08/12/2026 (22:10 Lima).
+Copia de los entregables finales del proyecto, para tenerlos en un solo lugar. Actualizado: 11/12/2026 (15:50 Lima).
 
 | Carpeta | Archivo | Qué es | Fuente original |
 |---|---|---|---|
 | `informe-principal/` | `Documentacion_Actual_19-11-26_revisada.docx` | Informe principal completo (Word, versión revisada del 19/11/2026). Su transcripción por capítulos está en `01-documentacion-principal/` | `agricola-riachuelo-platform/Claude outputs/` (carpeta excluida de git en el repo web) |
-| `presentacion/` | `Presentacion final - Monitoreo de plagas en vid.pptx` y `.pdf` | Diapositivas de la exposición final (38), con notas del orador en el PPTX | Artefacto de diapositivas en Claude: <https://claude.ai/artifact/9TL6q7zn7NtW3Usv9FBy1R> |
-| `presentacion/` | `Guion de la exposicion.docx`, `.pdf` y `.md` | Guion: qué señalar y qué decir en cada diapositiva, demostración y preguntas probables | Documento en Claude: <https://claude.ai/artifact/9mCF94rPrArU2RNfMitKkm> |
+| `presentacion/` | `Presentacion final - Monitoreo de plagas en vid.pptx` y `.pdf` | Diapositivas de la exposición final (31, terminan en «Gracias»; unos 15 min hablando lento), con notas del orador en el PPTX | Artefacto de diapositivas en Claude: <https://claude.ai/artifact/9TL6q7zn7NtW3Usv9FBy1R> |
+| `presentacion/` | `Guion de la exposicion.docx`, `.pdf` y `.md` | Guion corto: qué decir en cada diapositiva, con recuadros «Para entender» en el PDF | Documento en Claude: <https://claude.ai/artifact/9mCF94rPrArU2RNfMitKkm> |
+| `presentacion/` | `Comandos del VPS para la exposicion.md` y `.pdf` | Órdenes listas para copiar el día de la exposición: estado, logs, respaldo listo, respaldo en vivo, carpetas y actualización desde GitHub | Documento en Claude: <https://claude.ai/artifact/RLRBxDnQvKLCaiSf85pd7C> |
+| `documento-maestro/` | `Documento maestro - Monitoreo de plagas en vid.pdf` | **Todo el proyecto en un solo PDF (63 págs.)**, en lenguaje simple: Parte 1 (idea, propósito y resultados en 1,5 págs.) y Parte 2 con 24 capítulos (negocio, investigación, requisitos, app, web, IA, servidor, servicios, datos, operación, Jira, seguridad, pruebas, gestión, línea de tiempo, pendientes, preguntas probables, glosario). Es el mejor punto de partida para alguien nuevo | Generado por Claude el 11/12/2026 a partir de esta carpeta |
 
 Otros documentos generados que ya viven en su carpeta (no se duplican aquí):
 

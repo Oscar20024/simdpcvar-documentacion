@@ -54,6 +54,8 @@ Orden mínimo para cualquier tarea:
 | Guion de la demostración en vivo (10 puntos del docente, qué abrir y qué decir, preguntas probables) | `00-contexto/18-guion-de-demostracion.md` |
 | Criterios obligatorios de las diapositivas (qué no debe aparecer, texto de apoyo en cada una, animaciones) | `00-contexto/19-criterios-de-las-diapositivas.md` |
 | Entregables finales: informe principal (Word), presentación (PPTX/PDF) y guion de la exposición; regla de reemplazo al cambiar | `08-entregables-finales/README.md` |
+| Todo el proyecto explicado en simple, en un solo PDF (para una persona o una cuenta nueva) | `08-entregables-finales/documento-maestro/Documento maestro - Monitoreo de plagas en vid.pdf` |
+| Órdenes del VPS para el día de la exposición | `08-entregables-finales/presentacion/Comandos del VPS para la exposicion.md` |
 | Retomar el trabajo: repositorios, ramas, carpetas, servicios, **pendientes vigentes (§3)**, herramientas y técnicas para la IA (§7) | `00-contexto/13-como-continuar-el-trabajo.md` |
 | SLA, KPI, incidentes, continuidad, Jira | `capitulo-14-gestion-del-servicio.md` (14.7 SLA, 14.8 KPI), anexos 79–81, `00-contexto/06-…` |
 | Diseño del soporte en Jira: estados del incidente, resoluciones, formulario INC, matriz de prioridad, automatizaciones, colas, SLA corregidos, respaldos ↔ Jira y dónde están los logs | `00-contexto/14-soporte-jira-incidentes-sla-y-logs.md` (diseño del 04/12/2026; núcleo mínimo **aplicado y probado el 05/12**: ver «Estado de implementación») |
